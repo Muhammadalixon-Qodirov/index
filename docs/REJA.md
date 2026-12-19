@@ -15,12 +15,12 @@ Asos: «INDEX» texnik topshirig'i, oraliq hisobot (AL-9124104362) metodologiyas
 │ hisoblash yadrosi (10 bosqichli sikl) · natijalar API · eksport · GeoJSON · qarorlar moduli   │
 │ audit jurnali · rate limit · rejalashtiruvchi (lex.uz, manbalarni tekshirish)                 │
 └───────────────┬───────────────────────────────────────────────────────┬────────────────────────┘
-                │ pgx                                                   │ ichki REST
+                │ pgx                                                   │ psycopg (ml sxemasi)
         ┌───────┴────────┐                                  ┌───────────┴───────────────┐
         │ PostgreSQL 16+ │                                  │ analytics (Python)        │
         │ (+PostGIS ixt.)│                                  │ prognoz · anomaliya ·     │
         └────────────────┘                                  │ klasterlash · sezgirlik · │
-                                                            │ topshiriq ajratish · AI   │
+                                                            │ xavf zonalari · tumanlar  │
                                                             └───────────────────────────┘
 ```
 
@@ -29,7 +29,9 @@ Asos: «INDEX» texnik topshirig'i, oraliq hisobot (AL-9124104362) metodologiyas
 - **Go (core)** — tez, bitta binar, past xotira; TT 4.1.4 dagi 1 000 bir vaqtdagi foydalanuvchi va
   soatiga 100 000 so'rov talabini qulay bajaradi. Hisoblash yadrosi ham Go'da: formulalar oddiy
   arifmetika, deterministik va tez (14 hudud siklining TT chegarasi 10 daqiqa, amalda < 1 s).
-- **Python (analytics)** — statistik va ML kutubxonalar (numpy, statsmodels, scikit-learn) shu yerda.
+- **Python (analytics)** — statistik va ML kutubxonalar (numpy, scipy, scikit-learn) shu yerda.
+  Har bir hisob siklidan keyin `make analyze` bilan ishga tushadi; ssenariy rejimi real vaqt talab
+  qilgani uchun Go yadrosida bajariladi.
   Faqat o'qiydi: rasmiy hisob natijalarini o'zgartirmaydi, o'z natijasini alohida jadvallarga yozadi.
 - **PostgreSQL** — Go bilan `pgx` orqali eng yaxshi ishlaydigan relyatsion baza; TT talabi
   (PostgreSQL 16 + PostGIS). Lokal ishlab chiqishda PostGIS ixtiyoriy, chegaralar JSONB da ham saqlanadi.
@@ -39,7 +41,7 @@ Asos: «INDEX» texnik topshirig'i, oraliq hisobot (AL-9124104362) metodologiyas
 ```
 index/
 ├── core/                Go servis (cmd/indexd, internal/...)
-├── analytics/           Python servis (FastAPI)
+├── analytics/           Python tahlil moduli (paketli ishga tushadi, alohida server emas)
 ├── web/                 Next.js ilova
 ├── db/migrations/       SQL migratsiyalar (core ichiga embed qilinadi)
 ├── data/                boshlang'ich ma'lumotlar (hududlar, yo'nalishlar, indikatorlar, panel,
@@ -52,11 +54,11 @@ index/
 
 | Sxema | Jadvallar |
 |---|---|
-| `ref` | region, direction, indicator, data_source, methodology_version |
+| `ref` | region, district, district_metric, direction, indicator, data_source, methodology_version |
 | `obs` | observation (xom qiymat + belgi: auto/manual/imputed), ingest_log, validation_issue |
 | `cfg` | goalpost (+ taklif/tasdiq), dbni_base, cluster_coef, trend_coef, expert_mix, setting |
 | `calc` | run, run_stage, indicator_score, direction_score, hithi, iti, convergence, strategy_mix |
-| `ml` | forecast, anomaly, cluster_profile, sensitivity (analytics yozadi) |
+| `ml` | job, forecast, backtest, anomaly, cluster_profile, sensitivity, risk_zone, district_gap, district_peer (analytics yozadi) |
 | `legal` | document, assignment, assignment_region, acknowledgement, notification |
 | `iam` | org, app_user, api_key, session, login_attempt |
 | `audit` | event (faqat INSERT; UPDATE/DELETE trigger bilan taqiqlangan), signature |
@@ -115,7 +117,7 @@ Idoraviy foydalanuvchi va hududiy nazoratchiga tashkilot va hudud biriktiriladi.
 | 2 | Hisoblash yadrosi + nazorat testlari |
 | 3 | Auth, rollar, audit, natijalar API, eksport, GeoJSON |
 | 4 | Validatsiya, qo'lda kiritish, SIAT yuklovchi, sifat paneli |
-| 5 | Analytics: prognoz, anomaliya, sezgirlik, klaster |
+| 5 | Analytics: prognoz, anomaliya, sezgirlik, klaster, xavf zonalari, ssenariy; tumanlarni solishtirish |
 | 6 | Qarorlar va topshiriqlar moduli |
 | 7 | Next.js: ochiq qism (dashbord, xarita, matritsa, ITI, hudud, solishtirish, metodologiya, manbalar) |
 | 8 | Next.js: yopiq va ma'muriy qism (topshiriqlar, kompas, ssenariy, admin) |
