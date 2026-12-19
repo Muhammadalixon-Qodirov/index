@@ -24,6 +24,10 @@ type Config struct {
 	SessionTTL time.Duration
 	// AnonymousHourlyLimit — autentifikatsiyasiz mijoz (IP) uchun soatlik so'rovlar chegarasi.
 	AnonymousHourlyLimit int
+
+	SIATBaseURL string
+	// SIATSyncEvery — avtomatik yuklash oralig'i (0 — o'chirilgan).
+	SIATSyncEvery time.Duration
 }
 
 func Load() (Config, error) {
@@ -37,6 +41,7 @@ func Load() (Config, error) {
 		CookieSecure:    env("INDEX_COOKIE_SECURE", "false") == "true",
 		TrustProxy:      env("INDEX_TRUST_PROXY", "false") == "true",
 		SessionTTL:      12 * time.Hour,
+		SIATBaseURL:     env("INDEX_SIAT_BASE_URL", "https://api.siat.stat.uz"),
 	}
 	var err error
 	if c.AnonymousHourlyLimit, err = positiveInt("INDEX_ANON_HOURLY_LIMIT", 3600); err != nil {
@@ -47,6 +52,13 @@ func Load() (Config, error) {
 		return c, err
 	}
 	c.SessionTTL = time.Duration(hours) * time.Hour
+	if os.Getenv("INDEX_SIAT_SYNC_HOURS") != "" {
+		h, err := positiveInt("INDEX_SIAT_SYNC_HOURS", 24)
+		if err != nil {
+			return c, err
+		}
+		c.SIATSyncEvery = time.Duration(h) * time.Hour
+	}
 	if v := os.Getenv("INDEX_SHUTDOWN_TIMEOUT_SEC"); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil || n <= 0 {

@@ -24,6 +24,7 @@ import (
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
@@ -84,6 +85,10 @@ func run(args []string) error {
 		return cmdUser(ctx, cfg, args[1:])
 	case "publish":
 		return cmdPublish(ctx, cfg, log, args[1:])
+	case "siat":
+		return cmdSIAT(ctx, cfg, log, args[1:])
+	case "quality":
+		return cmdQuality(ctx, cfg, log, args[1:])
 	case "demo":
 		return cmdDemo(ctx, cfg, log, args[1:])
 	case "serve":
@@ -169,11 +174,17 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		return fmt.Errorf("imzo provayderi: %w", err)
 	}
 	log.Warn("E-IMZO demo rejimida (eimzo-mock): imzolar faqat shu tizim ichida haqiqiy")
+	ing := ingest.NewService(pool, log, ingest.NewSIAT(cfg.SIATBaseURL))
+	if cfg.SIATSyncEvery > 0 {
+		log.Info("SIAT avtomatik yuklash yoqilgan", "every", cfg.SIATSyncEvery)
+		go ing.Schedule(ctx, cfg.SIATSyncEvery)
+	}
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version,
 		Auth:                 auth.NewService(pool, cfg.SessionTTL),
 		Signer:               signer,
 		Runner:               calc.NewRunner(pool, log),
+		Ingest:               ing,
 		AnonymousHourlyLimit: cfg.AnonymousHourlyLimit,
 		CookieSecure:         cfg.CookieSecure,
 		TrustProxy:           cfg.TrustProxy,
@@ -225,6 +236,9 @@ buyruqlar:
                        foydalanuvchi yaratish (parol: INDEX_NEW_PASSWORD yoki stdin)
   publish -run ID -login L
                        siklni rasmiy e'lon qilish (imzo paroli: INDEX_SIGN_PASSWORD yoki stdin)
+  siat check|sync [-indicators KODLAR] [-force]
+                       SIAT to'plamlarini solishtirish yoki tasdiqlanganlarini yuklash
+  quality scan         paneldagi barcha qiymatlarni validatsiya qoidalari bo'yicha tekshirish
   demo                 namoyish uchun har bir roldan foydalanuvchi, hisob va rasmiy natija
   verify [-data DIR] [-scope baseline|full]
                        oraliq hisobot natijalarini bazasiz qayta hosil qilish
