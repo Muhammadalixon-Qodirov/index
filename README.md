@@ -18,7 +18,7 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 
 | | |
 |---|---|
-| ![Hududlar xaritasi](docs/rasmlar/xarita.webp) Hududlar xaritasi | ![Hudud sahifasi](docs/rasmlar/hudud-xorazm.webp) Hudud sahifasi |
+| ![Hududlar xaritasi](docs/rasmlar/xarita.webp) Xarita: istalgan ko‘rsatkich, yil va hudud kartasi | ![Hudud sahifasi](docs/rasmlar/hudud-xorazm.webp) Hudud sahifasi |
 | ![Tengsizlik](docs/rasmlar/tengsizlik.webp) Hududlar orasidagi tengsizlik | ![Yordamchi](docs/rasmlar/yordamchi.webp) Savolga javob beruvchi yordamchi |
 
 ## Tuzilishi
