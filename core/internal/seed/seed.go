@@ -378,6 +378,7 @@ type reference struct {
 
 // loadGoalposts hisobotdagi P5/P95 qiymatlarini 1.0 metodologiyasining tasdiqlangan
 // chegaralari sifatida yozadi (proposed_by NULL — tizim tomonidan import qilingan).
+// Metodologlar keyin tasdiqlagan qiymat qayta yuklashda saqlanadi.
 func loadGoalposts(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
 	var ref reference
 	if err := readJSON(filepath.Join(dir, "reference", "report_v1.json"), &ref); err != nil {
@@ -390,7 +391,9 @@ func loadGoalposts(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error 
 	for code, g := range ref.Goalposts {
 		if _, err := tx.Exec(ctx, `
 			INSERT INTO cfg.goalpost (methodology, indicator, p5, p95, status, rationale, decided_at)
-			VALUES ('1.0', $1, $2, $3, 'approved', 'Oraliq hisobot, 2.2-paragraf', now())`,
+			SELECT '1.0', $1, $2, $3, CASE WHEN EXISTS (SELECT 1 FROM cfg.goalpost
+				WHERE methodology = '1.0' AND indicator = $1 AND status = 'approved')
+				THEN 'superseded' ELSE 'approved' END::cfg.goalpost_status, 'Oraliq hisobot, 2.2-paragraf', now()`,
 			code, g.P5, g.P95); err != nil {
 			return fmt.Errorf("%s: %w", code, err)
 		}

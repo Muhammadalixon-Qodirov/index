@@ -115,6 +115,7 @@ func (s *Server) Handler() http.Handler {
 	handle("GET /api/v1/analytics/forecast", requirePerm(auth.PermAnalyticsRead, s.forecast))
 	handle("GET /api/v1/analytics/risk-zones", requirePerm(auth.PermAnalyticsRead, s.riskZones))
 	handle("GET /api/v1/analytics/anomalies", requirePerm(auth.PermQualityRead, s.anomalies))
+	handle("GET /api/v1/analytics/compass", requirePerm(auth.PermAnalyticsRead, s.compass))
 	handle("POST /api/v1/scenario", requirePerm(auth.PermAnalyticsRead, s.scenario))
 
 	// Tumanlar: qiymatlar ochiq, yetishmovchilik bahosi — yopiq qism.
@@ -135,6 +136,11 @@ func (s *Server) Handler() http.Handler {
 	handle("POST /api/v1/runs/{id}/withdraw", requirePerm(auth.PermRunsPublish, s.withdrawRun))
 
 	// Ma'lumot yig'ish va sifat nazorati.
+	handle("GET /api/v1/goalposts", requirePerm(auth.PermGoalpostPropose, s.listGoalposts))
+	handle("POST /api/v1/goalposts", requirePerm(auth.PermGoalpostPropose, s.proposeGoalpost))
+	handle("POST /api/v1/goalposts/{id}/approve", requirePerm(auth.PermGoalpostApprove, s.approveGoalpost))
+	handle("POST /api/v1/goalposts/{id}/reject", requirePerm(auth.PermGoalpostApprove, s.rejectGoalpost))
+
 	handle("GET /api/v1/quality/rules", s.listRules)
 	handle("GET /api/v1/quality/summary", requirePerm(auth.PermQualityRead, s.qualitySummary))
 	handle("GET /api/v1/quality/issues", requirePerm(auth.PermQualityRead, s.listIssues))

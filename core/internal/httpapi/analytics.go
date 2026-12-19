@@ -164,6 +164,27 @@ func (s *Server) riskZones(w http.ResponseWriter, r *http.Request) {
 		a.ID, run.ID, region, q.Get("level"))
 }
 
+// compass — strategik kompas koeffitsiyentlari. Ulush = baza · κ(toifa) · τ(tendensiya) / Z: interfeys
+// shu qiymatlardan hisobning har bir oraliq qadamini ko'rsatadi.
+func (s *Server) compass(w http.ResponseWriter, r *http.Request) {
+	run, ok := s.resolveRun(w, r)
+	if !ok {
+		return
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	s.sendJSON(w, r, "Kompas topilmadi", `
+		SELECT json_build_object('version', c.version, 'source', c.source, 'run', $1::bigint,
+			'base', (SELECT json_object_agg(k, v) FROM (SELECT direction AS k, json_object_agg(instrument, share) AS v
+				FROM cfg.dbni_base WHERE compass = c.version GROUP BY direction) t),
+			'kappa', (SELECT json_object_agg(k, v) FROM (SELECT cluster AS k, json_object_agg(instrument, kappa) AS v
+				FROM cfg.cluster_coef WHERE compass = c.version GROUP BY cluster) t),
+			'tau', (SELECT json_object_agg(k, v) FROM (SELECT trend AS k, json_object_agg(instrument, tau) AS v
+				FROM cfg.trend_coef WHERE compass = c.version GROUP BY trend) t),
+			'cluster_mins', (SELECT json_object_agg(code, min_hithi) FROM cfg.cluster
+				WHERE compass = c.version AND min_hithi IS NOT NULL))
+		FROM cfg.compass c WHERE c.version = (SELECT compass FROM calc.run WHERE id = $1)`, run.ID)
+}
+
 func (s *Server) anomalies(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	var fields []FieldError

@@ -68,6 +68,8 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 
 | `GET /api/v1/analytics/{sensitivity,clusters}` | Sezgirlik tahlili, K1–K4 toifalari izohi (ochiq) |
 | `GET /api/v1/analytics/{forecast,risk-zones,anomalies}` | Prognoz, xavf zonalari, anomaliyalar (yopiq qism) |
+| `GET /api/v1/analytics/compass` | Strategik kompas koeffitsiyentlari: baza, κ, τ (yopiq qism) |
+| `GET, POST /api/v1/goalposts`, `POST /goalposts/{id}/{approve,reject}` | P5/P95 chegarasini taklif qilish; qarorni boshqa metodolog qabul qiladi |
 | `POST /api/v1/scenario?format=json\|csv\|xlsx` | «Agar shunday qilinsa»: koeffitsiyent va qiymatlarni o'zgartirib ko'rish |
 | `GET /api/v1/districts`, `/districts/metrics`, `/districts/values?metric=`, `/districts/{code}`, `/districts/compare?codes=` | 206 tuman va shahar, 15 ko'rsatkich |
 | `GET /api/v1/districts/gaps?metric=`, `/districts/{code}/gaps` | O'xshash tumanlarga nisbatan yetishmovchilik (yopiq qism) |
