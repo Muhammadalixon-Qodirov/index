@@ -17,7 +17,7 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 
 ## Tez boshlash
 
-Talablar: Go 1.25+, Python 3.12+, PostgreSQL 16+ (lokal klaster `make db-init` bilan yaratiladi).
+Talablar: Go 1.25+, Python 3.12+, Node.js 20+, PostgreSQL 16+ (lokal klaster `make db-init` bilan yaratiladi).
 
 ```sh
 make db-init     # .pgdata/ da PostgreSQL, port 5433
@@ -26,10 +26,13 @@ make seed        # data/ paketini yuklash
 make compute     # hisob sikli (joriy metodologiya) — natija bazaga yoziladi
 make demo        # har bir roldan foydalanuvchi, 1.0, 1.1 va 1.2 sikllari, 1.0 ning rasmiy e'loni
 make run         # API: http://localhost:8080/api/v1/meta
+make web-setup   # sayt paketlari (bir marta)
+make web         # sayt: http://localhost:3000
 make test        # unit va integratsion testlar
 make analytics-setup   # Python muhiti (bir marta)
 make analyze     # oxirgi sikllar va tumanlar tahlili
 make test-analytics    # tahlil moduli testlari
+make test-web    # sayt testlari
 make verify      # oraliq hisobot natijalarini bazasiz qayta hosil qilish
 ```
 
@@ -66,10 +69,12 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `GET /api/v1/analytics/{sensitivity,clusters}` | Sezgirlik tahlili, K1–K4 toifalari izohi (ochiq) |
 | `GET /api/v1/analytics/{forecast,risk-zones,anomalies}` | Prognoz, xavf zonalari, anomaliyalar (yopiq qism) |
 | `POST /api/v1/scenario?format=json\|csv\|xlsx` | «Agar shunday qilinsa»: koeffitsiyent va qiymatlarni o'zgartirib ko'rish |
-| `GET /api/v1/districts`, `/districts/metrics`, `/districts/{code}`, `/districts/compare?codes=` | 206 tuman va shahar, 15 ko'rsatkich |
+| `GET /api/v1/districts`, `/districts/metrics`, `/districts/values?metric=`, `/districts/{code}`, `/districts/compare?codes=` | 206 tuman va shahar, 15 ko'rsatkich |
 | `GET /api/v1/districts/gaps?metric=`, `/districts/{code}/gaps` | O'xshash tumanlarga nisbatan yetishmovchilik (yopiq qism) |
 
 Tahlil modellari va ularning aniqligi: [`docs/tahlil.md`](docs/tahlil.md).
+
+Sayt tuzilishi: [`web/README.md`](web/README.md).
 
 Ma'lumot yig'ish va sifat nazorati: [`docs/malumot-sifati.md`](docs/malumot-sifati.md).
 

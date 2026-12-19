@@ -13,7 +13,7 @@ export INDEX_DATABASE_URL ?= $(DB_URL)
 PYTHON ?= python3
 VENV := analytics/.venv
 
-.PHONY: help db-init db-start db-stop db-reset build migrate seed compute demo quality siat-check siat-sync verify run test test-unit test-analytics analytics-setup analyze vet fmt
+.PHONY: help db-init db-start db-stop db-reset build migrate seed compute demo quality siat-check siat-sync verify run test test-unit test-analytics analytics-setup analyze vet fmt web-setup web web-build test-web
 
 help: ## buyruqlar ro'yxati
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -88,3 +88,15 @@ vet: ## statik tahlil va format tekshiruvi
 
 fmt: ## kodni formatlash
 	gofmt -w core db
+
+web-setup: ## sayt uchun paketlar
+	cd web && npm ci
+
+web: ## saytni ishlab chiqish rejimida ishga tushirish (:3000, API :8080 da bo'lishi kerak)
+	cd web && npm run dev
+
+web-build: ## saytni yig'ish
+	cd web && npm run build
+
+test-web: ## sayt testlari va tiplar tekshiruvi
+	cd web && npx next typegen && npm run typecheck && npm test
