@@ -36,6 +36,7 @@ const (
 	PermAuditRead        Permission = "audit.read"         // audit jurnalini ko'rish
 	PermDataEnter        Permission = "data.enter"         // ma'lumot kiritish, yuklash va muammolarni yopish
 	PermQualityRead      Permission = "quality.read"       // sifat paneli va yuklash jurnali
+	PermAnalyticsRead    Permission = "analytics.read"     // prognoz, xavf zonalari, ssenariy, tuman yetishmovchiligi
 	PermGoalpostPropose  Permission = "goalposts.propose"  // chegara qiymatini taklif qilish
 	PermGoalpostApprove  Permission = "goalposts.approve"  // chegara qiymatini tasdiqlash
 	PermAssignmentsAck   Permission = "assignments.ack"    // topshiriq bilan tanishish
@@ -46,12 +47,14 @@ const (
 // qarorlar qabul qilmaydi va natijani e'lon qilmaydi; metodolog esa foydalanuvchi yarata olmaydi.
 var rolePerms = map[Role][]Permission{
 	Researcher: {PermAPIKeys},
-	Agency:     {PermAPIKeys, PermAssignmentsAck},
-	Regional:   {PermAPIKeys, PermAssignmentsAck},
-	Operator:   {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermDataEnter, PermQualityRead, PermAssignmentsAdmin},
+	Agency:     {PermAPIKeys, PermAnalyticsRead, PermAssignmentsAck},
+	Regional:   {PermAPIKeys, PermAnalyticsRead, PermAssignmentsAck},
+	Operator: {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermDataEnter, PermQualityRead, PermAnalyticsRead,
+		PermAssignmentsAdmin},
 	Methodologist: {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermRunsPublish,
-		PermQualityRead, PermGoalpostPropose, PermGoalpostApprove},
-	Admin: {PermAPIKeys, PermRunsInternal, PermUsersManage, PermAuditRead, PermQualityRead, PermAssignmentsAdmin},
+		PermQualityRead, PermAnalyticsRead, PermGoalpostPropose, PermGoalpostApprove},
+	Admin: {PermAPIKeys, PermRunsInternal, PermUsersManage, PermAuditRead, PermQualityRead, PermAnalyticsRead,
+		PermAssignmentsAdmin},
 }
 
 // Can rol ruxsatini tekshiradi.

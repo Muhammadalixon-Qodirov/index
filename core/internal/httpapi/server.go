@@ -109,6 +109,22 @@ func (s *Server) Handler() http.Handler {
 	handle("GET /api/v1/geo/hithi", s.geoHITHI)
 	handle("GET /api/v1/export/{dataset}", s.export)
 
+	// Tahlil (analytics moduli natijalari). Prognoz, xavf zonalari va ssenariy — yopiq qism.
+	handle("GET /api/v1/analytics/sensitivity", s.sensitivity)
+	handle("GET /api/v1/analytics/clusters", s.clusterProfiles)
+	handle("GET /api/v1/analytics/forecast", requirePerm(auth.PermAnalyticsRead, s.forecast))
+	handle("GET /api/v1/analytics/risk-zones", requirePerm(auth.PermAnalyticsRead, s.riskZones))
+	handle("GET /api/v1/analytics/anomalies", requirePerm(auth.PermQualityRead, s.anomalies))
+	handle("POST /api/v1/scenario", requirePerm(auth.PermAnalyticsRead, s.scenario))
+
+	// Tumanlar: qiymatlar ochiq, yetishmovchilik bahosi — yopiq qism.
+	handle("GET /api/v1/districts", s.listDistricts)
+	handle("GET /api/v1/districts/metrics", s.listDistrictMetrics)
+	handle("GET /api/v1/districts/compare", s.compareDistricts)
+	handle("GET /api/v1/districts/gaps", requirePerm(auth.PermAnalyticsRead, s.districtGaps))
+	handle("GET /api/v1/districts/{code}", s.getDistrict)
+	handle("GET /api/v1/districts/{code}/gaps", requirePerm(auth.PermAnalyticsRead, s.districtProfile))
+
 	// Hisob sikllari.
 	handle("GET /api/v1/runs", s.listRuns)
 	handle("GET /api/v1/runs/{id}", s.getRun)
