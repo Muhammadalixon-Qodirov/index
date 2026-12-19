@@ -12,6 +12,7 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 | `core/` | Go — API, hisoblash yadrosi, auth, audit, qarorlar moduli |
 | `analytics/` | Python — prognoz, anomaliyalar, klasterlar izohi, sezgirlik, xavf zonalari, tumanlar |
 | `web/` | Next.js + TypeScript — ochiq, yopiq va ma'muriy qism (uz / ru / en) |
+| `deploy/` | systemd, nginx va reliz skripti |
 | `db/` | PostgreSQL migratsiyalari |
 | `data/` | Hududlar, yo'nalishlar, indikatorlar, panel ma'lumotlari, nazorat qiymatlari, lex.uz hujjatlari |
 
@@ -36,6 +37,7 @@ make test-web    # sayt testlari
 make verify      # oraliq hisobot natijalarini bazasiz qayta hosil qilish
 ```
 
+Yordamchi: [`docs/yordamchi.md`](docs/yordamchi.md). Serverga o'rnatish: [`docs/deploy.md`](docs/deploy.md).
 Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`](docs/metodologiya.md).
 
 | Endpoint | Tavsif |
@@ -54,6 +56,7 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `GET /api/v1/results/regions/{soato}`, `/results/indicators/{code}` | Hudud va indikator kesimi |
 | `GET /api/v1/geo/hithi` | HITHI xaritasi (GeoJSON) |
 | `GET /api/v1/export/{dataset}?format=csv\|json\|xlsx` | `hithi`, `directions`, `iti`, `indicator-scores`, `strategy`, `observations` |
+| `POST /api/v1/ask` | Yordamchi: oddiy tildagi savolga rasmiy natija va hujjatlar asosida javob |
 | `GET /api/v1/runs?methodology=&status=&limit=` | Hisob sikllari |
 | `GET /api/v1/runs/{id}` | Sikl holati, 10 bosqich va ko'rsatkichlari |
 
