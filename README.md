@@ -15,4 +15,30 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 | `db/` | PostgreSQL migratsiyalari |
 | `data/` | Hududlar, yo'nalishlar, indikatorlar, panel ma'lumotlari, nazorat qiymatlari |
 
-Ishlab chiqish rejasi: [`docs/REJA.md`](docs/REJA.md)
+## Tez boshlash
+
+Talablar: Go 1.25+, PostgreSQL 16+ (lokal klaster `make db-init` bilan yaratiladi).
+
+```sh
+make db-init     # .pgdata/ da PostgreSQL, port 5433
+make migrate     # sxemani yaratish
+make seed        # data/ paketini yuklash
+make run         # API: http://localhost:8080/api/v1/meta
+make test        # unit va integratsion testlar
+```
+
+| Endpoint | Tavsif |
+|---|---|
+| `GET /api/v1/meta` | Xizmat holati, joriy metodologiya, ma'lumot hajmi |
+| `GET /api/v1/regions`, `/regions/{soato}` | Hududlar reyestri |
+| `GET /api/v1/directions` | 12 yo'nalish va ularning guruhlari |
+| `GET /api/v1/indicators?direction=&status=` | Indikatorlar reyestri, qamrov statistikasi bilan |
+| `GET /api/v1/indicators/{code}` | Indikator pasporti va manbasi |
+| `GET /api/v1/indicators/{code}/observations?region=&from=&to=&scope=` | Xom qiymatlar |
+| `GET /api/v1/methodology/versions` | Metodologiya versiyalari |
+| `GET /api/v1/sources` | Ma'lumot manbalari |
+| `GET /api/v1/geo/regions` | Hudud chegaralari (GeoJSON) |
+
+Xatolar RFC 9457 formatida: [`docs/api/problems.md`](docs/api/problems.md).
+
+Ishlab chiqish rejasi: [`docs/REJA.md`](docs/REJA.md) · Ma'lumot paketi: [`data/README.md`](data/README.md)

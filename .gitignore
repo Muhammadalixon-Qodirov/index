@@ -1,5 +1,5 @@
 # Go
-/core/bin/
+/bin/
 *.test
 *.out
 coverage.*
