@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { Logo } from "@/components/logo";
 import { Motion, ThemeToggle } from "@/components/motion";
 import { L, LangSwitch, Nav, YearSelect } from "@/components/nav";
 import { api } from "@/lib/api";
@@ -39,10 +40,7 @@ export default async function Layout({ children, params }: Props) {
           <Suspense>
             <div className="wrap bar">
               <L className="brand" href={`/${lang}`}>
-                <svg viewBox="0 0 34 34" aria-hidden="true">
-                  <rect width="34" height="34" rx="9" fill="#0e3d7e" /><path d="M6 17h22" stroke="#6aabf1" strokeWidth="2" />
-                  {[8, 17, 22, 27].map((x) => <circle key={x} cx={x} cy="17" r="3" fill="#fff" />)}
-                </svg>
+                <Logo />
                 <b>INDEX</b><span>{t("full")}</span>
               </L>
               <form className="quick" role="search" action={`/${lang}/search`}>
