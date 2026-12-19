@@ -15,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/audit"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/engine"
 )
 
@@ -39,18 +40,32 @@ func NewRunner(db *pgxpool.Pool, log *slog.Logger) *Runner {
 type Request struct {
 	Methodology string
 	Compass     string
-	CreatedBy   *int64
+	Actor       *Actor // nil — tizim (CLI)
 }
 
 // Create navbatga yangi sikl qo'shadi va uning identifikatorini qaytaradi.
 func (r *Runner) Create(ctx context.Context, req Request) (int64, error) {
 	var id int64
-	err := r.db.QueryRow(ctx, `
-		INSERT INTO calc.run (methodology, compass, created_by, params)
-		SELECT coalesce(nullif($1, ''), (SELECT version FROM ref.methodology_version WHERE is_current)),
-		       coalesce(nullif($2, ''), (SELECT version FROM cfg.compass WHERE is_current)),
-		       $3, '{}'
-		RETURNING id`, req.Methodology, req.Compass, req.CreatedBy).Scan(&id)
+	var createdBy *int64
+	ev := audit.Event{Action: "run.create", ObjectType: "calc.run"}
+	if req.Actor != nil {
+		createdBy = &req.Actor.UserID
+		ev.ActorID, ev.ActorRole, ev.IP = createdBy, req.Actor.Role, req.Actor.IP
+	}
+	err := pgx.BeginFunc(ctx, r.db, func(tx pgx.Tx) error {
+		var methodology string
+		if err := tx.QueryRow(ctx, `
+			INSERT INTO calc.run (methodology, compass, created_by, params)
+			SELECT coalesce(nullif($1, ''), (SELECT version FROM ref.methodology_version WHERE is_current)),
+			       coalesce(nullif($2, ''), (SELECT version FROM cfg.compass WHERE is_current)),
+			       $3, '{}'
+			RETURNING id, methodology`, req.Methodology, req.Compass, createdBy).Scan(&id, &methodology); err != nil {
+			return err
+		}
+		ev.ObjectID = fmt.Sprint(id)
+		ev.Details = map[string]any{"methodology": methodology}
+		return audit.Record(ctx, tx, ev)
+	})
 	if err != nil {
 		var pg *pgconn.PgError
 		if errors.As(err, &pg) && (pg.Code == "23502" || pg.Code == "23503") {
