@@ -13,7 +13,7 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 | `analytics/` | Python — prognoz, anomaliyalar, klasterlar izohi, sezgirlik, xavf zonalari, tumanlar |
 | `web/` | Next.js + TypeScript — ochiq, yopiq va ma'muriy qism (uz / ru / en) |
 | `db/` | PostgreSQL migratsiyalari |
-| `data/` | Hududlar, yo'nalishlar, indikatorlar, panel ma'lumotlari, nazorat qiymatlari |
+| `data/` | Hududlar, yo'nalishlar, indikatorlar, panel ma'lumotlari, nazorat qiymatlari, lex.uz hujjatlari |
 
 ## Tez boshlash
 
@@ -73,8 +73,14 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `POST /api/v1/scenario?format=json\|csv\|xlsx` | «Agar shunday qilinsa»: koeffitsiyent va qiymatlarni o'zgartirib ko'rish |
 | `GET /api/v1/districts`, `/districts/metrics`, `/districts/values?metric=`, `/districts/{code}`, `/districts/compare?codes=` | 206 tuman va shahar, 15 ko'rsatkich |
 | `GET /api/v1/districts/gaps?metric=`, `/districts/{code}/gaps` | O'xshash tumanlarga nisbatan yetishmovchilik (yopiq qism) |
+| `GET /api/v1/regions/{soato}/documents`, `/executors` | Hududga oid hujjatlar, ijrochilar reyestri (ochiq) |
+| `GET /api/v1/assignments`, `/assignments/{id}`, `POST …/{open,ack}` | O'ziga tegishli topshiriqlar va «tanishdim» belgisi |
+| `GET /api/v1/notices`, `POST /notices/read` | Xabarnomalar |
+| `/api/v1/documents`, `/documents/{id}/{send,dismiss,reopen}`, `/documents/sync`, `PATCH /tasks/{id}` | Operator: tekshirish, yuborish, lex.uz dan yig'ish |
 
 Tahlil modellari va ularning aniqligi: [`docs/tahlil.md`](docs/tahlil.md).
+
+Qaror va topshiriqlar moduli: [`docs/qarorlar.md`](docs/qarorlar.md).
 
 Sayt tuzilishi: [`web/README.md`](web/README.md).
 

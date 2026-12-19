@@ -59,7 +59,7 @@ index/
 | `cfg` | goalpost (+ taklif/tasdiq), dbni_base, cluster_coef, trend_coef, expert_mix, setting |
 | `calc` | run, run_stage, indicator_score, direction_score, hithi, iti, convergence, strategy_mix |
 | `ml` | job, forecast, backtest, anomaly, cluster_profile, sensitivity, risk_zone, district_gap, district_peer (analytics yozadi) |
-| `legal` | document, assignment, assignment_region, acknowledgement, notification |
+| `legal` | executor, direction_keyword, document, paragraph, task, task_executor, task_region, receipt, notice |
 | `iam` | org, app_user, api_key, session, login_attempt |
 | `audit` | event (faqat INSERT; UPDATE/DELETE trigger bilan taqiqlangan), signature |
 
@@ -88,7 +88,7 @@ avtomatik test sifatida; bir xil kirish → bir xil natija testi.
 | 2 | Hisoblash | 10 bosqichli sikl, jonli progress, rasmiy e'lon (E-IMZO), versiyalar |
 | 3 | Vizualizatsiya | dashbord, xarita, matritsa, ITI, yo'nalishlar, indikatorlar, hudud sahifasi, solishtirish, qidiruv, metodologiya |
 | 4 | Intellektual tahlil | anomaliya, prognoz (backtest + ishonch oralig'i), xavf zonalari, kompas, ssenariy, AI yordamchi |
-| 5 | Qarorlar va topshiriqlar | lex.uz / regulation.gov.uz hujjatlari, topshiriq ajratish, filtrlash, qisqa mazmun, «tanishdim», nazorat jadvali, eslatmalar |
+| 5 | Qarorlar va topshiriqlar | lex.uz hujjatlari (regulation.gov.uz avtomatik o'qishni taqiqlagan, kelishuv kerak), topshiriq ajratish, filtrlash, qisqa mazmun, «tanishdim», nazorat jadvali, eslatmalar |
 | 6 | Ochiq ma'lumot | ochiq API (kalit, limit), CSV/XLSX/JSON/PDF, GeoJSON, litsenziya va iqtibos |
 | 7 | Ma'muriy | foydalanuvchilar, reyestrlar, chegara qiymatlari (2 kishi), strategik konfiguratsiya, sozlamalar |
 | 8 | Xavfsizlik | 7 rol, server va interfeysda tekshiruv, parol siyosati, bloklash, audit, imzo |

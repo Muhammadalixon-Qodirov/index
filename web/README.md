@@ -37,6 +37,8 @@ Qoidalar:
 | Bo'lim | Kimga |
 |---|---|
 | Prognoz, xavf zonalari, strategik kompas, ssenariy, tuman yetishmovchiligi | tadqiqotchidan boshqa barcha rollar |
+| Topshiriqlar: o'ziga tegishlisi, «tanishdim» belgisi | idora xodimi, hududiy nazoratchi |
+| Qaror va topshiriqlar: tekshirish, yuborish, nazorat | operator, administrator |
 | Ma'lumot sifati, hisob sikllari | operator, metodolog, administrator |
 | Ma'lumot kiritish | operator |
 | Chegara qiymatlari | metodolog (taklifni boshqa metodolog tasdiqlaydi) |
