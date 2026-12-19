@@ -13,7 +13,7 @@ export function L({ href, ...rest }: Omit<ComponentProps<typeof Link>, "href"> &
 }
 
 const PAGES = [["home", ""], ["map", "/map"], ["matrix", "/matrix"], ["inequality", "/inequality"], ["directions", "/directions"],
-  ["indicators", "/indicators"], ["compare", "/compare"], ["districts", "/districts"], ["methodology", "/methodology"],
+  ["indicators", "/indicators"], ["compare", "/compare"], ["districts", "/districts"], ["ask", "/ask"], ["methodology", "/methodology"],
   ["sources", "/data"]] as const;
 
 export function Nav({ lang }: { lang: Lang }) {
