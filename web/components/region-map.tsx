@@ -1,73 +1,55 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useId, useState, type CSSProperties, type PointerEvent } from "react";
+import { useState, type PointerEvent, type ReactNode } from "react";
 import type { Shape } from "@/lib/geo";
 
-export interface Area { id: number; name: string; text: string; tone: string; href: string; value?: number | null }
+export interface Area { id: number; name: string; label: string; text: string; tone: number }
 
-const LAYERS = 18;
-const TILT = 0.7;
-const TALLEST = 70;
+/** Kichik hududlarning yorlig'i chegaradan tashqarida, chiziq bilan ulanadi (xarita 800 birlik kenglikda). */
+const OUTSIDE: Record<number, [number, number]> = {
+  1726: [588, 172], 1727: [706, 172], 1714: [776, 214], 1703: [842, 262], 1730: [768, 408], 1724: [664, 426], 1733: [140, 346], 1722: [656, 494],
+};
 
-/**
- * Xarita. Xuddi shu ma'lumot sahifada jadval ko'rinishida ham bor.
- * relief: har bir hudud o'z ballicha ko'tariladi; balandlik noldan boshlanadi, farq bo'rttirilmaydi.
- */
-export function RegionMap({ shapes, width, height, areas, label, relief = false }: {
-  shapes: Shape[]; width: number; height: number; areas: Area[]; label: string; relief?: boolean;
+/** Xarita: har bir hudud ustida nomi va qiymati yozilgan. Xuddi shu ma'lumot yonidagi ro'yxatda ham bor. */
+export function RegionMap({ shapes, width, height, areas, label, picked, onPick, details }: {
+  shapes: Shape[]; width: number; height: number; areas: Area[]; label: string;
+  picked: number | null; onPick: (id: number) => void; details: (id: number) => ReactNode;
 }) {
-  const router = useRouter();
-  const uid = useId();
-  const [tip, setTip] = useState<{ area: Area; x: number; y: number } | null>(null);
-  const order = new Map(areas.map((a, i) => [a.id, i]));
-  const move = (area: Area) => (e: PointerEvent) => {
+  const [tip, setTip] = useState<{ id: number; x: number; y: number } | null>(null);
+  const move = (id: number) => (e: PointerEvent) => {
+    if (e.pointerType === "touch") return;
     const r = e.currentTarget.closest(".map")!.getBoundingClientRect();
-    setTip({ area, x: e.clientX - r.left, y: e.clientY - r.top });
+    setTip({ id, x: e.clientX - r.left, y: e.clientY - r.top });
   };
-  const top = Math.max(1, ...areas.map((a) => a.value ?? 0));
-  const tall = (a: Area) => ((a.value ?? 0) / top) * TALLEST;
-  // Janubdagi hudud shimoldagisining oldida turadi.
-  const drawn = relief ? [...shapes].sort((a, b) => a.y - b.y) : shapes;
-  const flags = relief ? [areas[0], areas.at(-1)] : [];
+  const items = shapes.flatMap((s) => {
+    const a = areas.find((x) => x.id === s.id);
+    return a ? [{ s, a }] : [];
+  });
+  // Tanlangan hudud chegarasi qo'shnilari ostida qolmasin.
+  const drawn = [...items].sort((x, y) => Number(x.a.id === picked) - Number(y.a.id === picked));
   return (
-    <div className={relief ? "map relief" : "map"}>
-      <svg viewBox={relief ? `0 ${-TALLEST} ${width} ${Math.ceil(height * TILT) + TALLEST + 6}` : `0 0 ${width} ${height}`} role="group" aria-label={label}>
-        {relief && <defs>{shapes.map((s) => <path key={s.id} id={`${uid}${s.id}`} d={s.d} transform={`scale(1 ${TILT})`} />)}</defs>}
-        {drawn.map((s) => {
-          const i = order.get(s.id);
-          if (i == null) return null;
-          const a = areas[i]!;
-          return (
-            <a key={s.id} href={a.href} aria-label={`${a.name}: ${a.text}`} style={{ "--i": i, "--h": tall(a).toFixed(1) } as CSSProperties}
-              onClick={(e) => { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); router.push(a.href); } }}
-              onFocus={() => setTip({ area: a, x: 12, y: 12 })} onBlur={() => setTip(null)}>
-              {relief
-                ? <g data-tone={a.tone} onPointerMove={move(a)} onPointerLeave={() => setTip(null)}>
-                    {Array.from({ length: LAYERS + 1 }, (_, k) =>
-                      <use key={k} href={`#${uid}${s.id}`} className={k === LAYERS ? "roof" : "wall"} style={{ "--k": (k / LAYERS).toFixed(3) } as CSSProperties} />)}
-                  </g>
-                : <path d={s.d} data-tone={a.tone} onPointerMove={move(a)} onPointerLeave={() => setTip(null)} />}
-            </a>
-          );
-        })}
-        {flags.map((a) => {
-          const s = a && shapes.find((x) => x.id === a.id);
-          if (!a || !s) return null;
-          const y = s.y * TILT - tall(a);
-          return (
-            <g key={a.id} className="flag" aria-hidden="true">
-              <path d={`M${s.x} ${y}V${y - 46}`} /><circle cx={s.x} cy={y} r={4} />
-              <text x={s.x} y={y - 54} textAnchor={s.x > width / 2 ? "end" : "start"}><tspan>{a.text}</tspan> {a.name}</text>
-            </g>
-          );
-        })}
+    <div className="map">
+      <svg viewBox={`0 0 ${width + 90} ${height}`} role="group" aria-label={label}>
+        {drawn.map(({ s, a }) => (
+          <path key={a.id} d={s.d} data-tone={a.tone} role="button" tabIndex={0} aria-pressed={a.id === picked} aria-label={`${a.name}: ${a.text}`}
+            onClick={() => onPick(a.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(a.id); } }}
+            onPointerMove={move(a.id)} onPointerLeave={() => setTip(null)} />
+        ))}
+        <g className="labels" aria-hidden="true" data-long={areas.some((a) => a.text.length > 5) || undefined}>
+          {items.map(({ s, a }) => {
+            const out = OUTSIDE[a.id];
+            const [x, y] = out ?? [s.x, s.y];
+            return (
+              <g key={a.id} data-tone={out ? undefined : a.tone}>
+                {out && <><path d={`M${s.x} ${s.y}L${x} ${y > s.y + 20 ? y - 30 : y + 8}`} /><circle cx={s.x} cy={s.y} r={2.5} /></>}
+                <text x={x} y={y - 14} className="name">{a.label}</text>
+                <text x={x} y={y + 3} className="value">{a.text}</text>
+              </g>
+            );
+          })}
+        </g>
       </svg>
-      {tip && (
-        <div className="tip" style={{ left: `min(${tip.x + 14}px, calc(100% - 190px))`, top: tip.y + 14 }}>
-          <b>{tip.area.text}</b> {tip.area.name}
-        </div>
-      )}
+      {tip && <div className="tip" style={{ left: `min(${tip.x + 14}px, calc(100% - 215px))`, top: tip.y + 14 }}>{details(tip.id)}</div>}
     </div>
   );
 }

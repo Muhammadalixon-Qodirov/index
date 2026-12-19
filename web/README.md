@@ -16,7 +16,7 @@ make test-web     # testlar va tiplar
 |---|---|
 | `app/[lang]/` | Sahifalar. Til manzilda: `/uz`, `/ru`, `/en` |
 | `app/[lang]/cabinet/`, `app/[lang]/login/` | Yopiq qism: xodimlar kabineti va kirish |
-| `components/` | Grafiklar (SVG), xarita, navigatsiya |
+| `components/` | Grafiklar (SVG), navigatsiya; `explorer.tsx` — interaktiv xarita, `atlas.tsx` — uning ma'lumoti |
 | `lib/i18n.ts`, `lib/content.ts` | Uch tildagi matnlar, atamalar, birliklar |
 | `lib/api.ts` | Ochiq ma'lumot mijozi (faqat serverda, javob 5 daqiqa saqlanadi) |
 | `lib/closed.ts`, `lib/send.ts` | Yopiq so'rovlar: serverda o'qish (keshsiz), brauzerdan yozish |

@@ -31,11 +31,12 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
   const scale = ticks(Math.min(...all, ...(range ?? [])), Math.max(...all, ...(range ?? [])));
   const [lo, hi] = [scale[0]!, scale.at(-1)!];
   const named = series.length > 1 && width >= 560;
-  const pad = { l: 44, r: named ? 150 : 16, t: 12, b: 28 };
+  const tickDigits = decimals(scale);
+  // Chap chetda eng uzun son to'liq sig'sin.
+  const pad = { l: Math.max(44, 12 + 7.5 * Math.max(...scale.map((v) => num(v, lang, tickDigits).length))), r: named ? 150 : 16, t: 12, b: 28 };
   const x = (i: number) => pad.l + (i / Math.max(1, years.length - 1)) * (width - pad.l - pad.r);
   const y = (v: number) => pad.t + ((hi - v) / (hi - lo)) * (height - pad.t - pad.b);
   const every = Math.ceil(years.length / Math.max(2, Math.floor((width - pad.l - pad.r) / 52)));
-  const tickDigits = decimals(scale);
   const path = (v: (number | null)[]) => v.reduce((d, p, i) =>
     p == null ? d : `${d}${i > 0 && v[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)} ${y(p).toFixed(1)}`, "");
   const ribbon = (v: Interval) => {
@@ -77,7 +78,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
               </g>
             );
           })}
-          {intervals.map((v, i) => <polygon key={v.name} points={ribbon(v)} className="ribbon drawn" data-slot="2" data-depth={i} />)}
+          {intervals.map((v, i) => <polygon key={v.name} points={ribbon(v)} className="ribbon" data-slot="2" data-depth={i} />)}
           {scale.map((v) => (
             <g key={v}>
               <line x1={pad.l} x2={width - pad.r} y1={y(v)} y2={y(v)} className="grid" />
@@ -89,7 +90,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
           ))}
           {focus != null && <line x1={x(focus)} x2={x(focus)} y1={pad.t} y2={height - pad.b} className="cross" />}
           {series.map((s, i) => (
-            <g key={s.name} data-slot={s.slot} className="drawn">
+            <g key={s.name} data-slot={s.slot}>
               <path d={path(s.values)} className="line" />
               {focus != null && s.values[focus] != null
                 ? <circle cx={x(focus)} cy={y(s.values[focus]!)} r={5} className="dot" />

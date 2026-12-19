@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { Logo } from "@/components/logo";
-import { Motion, ThemeToggle } from "@/components/motion";
+import { ThemeToggle } from "@/components/theme";
 import { L, LangSwitch, Nav, YearSelect } from "@/components/nav";
 import { api } from "@/lib/api";
 import { cabinetText } from "@/lib/cabinet-text";
@@ -28,8 +28,7 @@ export default async function Layout({ children, params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = translator(lang);
-  const chosen = (await cookies()).get("theme")?.value;
-  const theme = chosen === "light" || chosen === "dark" ? chosen : undefined;
+  const theme = (await cookies()).get("theme")?.value === "dark" ? "dark" : "light";
   // API ishlamasa ham qobiq ochiladi, xatoni sahifaning o'zi ko'rsatadi.
   const run = await api.overview().then((r) => r.run, () => null);
   return (
@@ -51,7 +50,7 @@ export default async function Layout({ children, params }: Props) {
               <ThemeToggle lang={lang} theme={theme} />
               <Link className="cabinet-link" href={`/${lang}/cabinet`} prefetch={false}>{cabinetText(lang)("cabinet")}</Link>
             </div>
-            <div className="wrap nav-row"><Nav lang={lang} /></div>
+            <div className="nav-row"><div className="wrap"><Nav lang={lang} /></div></div>
           </Suspense>
         </header>
         <main id="main" className="wrap">{children}</main>
@@ -59,7 +58,6 @@ export default async function Layout({ children, params }: Props) {
           {run && <p>{t("official")}: {t("methodologyV")} {run.methodology}, {t("run")} №{run.id}, <span className="mono">{run.input_hash.slice(0, 12)}</span></p>}
           <p>{t("license")} {t("boundaries")}</p>
         </footer>
-        <Motion />
       </body>
     </html>
   );
