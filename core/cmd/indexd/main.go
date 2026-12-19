@@ -20,10 +20,12 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
 	"github.com/Muhammadalixon-Qodirov/index/db"
 )
@@ -78,6 +80,12 @@ func run(args []string) error {
 			return err
 		}
 		return cmdCompute(ctx, cfg, log, *m, *c)
+	case "user":
+		return cmdUser(ctx, cfg, args[1:])
+	case "publish":
+		return cmdPublish(ctx, cfg, log, args[1:])
+	case "demo":
+		return cmdDemo(ctx, cfg, log, args[1:])
 	case "serve":
 		fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 		migrate := fs.Bool("migrate", false, "ishga tushishdan oldin migratsiyalarni qo'llash")
@@ -156,7 +164,22 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	}
 	defer pool.Close()
 
-	api := httpapi.New(httpapi.Options{DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version})
+	signer, err := sign.NewMock(ctx, pool)
+	if err != nil {
+		return fmt.Errorf("imzo provayderi: %w", err)
+	}
+	log.Warn("E-IMZO demo rejimida (eimzo-mock): imzolar faqat shu tizim ichida haqiqiy")
+	api := httpapi.New(httpapi.Options{
+		DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version,
+		Auth:                 auth.NewService(pool, cfg.SessionTTL),
+		Signer:               signer,
+		Runner:               calc.NewRunner(pool, log),
+		AnonymousHourlyLimit: cfg.AnonymousHourlyLimit,
+		CookieSecure:         cfg.CookieSecure,
+		TrustProxy:           cfg.TrustProxy,
+		SessionTTL:           cfg.SessionTTL,
+		Background:           ctx,
+	})
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
 		Handler:           api.Handler(),
@@ -198,6 +221,11 @@ buyruqlar:
   seed [-data DIR]     boshlang'ich ma'lumot paketini yuklash
   serve [-migrate]     HTTP API ni ishga tushirish
   compute [-methodology V]  hisob siklini bajarish va natijani saqlash
+  user add -login L -name N -role R [-region SOATO] [-org NOM -org-kind TUR]
+                       foydalanuvchi yaratish (parol: INDEX_NEW_PASSWORD yoki stdin)
+  publish -run ID -login L
+                       siklni rasmiy e'lon qilish (imzo paroli: INDEX_SIGN_PASSWORD yoki stdin)
+  demo                 namoyish uchun har bir roldan foydalanuvchi, hisob va rasmiy natija
   verify [-data DIR] [-scope baseline|full]
                        oraliq hisobot natijalarini bazasiz qayta hosil qilish
   version              versiyani chiqarish

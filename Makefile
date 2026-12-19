@@ -10,7 +10,7 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 
 export INDEX_DATABASE_URL ?= $(DB_URL)
 
-.PHONY: help db-init db-start db-stop db-reset build migrate seed compute verify run test test-unit vet fmt
+.PHONY: help db-init db-start db-stop db-reset build migrate seed compute demo verify run test test-unit vet fmt
 
 help: ## buyruqlar ro'yxati
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -44,6 +44,9 @@ seed: build ## data/ paketini yuklash
 
 compute: build ## hisob siklini bajarish (METHODOLOGY=1.1 — boshqa versiya)
 	./bin/indexd compute -methodology "$(METHODOLOGY)"
+
+demo: build ## namoyish foydalanuvchilari, hisob va rasmiy natija
+	./bin/indexd demo
 
 verify: build ## oraliq hisobotni bazasiz qayta hosil qilish
 	./bin/indexd verify -data data
