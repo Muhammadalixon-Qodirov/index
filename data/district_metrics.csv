@@ -1,0 +1,16 @@
+code,direction,name_uz,name_ru,name_en,unit_uz,orientation,numerator,denominator,scale,gap_unit_uz,gap_scale
+DOCTORS,AS,Shifokorlar,Врачи,Physicians,10 000 aholiga,P,2846,246,10,shifokor,10000
+BEDS,AS,Shifoxona o'rinlari,Больничные койки,Hospital beds,10 000 aholiga,P,1432,246,10000,o'rin,10000
+CLINICS,AS,Ambulator-poliklinikalar,Амбулаторно-поликлинические учреждения,Outpatient clinics,100 000 aholiga,P,1362,246,100,muassasa,100000
+INFANT_DEATHS,AS,Go'daklar o'limi,Младенческая смертность,Infant mortality,1 000 tug'ilganga,N,616,223,1000,,
+UNEMPLOYMENT,MB,Ishsizlik darajasi,Уровень безработицы,Unemployment rate,%,N,1875,,1,,
+EMPLOYMENT,MB,Mehnat resurslarining bandligi,Занятость трудовых ресурсов,Employment of labour resources,%,P,567,515,100,,
+SMALL_BUSINESS,MB,Faol kichik tadbirkorlik subyektlari,Действующие субъекты малого бизнеса,Active small businesses,1 000 aholiga,P,261,246,1,subyekt,1000
+WAGE,DM,O'rtacha oylik ish haqi,Среднемесячная заработная плата,Average monthly wage,ming so'm,P,500,,0.001,,
+RETAIL,DM,Jon boshiga chakana savdo,Розничная торговля на душу населения,Retail trade per capita,ming so'm,P,2706,,1,,
+SERVICES,DM,Jon boshiga bozor xizmatlari,Рыночные услуги на душу населения,Market services per capita,ming so'm,P,3414,,1,,
+INVESTMENT,HI,Jon boshiga investitsiyalar,Инвестиции на душу населения,Investment per capita,ming so'm,P,1328,,1,,
+WATER,UJ,Ichimlik suvi bilan ta'minlangan uylar,Жильё с питьевой водой,Dwellings with drinking water,%,P,2631,,1,,
+SEWERAGE,UJ,Kanalizatsiyaga ulangan uylar,Жильё с канализацией,Dwellings with sewerage,%,P,1242,,1,,
+GAS,UJ,Tabiiy gaz bilan ta'minlangan uylar,Жильё с природным газом,Dwellings with natural gas,%,P,1243,,1,,
+NEW_HOUSING,UJ,Foydalanishga topshirilgan uy-joy,Введённое жильё,New housing completed,1 000 aholiga kv. m,P,1905,246,1000,,

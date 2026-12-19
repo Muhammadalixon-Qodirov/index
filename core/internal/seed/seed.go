@@ -28,6 +28,7 @@ type Stats struct {
 	Regions, Directions, Indicators, Sources int
 	Observations, Goalposts, CompassCells    int
 	Bindings                                 int // SIAT to'plami ma'lum indikatorlar
+	Districts, DistrictValues                int
 }
 
 // Load dir katalogidan paketni o'qiydi va bazaga yozadi.
@@ -44,6 +45,7 @@ func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
 			{"indikatorlar", loadIndicators},
 			{"SIAT bog'lanishlari", loadBindings},
 			{"metodologiya", loadMethodology},
+			{"tumanlar", loadDistricts},
 			{"kuzatuvlar", loadObservations},
 			{"chegara qiymatlari", loadGoalposts},
 			{"strategik kompas", loadCompass},
@@ -460,6 +462,80 @@ func check4(key string, v []float64) error {
 		return fmt.Errorf("%s: 4 ta qiymat kutilgan, %d berildi", key, len(v))
 	}
 	return nil
+}
+
+// loadDistricts tumanlar panelini yozadi (tools/district_panel.py natijasi). U indeks hisobiga
+// kirmaydi: faqat tumanlarni solishtirish va yetishmovchilikni baholash uchun.
+func loadDistricts(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "districts.csv"))
+	if err != nil {
+		return err
+	}
+	for _, d := range rows {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.district (code, region, name_uz, name_ru, name_en, is_city) VALUES ($1, $2, $3, $4, $5, $6)
+			ON CONFLICT (code) DO UPDATE SET name_uz = EXCLUDED.name_uz, name_ru = EXCLUDED.name_ru,
+				name_en = EXCLUDED.name_en, is_city = EXCLUDED.is_city`,
+			atoi(d["code"]), atoi(d["region"]), d["name_uz"], d["name_ru"], d["name_en"], d["is_city"] == "true"); err != nil {
+			return fmt.Errorf("%s: %w", d["code"], err)
+		}
+		st.Districts++
+	}
+	metrics, err := readCSV(filepath.Join(dir, "district_metrics.csv"))
+	if err != nil {
+		return err
+	}
+	codes := make([]string, len(metrics))
+	for i, m := range metrics {
+		codes[i] = m["code"]
+		sets := []int{atoi(m["numerator"])}
+		if m["denominator"] != "" {
+			sets = append(sets, atoi(m["denominator"]))
+		}
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.district_metric (code, direction, sort, name_uz, name_ru, name_en, unit_uz, orientation,
+				datasets, gap_unit_uz, gap_scale)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+			ON CONFLICT (code) DO UPDATE SET direction = EXCLUDED.direction, sort = EXCLUDED.sort,
+				name_uz = EXCLUDED.name_uz, name_ru = EXCLUDED.name_ru, name_en = EXCLUDED.name_en,
+				unit_uz = EXCLUDED.unit_uz, orientation = EXCLUDED.orientation, datasets = EXCLUDED.datasets,
+				gap_unit_uz = EXCLUDED.gap_unit_uz, gap_scale = EXCLUDED.gap_scale`,
+			m["code"], m["direction"], i+1, m["name_uz"], m["name_ru"], m["name_en"], m["unit_uz"], m["orientation"],
+			sets, nullable(m["gap_unit_uz"]), nullFloat(m["gap_scale"])); err != nil {
+			return fmt.Errorf("%s: %w", m["code"], err)
+		}
+	}
+
+	if _, err := tx.Exec(ctx, `TRUNCATE obs.district_context, obs.district_observation`); err != nil {
+		return err
+	}
+	// Paketdan olib tashlangan ko'rsatkichlar.
+	if _, err := tx.Exec(ctx, `DELETE FROM ref.district_metric WHERE code <> ALL ($1)`, codes); err != nil {
+		return err
+	}
+	if rows, err = readCSV(filepath.Join(dir, "district_context.csv")); err != nil {
+		return err
+	}
+	batch := make([][]any, len(rows))
+	for i, r := range rows {
+		batch[i] = []any{int32(atoi(r["district"])), int16(atoi(r["year"])), nullFloat(r["population_thousand"]),
+			nullFloat(r["urban_share"]), nullFloat(r["density"])}
+	}
+	if _, err := tx.CopyFrom(ctx, pgx.Identifier{"obs", "district_context"},
+		[]string{"district", "year", "population_thousand", "urban_share", "density"}, pgx.CopyFromRows(batch)); err != nil {
+		return err
+	}
+	if rows, err = readCSV(filepath.Join(dir, "district_observations.csv")); err != nil {
+		return err
+	}
+	batch = make([][]any, len(rows))
+	for i, r := range rows {
+		batch[i] = []any{r["metric"], int32(atoi(r["district"])), int16(atoi(r["year"])), nullFloat(r["value"])}
+	}
+	n, err := tx.CopyFrom(ctx, pgx.Identifier{"obs", "district_observation"},
+		[]string{"metric", "district", "year", "value"}, pgx.CopyFromRows(batch))
+	st.DistrictValues = int(n)
+	return err
 }
 
 func readCSV(path string) ([]map[string]string, error) {

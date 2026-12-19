@@ -13,6 +13,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |
 | `supplementary_indicators.csv`, `supplementary_observations.csv` | Indeksga kirmaydigan 22 ta qo'shimcha hududiy qator (tahlil va qiyos uchun) |
+| `districts.csv`, `district_metrics.csv`, `district_context.csv`, `district_observations.csv` | 206 tuman va shahar, 15 ko'rsatkich, 2010–2025; indeksga kirmaydi. Hamma tumanda nol turgan yillar (kiritilmagan ma'lumot) olib tashlangan |
 | `sources.csv` | Tashqi ma'lumot manbalari va ularning ulanish rejimi |
 
 ## Qayta yig'ish
@@ -22,6 +23,7 @@ python tools/extract_research_panel.py --raw <xom.json> --results <natijalar.jso
 python tools/siat_bindings.py fetch   # ~2 500 to'plam, var/siat/ keshiga
 python tools/siat_bindings.py match   # numpy kerak; indicators.csv dan keyin ishga tushiriladi
 python tools/supplementary.py         # qo'shimcha qatorlar
+python tools/district_panel.py        # tumanlar paneli
 python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/regions.csv --out data/geo/regions.geojson
 ```
 
