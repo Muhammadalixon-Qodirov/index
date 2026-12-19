@@ -43,7 +43,7 @@ hudud va indikatorning odatdagi tebranishidan 8 marta katta bo'lsa, belgilanadi:
 - `shift` — sakrash va shu darajada qolish;
 - `break` — barcha hududlar birdan siljigan (uslub, birlik yoki soxta nol).
 
-Sifat sun'iy xato kiritib o'lchanadi: 10 marta xato 96%, 2 marta xato 67% hollarda topiladi; kataklarning
+Sifat sun'iy xato kiritib o'lchanadi: 10 marta xato 96%, 2 marta xato 66% hollarda topiladi; kataklarning
 0,3% i belgilanadi. Qiymat o'zgartirilmaydi, qaror operatorniki.
 
 ## Klasterlar izohi
