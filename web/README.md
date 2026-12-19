@@ -15,9 +15,12 @@ make test-web     # testlar va tiplar
 | Papka | Vazifasi |
 |---|---|
 | `app/[lang]/` | Sahifalar. Til manzilda: `/uz`, `/ru`, `/en` |
+| `app/[lang]/cabinet/`, `app/[lang]/login/` | Yopiq qism: xodimlar kabineti va kirish |
 | `components/` | Grafiklar (SVG), xarita, navigatsiya |
 | `lib/i18n.ts`, `lib/content.ts` | Uch tildagi matnlar, atamalar, birliklar |
-| `lib/api.ts` | API mijozi (faqat serverda) |
+| `lib/api.ts` | Ochiq ma'lumot mijozi (faqat serverda, javob 5 daqiqa saqlanadi) |
+| `lib/closed.ts`, `lib/send.ts` | Yopiq so'rovlar: serverda o'qish (keshsiz), brauzerdan yozish |
+| `lib/cabinet-text.ts` | Kabinet matnlari uch tilda |
 | `lib/scale.ts`, `lib/format.ts` | Rang pog'onalari, o'q belgilari, son yozuvi |
 
 Qoidalar:
@@ -26,3 +29,20 @@ Qoidalar:
 - Ball rangi hamma joyda bitta 7 pog'onali shkaladan olinadi va yonida son turadi.
 - Har bir xarita va grafikning jadval ko'rinishi bor.
 - To'ldirilgan qiymatlar `*` bilan belgilanadi, ma'lumot yo'q joy 0 deb ko'rsatilmaydi.
+
+## Kabinet
+
+`/uz/login` orqali ochiladi. Namoyish foydalanuvchilarini `make demo` yaratadi.
+
+| Bo'lim | Kimga |
+|---|---|
+| Prognoz, xavf zonalari, strategik kompas, ssenariy, tuman yetishmovchiligi | tadqiqotchidan boshqa barcha rollar |
+| Ma'lumot sifati, hisob sikllari | operator, metodolog, administrator |
+| Ma'lumot kiritish | operator |
+| Chegara qiymatlari | metodolog (taklifni boshqa metodolog tasdiqlaydi) |
+| Foydalanuvchilar, audit jurnali | administrator |
+| Hisobim: parol, API kalitlari | hamma; kalitlar tadqiqotchiga |
+
+Sahifa huquqqa qarab menyuni yashiradi, lekin himoya API da: u har bir so'rovda huquqni o'zi
+tekshiradi. Yozish amallari faqat `INDEX_ALLOWED_ORIGINS` dagi manzildan qabul qilinadi, shuning
+uchun sayt boshqa portda ochilsa, shu o'zgaruvchini ham o'zgartirish kerak.
