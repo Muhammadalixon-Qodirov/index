@@ -6,8 +6,8 @@ import type { Shape } from "@/lib/geo";
 export interface Area { id: number; name: string; label: string; text: string; tone: number }
 
 /** Kichik hududlarning yorlig'i chegaradan tashqarida, chiziq bilan ulanadi (xarita 800 birlik kenglikda). */
-const OUTSIDE: Record<number, [number, number]> = {
-  1726: [588, 172], 1727: [706, 172], 1714: [776, 214], 1703: [842, 262], 1730: [768, 408], 1724: [664, 426], 1733: [140, 346], 1722: [656, 494],
+export const OUTSIDE: Record<number, [number, number]> = {
+  1726: [570, 172], 1727: [706, 172], 1714: [776, 214], 1703: [842, 262], 1730: [768, 408], 1724: [664, 426], 1733: [140, 346], 1722: [656, 494],
 };
 
 /** Xarita: har bir hudud ustida nomi va qiymati yozilgan. Xuddi shu ma'lumot yonidagi ro'yxatda ham bor. */

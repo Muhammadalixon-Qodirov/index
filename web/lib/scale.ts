@@ -7,6 +7,17 @@ export function step(v: number | null | undefined): number {
   return 1 + BINS.filter((b) => v >= b).length;
 }
 
+/** Qiymatlarni yomondan yaxshiga qarab yettita teng guruhga bo'ladi: 1 (eng past) … 7; teng qiymatlar bitta guruhda. */
+export function sevenths(values: (number | null | undefined)[], lessIsBetter = false): number[] {
+  const merit = values.map((v) => (v == null ? null : lessIsBetter ? -v : v));
+  const known = merit.filter((v): v is number => v != null).sort((a, b) => a - b);
+  return merit.map((v) => {
+    if (v == null) return 0;
+    const below = known.filter((x) => x < v).length, same = known.filter((x) => x === v).length;
+    return 1 + Math.min(6, Math.floor(((below + (same - 1) / 2) / known.length) * 7));
+  });
+}
+
 /** O'q uchun yaxlit belgilar: [quyi, …, yuqori], 4–7 ta. */
 export function ticks(min: number, max: number): number[] {
   if (!(max > min)) {

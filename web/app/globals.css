@@ -170,6 +170,15 @@ i[data-tone] { background: var(--c); }
 .labels { pointer-events: none; text-anchor: middle; } .labels text { fill: var(--ink); } .labels g[data-tone] text { fill: var(--on); paint-order: stroke; stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
 .labels .name { font-size: 12px; } .labels .value { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; } .labels[data-long] .value { font-size: 14px; }
 .labels path { stroke: var(--ink-2); stroke-width: 1; fill: none; } .labels circle { fill: var(--ink-2); stroke: var(--surface); }
+.districts svg { overflow: hidden; } .districts svg > *, .districts g path { vector-effect: non-scaling-stroke; }
+.districts svg > path, .districts svg > circle { fill: var(--c); stroke: var(--surface); stroke-width: .75; cursor: pointer; } .districts svg > circle { stroke-width: 1.5; }
+.districts svg > :is(path, circle):hover { stroke: var(--ink); stroke-width: 1.75; } .districts svg > [aria-pressed="true"] { stroke: var(--ink); stroke-width: 3; }
+.districts svg > circle:focus { outline: none; } .districts svg > circle:focus-visible { stroke: var(--ink); stroke-width: 3; }
+.base path { fill: var(--band); stroke: var(--line); } .outlines path { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; pointer-events: none; }
+.labels .halo { paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; font-weight: 650; } .labels .figure { font-weight: 650; font-variant-numeric: tabular-nums; }
+.district-stage { aspect-ratio: 8 / 5.3; } .district-stage:has(svg) { aspect-ratio: auto; }
+.sevenths span:last-child { text-align: right; } .sevenths span:last-child i { border-radius: 0 5px 5px 0; } .sevenths span:nth-last-child(2) i { border-radius: 0; }
+.ranks[data-all] { max-height: 40rem; overflow-y: auto; } .ranks.long button { grid-template-columns: 2rem minmax(0, 1fr) auto; } .ranks small { display: block; color: var(--ink-2); font-size: .8rem; }
 .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; font-size: .88rem; color: var(--ink-2); } .map-key .scale { flex: 1 1 15rem; } .map-key p { flex: 2 1 18rem; }
 .explorer { display: grid; gap: 1rem; } .explorer > * { min-width: 0; } .explorer-body { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); gap: 1rem; align-items: start; }
 .explorer [data-busy="true"] { opacity: .45; }

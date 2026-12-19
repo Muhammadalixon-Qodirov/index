@@ -54,7 +54,8 @@ export function YearSelect({ lang, first, last }: { lang: Lang; first: number; l
   const path = usePathname();
   const search = useSearchParams();
   const [busy, start] = useTransition();
-  if (/^\/[a-z]{2}\/(cabinet|login)/.test(path)) return null;
+  // Tumanlar xaritasining yillar oralig'i boshqa va o'z surgichi bor.
+  if (/^\/[a-z]{2}\/(cabinet|login)/.test(path) || search.get("level") === "districts") return null;
   const asked = Number(search.get("year"));
   const value = asked >= first && asked <= last ? asked : last;
   return (

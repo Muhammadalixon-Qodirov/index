@@ -12,6 +12,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `reference/report_v1.json` | Oraliq hisobotning nazorat qiymatlari: P5/P95, yo'nalish ballari, HITHI, ITI, dispersiya |
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |
+| `geo/district_sources.csv` | 206 tuman va shaharning SOATO kodi qaysi manbadagi qaysi chegaraga mosligi (Kontur/OpenStreetMap, OCHA COD-AB, geoBoundaries). Tayyor xarita: `web/public/geo/districts.json` |
 | `supplementary_indicators.csv`, `supplementary_observations.csv` | Indeksga kirmaydigan 22 ta qo'shimcha hududiy qator (tahlil va qiyos uchun) |
 | `absolute_indicators.csv` | 96 ta mutlaq sonli indikator: 1.2 metodologiyasida 10 000 aholiga keltiriladi |
 | `districts.csv`, `district_metrics.csv`, `district_context.csv`, `district_observations.csv` | 206 tuman va shahar, 15 ko'rsatkich, 2010–2025; indeksga kirmaydi. Hamma tumanda nol turgan yillar (kiritilmagan ma'lumot) olib tashlangan |
@@ -29,6 +30,7 @@ python tools/siat_bindings.py match   # numpy kerak; indicators.csv dan keyin is
 python tools/supplementary.py         # qo'shimcha qatorlar
 python tools/district_panel.py        # tumanlar paneli
 python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/regions.csv --out data/geo/regions.geojson
+python tools/build_district_geometry.py --osm <kontur_boundaries_UZ.gpkg> --ocha <uzb_admin2.geojson> --data data --out web/public/geo/districts.json   # shapely kerak
 ```
 
 ## Rasmiy manbaga bog'lash

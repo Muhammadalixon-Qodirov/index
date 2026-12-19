@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import type { Feature } from "./geo.ts";
 import type { Name } from "./i18n.ts";
 import type { RegionDoc } from "./legal.ts";
 
@@ -78,7 +79,6 @@ export interface DistrictMetric {
 export interface District { code: number; region: number; name: Name; is_city: boolean; population_thousand: number | null }
 export interface DistrictValue extends District { value: number }
 export interface DistrictSeries extends District { metrics: Record<string, { year: number; value: number }[]> }
-export interface Feature { id: number; geometry: { type: "Polygon" | "MultiPolygon"; coordinates: number[][][] | number[][][][] } }
 export interface Methodology { version: string; title: string; description: string; per_capita: boolean; is_current: boolean }
 export interface Source { code: string; name: Name | string; url: string | null; provides: string; access: "open" | "agreement" | "permission"; in_index: boolean }
 

@@ -1,7 +1,8 @@
-import type { Feature } from "./api.ts";
+/** GeoJSON obyekti (faqat yuzali geometriya). */
+export interface Feature { id: number; geometry: { type: "Polygon" | "MultiPolygon"; coordinates: number[][][] | number[][][][] } }
 
-/** x, y — eng katta qismining o'rtasi: yorliq shu yerga qo'yiladi. */
-export interface Shape { id: number; d: string; x: number; y: number }
+/** x, y — eng katta qismining o'rtasi: yorliq shu yerga qo'yiladi. box — egallagan joyi: [chap, yuqori, o'ng, past]. */
+export interface Shape { id: number; d: string; x: number; y: number; box: [number, number, number, number] }
 
 /** Chegaralarni tekis proyeksiyada (o'rta kenglik bo'yicha) SVG yo'llariga aylantiradi. */
 export function shapes(features: Feature[], width = 800, step = 0): { shapes: Shape[]; width: number; height: number } {
@@ -22,7 +23,8 @@ export function shapes(features: Feature[], width = 800, step = 0): { shapes: Sh
     shapes: polys.map((p) => {
       const rings = p.rings.map((ring) => thin(ring.map(([x, y]): Point => [pad + (x! - x0) * k * scale, pad + (y1 - y!) * scale]), step));
       const [x, y] = centre(rings);
-      return { id: p.id, x, y, d: rings.map((ring) => "M" + ring.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L") + "Z").join("") };
+      const xs = rings.flatMap((ring) => ring.map((q) => Math.round(q[0]))), ys = rings.flatMap((ring) => ring.map((q) => Math.round(q[1])));
+      return { id: p.id, x, y, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], d: rings.map((ring) => "M" + ring.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L") + "Z").join("") };
     }),
   };
 }

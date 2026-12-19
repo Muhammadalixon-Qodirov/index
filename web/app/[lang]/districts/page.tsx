@@ -1,4 +1,5 @@
 import { LineChart } from "@/components/line-chart";
+import { L } from "@/components/nav";
 import { Head, Section } from "@/components/ui";
 import { api } from "@/lib/api";
 import { unit } from "@/lib/content";
@@ -32,7 +33,7 @@ export default async function Page(props: Props) {
   ));
   return (
     <>
-      <Head title={t("districtsTitle")}>{t("districtsText")}</Head>
+      <Head title={t("districtsTitle")} action={<L className="button" href={`/${lang}/map?level=districts&metric=${metric.code}${region ? `&region=${region.slug}` : ""}`}>{t("onMap")}</L>}>{t("districtsText")}</Head>
       <form className="filters" key={`${metric.code}${region?.slug}${a.code}${b.code}`}>
         <input type="hidden" name="year" value={year} />
         <label className="field">{t("what")}<select name="metric" defaultValue={metric.code}>{metrics.map((m) => <option key={m.code} value={m.code}>{nm(m.name, lang)}, {unit(m.unit, lang)}</option>)}</select></label>
