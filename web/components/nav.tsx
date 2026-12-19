@@ -1,0 +1,76 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState, useTransition, type ComponentProps } from "react";
+import { LANGS, translator, type Lang } from "@/lib/i18n";
+
+/** Ichki havola: tanlangan yil barcha bo'limlarda saqlanadi. */
+export function L({ href, ...rest }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
+  const year = useSearchParams().get("year");
+  const to = year && !/[?&]year=/.test(href) ? `${href}${href.includes("?") ? "&" : "?"}year=${encodeURIComponent(year)}` : href;
+  return <Link href={to} {...rest} />;
+}
+
+const PAGES = [["home", ""], ["map", "/map"], ["matrix", "/matrix"], ["inequality", "/inequality"], ["directions", "/directions"],
+  ["indicators", "/indicators"], ["compare", "/compare"], ["districts", "/districts"], ["methodology", "/methodology"],
+  ["sources", "/data"]] as const;
+
+export function Nav({ lang }: { lang: Lang }) {
+  const t = translator(lang);
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="nav" aria-label={t("menu")}>
+      <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-list" onClick={() => setOpen(!open)}>
+        {t("menu")}
+      </button>
+      <ul id="nav-list" data-open={open}>
+        {PAGES.map(([key, slug]) => {
+          const href = `/${lang}${slug}`;
+          const on = slug ? path.startsWith(href) : path === href;
+          return <li key={key}><L href={href} aria-current={on ? "page" : undefined} onClick={() => setOpen(false)}>{t(key)}</L></li>;
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+export function YearSelect({ lang, first, last }: { lang: Lang; first: number; last: number }) {
+  const router = useRouter();
+  const path = usePathname();
+  const search = useSearchParams();
+  const [busy, start] = useTransition();
+  const asked = Number(search.get("year"));
+  const value = asked >= first && asked <= last ? asked : last;
+  return (
+    <label className="field" data-busy={busy}>
+      <span>{translator(lang)("year")}</span>
+      <select value={value} onChange={(e) => {
+        const q = new URLSearchParams(search);
+        q.set("year", e.target.value);
+        start(() => router.replace(`${path}?${q}`, { scroll: false }));
+      }}>
+        {Array.from({ length: last - first + 1 }, (_, i) => last - i).map((y) => <option key={y}>{y}</option>)}
+      </select>
+    </label>
+  );
+}
+
+export function LangSwitch({ lang }: { lang: Lang }) {
+  const rest = usePathname().replace(/^\/[a-z]{2}(?=\/|$)/, "");
+  const q = useSearchParams().toString();
+  return (
+    <div className="langs" role="group" aria-label={translator(lang)("language")}>
+      {LANGS.map((l) => (
+        <Link key={l} href={`/${l}${rest}${q ? `?${q}` : ""}`} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>
+          {{ uz: "O‘z", ru: "Рус", en: "Eng" }[l]}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function PrintButton({ label }: { label: string }) {
+  return <button type="button" className="button no-print" onClick={() => window.print()}>{label}</button>;
+}
