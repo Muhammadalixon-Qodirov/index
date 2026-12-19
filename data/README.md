@@ -12,6 +12,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `reference/report_v1.json` | Oraliq hisobotning nazorat qiymatlari: P5/P95, yo'nalish ballari, HITHI, ITI, dispersiya |
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |
+| `supplementary_indicators.csv`, `supplementary_observations.csv` | Indeksga kirmaydigan 22 ta qo'shimcha hududiy qator (tahlil va qiyos uchun) |
 | `sources.csv` | Tashqi ma'lumot manbalari va ularning ulanish rejimi |
 
 ## Qayta yig'ish
@@ -20,6 +21,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 python tools/extract_research_panel.py --raw <xom.json> --results <natijalar.json> --out data
 python tools/siat_bindings.py fetch   # ~2 500 to'plam, var/siat/ keshiga
 python tools/siat_bindings.py match   # numpy kerak; indicators.csv dan keyin ishga tushiriladi
+python tools/supplementary.py         # qo'shimcha qatorlar
 python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/regions.csv --out data/geo/regions.geojson
 ```
 
@@ -53,6 +55,18 @@ natijalari bilan YaHM, sanoat va xizmatlar qatorlari 2017-yildan qayta hisoblang
 qiymatlar turadi; yangilari `siat sync` bilan yuklanadi, hisobotdagi qiymat esa `baseline_value`
 da saqlanadi. Yangi qiymatlar bilan 1.0 natijasi o'zgarmaydi (ITI 69,84), 1.1 da ITI 76,81 dan
 71,07 ga tushadi (2026-yil dekabr holati).
+
+## Qo'shimcha qatorlar
+
+TT da indikatorlar soni 181 ta deb belgilangan, shuning uchun yangi qatorlar indeksga qo'shilmagan va
+bazaga yuklanmaydi. Ular indeksdagi bo'shliqlarni ko'rsatadi: MB da ishsizlik va bandlik darajasi, RI da
+internet va mobil aloqa qamrovi yo'q. Indikatorlar ro'yxati qayta ko'rilsa, birinchi nomzodlar shular.
+
+**Gender portali.** gender.stat.uz dagi 280 to'plamdan 109 tasi (hududiy bo'lishi mumkin bo'lganlari va
+aholi bo'limi) yuklab tekshirildi. 65 tasida hudud kesimi bor, ularning aksariyati SIAT da ham mavjud.
+Farqli joyda portal eskiroq: aholi soni qatori ro'yxatga olishdan oldingi qiymatlarda qolgan va panelning
+eski qiymatlari bilan bir xil. Shu sababli asosiy manba — SIAT; portaldan faqat SIAT da hududlar bo'yicha
+topilmagan boshqaruvdagi ayollar ulushi olindi.
 
 ## Ma'lumot sifati bo'yicha topilmalar
 

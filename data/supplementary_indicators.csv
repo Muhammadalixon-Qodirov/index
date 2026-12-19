@@ -1,0 +1,23 @@
+source,dataset,direction,name_uz,unit_uz,first_year,last_year,purpose
+siat,1875,MB,Ishsizlik darajasi,foizda,2010,2025,"indeksda ishsizlar soni bor, darajasi yo'q"
+siat,1311,MB,Bandlik darajasi,foiz,2010,2025,"indeksda bandlar soni bor, darajasi yo'q"
+siat,2817,MB,Ishsizlik darajasi (ayollar),foiz,2010,2025,gender kesimi
+siat,2818,MB,Ishsizlik darajasi (erkaklar),foiz,2010,2025,gender kesimi
+siat,1269,RI,"Internet tarmog‘iga ulangan abonentlar soni, 100 ta aholiga nisbatan (hududlar kesimida)",100 ta aholiga nisbatan,2015,2025,internetdan foydalanish; RI da hozir bunday ko'rsatkich yo'q
+siat,1271,RI,Mobil aloqa tizimiga ulangan abonent radiostantsiyalari soni (hududlar kesimida),100 ta aholiga nisbatan,2015,2025,mobil aloqa qamrovi
+siat,1280,RI,Shaxsiy kompyuterlarga ega korxona va tashkilotlar ulushi,foizda,2015,2025,korxonalar raqamlashuvi
+siat,1284,RI,Internetga ulangan korxona va tashkilotlar ulushi,foizda,2015,2025,korxonalar raqamlashuvi
+siat,4775,RI,"Internetdan foydalanuvchi shaxslar ulushi, erkaklar",foiz,2017,2025,gender kesimi
+siat,4778,RI,"Internetdan foydalanuvchi shaxslar ulushi, ayollar",foiz,2017,2025,gender kesimi
+siat,3748,EK,Yil davomida chiqarilgan qattiq maishiy chiqindilar,"yil oxiriga, ming kub.m",2010,2025,chiqindilar hajmi
+siat,3753,EK,Chiqindi to‘plash shoxobchalari soni,"yil oxiriga, birlik",2015,2025,chiqindi infratuzilmasi
+siat,1072,XJ,Jinoyat sodir etganligi aniqlangan shaxslar soni (jami),kishi,2010,2025,jinoyat sodir etganlar
+siat,1040,XJ,Jinoyat sodir etganligi aniqlangan 16-17 yoshdagi shaxslar soni,kishi,2010,2025,voyaga yetmaganlar jinoyatchiligi
+siat,3534,KM,Aholi jon boshiga ixtiyoridagi real umumiy daromadlari hajmi (hududlar bo‘yicha),ming so‘m,2011,2025,real ixtiyoridagi daromad
+siat,2288,KM,Shaxsiy uy-joyga ega bo‘lgan uy xo‘jaliklari ulushi,Foiz,2011,2025,uy-joyga egalik
+siat,2706,DM,Aholi jon boshiga chakana savdo hajmi (yillik),ming. so`m,2010,2025,iste'mol darajasi
+siat,3496,AS,Semizlik bilan kasallanish,100 000 aholiga,2016,2025,semizlik bilan kasallanish
+siat,1347,TI,1-6 yoshli bolalarni maktabgacha ta՚lim bilan qamrab olinishi,"yil oxiriga, foizda",2010,2024,maktabgacha ta'lim qamrovi
+siat,2764,HI,Sanitariyadan foydalanish imkoniyatiga ega bo‘lgan uy xo‘jaliklarining ulushi,foiz,2018,2025,sanitariya sharoiti
+siat,2687,HI,Aholi jon boshiga abonentlar tomonidan elektr energiya iste’moli hajmi,kVt soat,2016,2025,elektr energiyasi iste'moli
+gender,839,IS,Boshqaruv lavozimlarida faoliyat ko‘rsatayotgan ayollar ulushi,%,2017,2024,boshqaruvdagi ayollar ulushi; SIAT da yo'q

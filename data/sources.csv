@@ -1,5 +1,6 @@
 code,name_uz,url,provides,access,mode,in_index,note
 siat,SIAT — Milliy statistika qo'mitasi,https://siat.stat.uz,"12 yo'nalish bo'yicha hududiy ko'rsatkichlar, aholi soni",open,api,true,
+gender_stat,Gender statistikasi portali,https://gender.stat.uz,"Jins kesimidagi ko'rsatkichlar; hududiy qatorlarning asosiy qismi SIAT da ham bor",open,api,false,"REST API: api.stat.uz/api/v1.0; CC BY 4.0; so'rovlar cheklangan"
 hudud_stat,Hududiy statistika portali,https://hudud.stat.uz,"Viloyat va tuman kesimidagi ko'rsatkichlar, indikatorlar katalogi",open,api,true,REST API: /api/v1
 stat_calendar,Rasmiy statistika taqvimi,https://stat.uz/uz/rasmiy-statistika/rasmiy-statistika-kalendari,Ko'rsatkichlarni e'lon qilish jadvali,open,scrape,false,Yangilash rejasini tuzish uchun
 data_egov,Ochiq ma'lumotlar portali,https://data.egov.uz,"Vazirliklarning ochiq to'plamlari: ta'lim, sog'liq, infratuzilma",open,api,true,
