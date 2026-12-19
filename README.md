@@ -24,6 +24,7 @@ make db-init     # .pgdata/ da PostgreSQL, port 5433
 make migrate     # sxemani yaratish
 make seed        # data/ paketini yuklash
 make compute     # hisob sikli (joriy metodologiya) — natija bazaga yoziladi
+make demo        # har bir roldan foydalanuvchi, 1.0 va 1.1 sikllari, 1.0 ning rasmiy e'loni
 make run         # API: http://localhost:8080/api/v1/meta
 make test        # unit va integratsion testlar
 make verify      # oraliq hisobot natijalarini bazasiz qayta hosil qilish
@@ -42,8 +43,36 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `GET /api/v1/methodology/versions` | Metodologiya versiyalari |
 | `GET /api/v1/sources` | Ma'lumot manbalari |
 | `GET /api/v1/geo/regions` | Hudud chegaralari (GeoJSON) |
+| `GET /api/v1/results/overview` | Rasmiy natija: umumiy ko'rinish |
+| `GET /api/v1/results/{hithi,directions,iti,convergence,strategy}` | HITHI, yo'nalishlar, ITI, konvergensiya, strategik kompas |
+| `GET /api/v1/results/regions/{soato}`, `/results/indicators/{code}` | Hudud va indikator kesimi |
+| `GET /api/v1/geo/hithi` | HITHI xaritasi (GeoJSON) |
+| `GET /api/v1/export/{dataset}?format=csv\|json\|xlsx` | `hithi`, `directions`, `iti`, `indicator-scores`, `strategy`, `observations` |
 | `GET /api/v1/runs?methodology=&status=&limit=` | Hisob sikllari |
 | `GET /api/v1/runs/{id}` | Sikl holati, 10 bosqich va ko'rsatkichlari |
+
+| `POST /api/v1/runs` | Hisob siklini boshlash |
+| `POST /api/v1/runs/{id}/publish`, `/withdraw`; `GET …/signature` | Imzo bilan rasmiy e'lon qilish, qaytarib olish, imzoni tekshirish |
+| `POST /api/v1/auth/{login,logout,password}`, `GET /auth/me` | Sessiya |
+| `/api/v1/me/api-keys` | Shaxsiy API kalitlari (`X-API-Key` sarlavhasi) |
+| `/api/v1/admin/{users,orgs,audit}`, `/admin/audit/verify` | Foydalanuvchilar, tashkilotlar, audit zanjiri |
+
+### Rollar
+
+Ochiq ma'lumot hisobsiz ko'rinadi, lekin faqat rasmiy e'lon qilingan sikl natijalari. Vakolatlar
+ajratilgan: administrator natijani e'lon qila olmaydi, metodolog foydalanuvchi yarata olmaydi.
+
+| Rol | Asosiy huquqlar |
+|---|---|
+| anonim | E'lon qilingan natijalar, reyestrlar, eksport |
+| `researcher` | + API kalitlari |
+| `agency`, `regional` | + topshiriqlar bilan tanishish |
+| `operator` | Hisob sikli, ma'lumot kiritish, topshiriqlarni boshqarish |
+| `methodologist` | Hisob sikli, rasmiy e'lon, chegara qiymatlari |
+| `admin` | Foydalanuvchilar, tashkilotlar, audit |
+
+`make demo` parollarni bir marta ekranga chiqaradi (yoki `INDEX_DEMO_PASSWORD` dan oladi).
+E-IMZO hozircha namoyish provayderi (`eimzo-mock`) bilan ishlaydi: bunday imzo yuridik kuchga ega emas.
 
 Xatolar RFC 9457 formatida: [`docs/api/problems.md`](docs/api/problems.md).
 
