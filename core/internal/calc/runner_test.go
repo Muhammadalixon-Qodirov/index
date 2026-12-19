@@ -6,7 +6,9 @@ import (
 	"io"
 	"log/slog"
 	"math"
+	"strconv"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -189,5 +191,30 @@ func TestOnlyOneRunAtATime(t *testing.T) {
 	}
 	if err := runner.Execute(ctx, b); !errors.Is(err, calc.ErrBusy) {
 		t.Fatalf("kutilgan ErrBusy, olindi %v", err)
+	}
+}
+
+func TestRunAnnouncesItselfToAnalytics(t *testing.T) {
+	pool, runner := setup(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	conn, err := pool.Acquire(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Release()
+	if _, err := conn.Exec(ctx, "LISTEN "+calc.FinishedChannel); err != nil {
+		t.Fatal(err)
+	}
+	id, err := runner.Run(ctx, calc.Request{Methodology: "1.0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	note, err := conn.Conn().WaitForNotification(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if note.Payload != strconv.FormatInt(id, 10) {
+		t.Errorf("xabar %q, kutilgan %d", note.Payload, id)
 	}
 }

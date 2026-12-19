@@ -80,7 +80,7 @@ analyze: ## prognoz, anomaliya, klaster, sezgirlik, xavf zonalari va tumanlar ta
 	cd analytics && .venv/bin/python -m index_analytics $(ARGS)
 
 test-analytics: ## tahlil moduli testlari
-	cd analytics && .venv/bin/ruff check . --exclude .venv && .venv/bin/python -m pytest -q
+	cd analytics && .venv/bin/ruff check . --exclude .venv && INDEX_TEST_DATABASE_URL="$(TEST_DB_URL)" .venv/bin/python -m pytest -q
 
 vet: ## statik tahlil va format tekshiruvi
 	go vet ./...

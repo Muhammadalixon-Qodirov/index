@@ -8,7 +8,11 @@ bir tahlil kod versiyasi va kirish xeshi bilan saqlanadi.
 make analytics-setup          # bir marta
 make analyze                  # rasmiy va oxirgi sikllar, so'ng tumanlar
 make analyze ARGS="--run 5"   # bitta sikl
+make analyze ARGS="--watch"   # hisob sikli tugashini kutib, darrov tahlil qilish
 ```
+
+Server xizmati `--watch` bilan ishlaydi: hisob sikli yakunlanganda yadro PostgreSQL `NOTIFY` yuboradi va
+tahlil yarim daqiqacha vaqtda tayyor bo'ladi. Shu oraliqda prognoz va xavf zonalari sahifasi «tahlil tayyorlanmoqda» deb turadi.
 
 Quyidagi raqamlar e'lon qilingan 1.0 sikli uchun, boshqasi aytilmagan bo'lsa.
 

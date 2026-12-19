@@ -4,6 +4,7 @@
     python -m index_analytics --run 5        faqat bitta sikl
     python -m index_analytics --districts    faqat tumanlar
     python -m index_analytics --force        o'zgarmagan ma'lumotni ham qayta tahlil qilish
+    python -m index_analytics --watch        hisob sikli tugashini kutib, darrov tahlil qilish
 
 Baza manzili INDEX_DATABASE_URL dan olinadi.
 """
@@ -14,14 +15,20 @@ import argparse
 import logging
 import os
 import sys
+from collections.abc import Callable
 from datetime import UTC, datetime
 
 import numpy as np
 import psycopg
+from psycopg import sql
 
 from . import anomaly, clusters, data, districts, forecast, risk, sensitivity, store
 
 log = logging.getLogger("index_analytics")
+
+# core/internal/calc: FinishedChannel
+CHANNEL = "index_run_finished"
+ATTEMPTS = 5
 
 
 def forecasts(p: data.Panel) -> tuple[list[tuple], list[tuple], dict]:
@@ -114,35 +121,79 @@ def analyse_districts(conn: psycopg.Connection, force: bool) -> None:
              sum(g.status == "behind" for g in found))
 
 
+def in_snapshot(conn: psycopg.Connection, step: Callable, *args) -> None:
+    """Qadamni bitta o'zgarmas ko'rinishda bajaradi.
+
+    Tahlil paytida sikl e'lon qilinsa yoki qaytarib olinsa, uning qatori o'zgaradi va baza yozishni
+    rad etadi; shunda qadam yangi ko'rinishda boshidan bajariladi.
+    """
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with conn.transaction():
+                conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+                step(conn, *args)
+            return
+        except psycopg.errors.SerializationFailure:
+            if attempt == ATTEMPTS:
+                raise
+            log.info("ma'lumot tahlil paytida o'zgardi, qayta bajariladi")
+
+
+def analyse(conn: psycopg.Connection, runs: list[int], force: bool, with_districts: bool) -> None:
+    """Bir vaqtda faqat bitta tahlil ishlaydi: ikkinchisi kutadi va natijani ikki marta yozmaydi."""
+    conn.execute("SELECT pg_advisory_lock(hashtext('index_analytics'))")
+    try:
+        for run_id in runs:
+            in_snapshot(conn, analyse_run, run_id, force)
+        if with_districts:
+            in_snapshot(conn, analyse_districts, force)
+    finally:
+        if not conn.closed:
+            conn.execute("SELECT pg_advisory_unlock(hashtext('index_analytics'))")
+
+
+def watch(url: str, limit: int | None = None) -> None:
+    """Har bir tugagan siklni tahlil qiladi. limit — nechta xabardan keyin to'xtash (testlar uchun).
+
+    Baza uzilsa, xato bilan chiqadi: systemd qayta ishga tushiradi va o'tkazib yuborilgan sikllar
+    boshlanishdagi to'liq tekshiruvda tahlil qilinadi.
+    """
+    # Tinglash alohida ulanishda: tahlil paytida kelgan xabar yo'qolmaydi.
+    with psycopg.connect(url, autocommit=True) as ears, psycopg.connect(url, autocommit=True) as conn:
+        ears.execute(sql.SQL("LISTEN {}").format(sql.Identifier(CHANNEL)))
+        analyse(conn, data.target_runs(conn), force=False, with_districts=True)
+        log.info("yangi hisob sikli kutilmoqda")
+        for note in ears.notifies(stop_after=limit):
+            try:
+                analyse(conn, [int(note.payload)], force=False, with_districts=False)
+            except Exception:  # bitta siklning xatosi keyingilarini to'xtatmasin
+                if conn.closed:
+                    raise
+                log.exception("%s-sikl tahlil qilinmadi", note.payload)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="index_analytics", description="INDEX tahlil moduli")
     ap.add_argument("--run", type=int, help="hisob sikli raqami")
     ap.add_argument("--districts", action="store_true", help="faqat tumanlar")
     ap.add_argument("--force", action="store_true", help="o'zgarish bo'lmasa ham qayta tahlil qilish")
+    ap.add_argument("--watch", action="store_true", help="hisob sikli tugashini kutib ishlash")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     url = os.environ.get("INDEX_DATABASE_URL")
     if not url:
         log.error("INDEX_DATABASE_URL o'rnatilmagan")
         return 2
+    if args.watch:
+        watch(url)
+        return 0
     with psycopg.connect(url, autocommit=True) as conn:
-        # Bir vaqtda ikkita tahlil bir xil natijani ikki marta yozmasin.
-        if not conn.execute("SELECT pg_try_advisory_lock(hashtext('index_analytics'))").fetchone()[0]:
-            log.error("boshqa tahlil bajarilmoqda")
-            return 1
         runs = [] if args.districts else [args.run] if args.run else data.target_runs(conn)
-        for run_id in runs:
-            try:
-                with conn.transaction():
-                    conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-                    analyse_run(conn, run_id, args.force)
-            except LookupError as err:
-                log.error("%s", err)
-                return 1
-        if not args.run:
-            with conn.transaction():
-                conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-                analyse_districts(conn, args.force)
+        try:
+            analyse(conn, runs, args.force, with_districts=not args.run)
+        except LookupError as err:
+            log.error("%s", err)
+            return 1
     return 0
 
 

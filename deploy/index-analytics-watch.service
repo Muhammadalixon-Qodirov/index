@@ -1,0 +1,22 @@
+[Unit]
+Description=INDEX tahlili: hisob sikli tugashi bilan ishga tushadi
+After=postgresql.service
+
+[Service]
+User=index
+Group=index
+WorkingDirectory=/opt/index/current/analytics
+EnvironmentFile=/etc/index/index.env
+ExecStart=/opt/index/venv/bin/python -m index_analytics --watch
+Restart=always
+RestartSec=5
+Nice=10
+CPUQuota=200%
+MemoryMax=2G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

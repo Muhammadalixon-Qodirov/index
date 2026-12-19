@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log/slog"
 	"math"
+	"strconv"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -25,6 +26,10 @@ var (
 	// ErrBlocked — ochiq kritik validatsiya muammolari bor.
 	ErrBlocked = errors.New("ochiq kritik validatsiya muammolari mavjud")
 )
+
+// FinishedChannel — sikl muvaffaqiyatli tugaganda uning raqami yuboriladigan PostgreSQL kanali.
+// Uni tahlil moduli (analytics, --watch) tinglaydi.
+const FinishedChannel = "index_run_finished"
 
 type Runner struct {
 	db  *pgxpool.Pool
@@ -171,6 +176,11 @@ func (r *Runner) Execute(ctx context.Context, runID int64) (err error) {
 		_, err := tx.Exec(ctx, `
 			UPDATE calc.run SET status = 'succeeded', input_hash = $2, summary = $3, finished_at = now()
 			WHERE id = $1`, runID, res.InputHash, summary)
+		if err != nil {
+			return err
+		}
+		// Tahlil moduli shu xabarni kutadi; u tranzaksiya yakunlangandagina yetib boradi.
+		_, err = tx.Exec(ctx, `SELECT pg_notify($1, $2)`, FinishedChannel, strconv.FormatInt(runID, 10))
 		return err
 	}); err != nil {
 		return fmt.Errorf("natijalarni yozish: %w", err)

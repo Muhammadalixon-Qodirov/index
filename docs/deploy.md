@@ -9,7 +9,7 @@ foydalanuvchisi ostida ishlaydi va tashqariga faqat nginx orqali ochiladi.
 | Sozlamalar | `/etc/index/index.env` (`deploy/index.env.example` asosida, 640 root:index) |
 | API | `index-api.service`, 127.0.0.1:8180 |
 | Sayt | `index-web.service`, 127.0.0.1:8181 |
-| Tahlil | `index-analytics.timer`, har kecha 03:20 |
+| Tahlil | `index-analytics-watch.service`: hisob sikli tugashi bilan; `index-analytics.timer`: har kecha 03:20, tumanlar bilan birga |
 
 ## Birinchi o'rnatish
 
@@ -33,12 +33,11 @@ python3 -m venv /opt/index/venv
 # index.env o'zgaruvchilari bilan, index foydalanuvchisi nomidan
 bin/indexd migrate && bin/indexd seed && bin/indexd demo
 cp deploy/*.service deploy/*.timer /etc/systemd/system/ && systemctl daemon-reload
-systemctl enable --now index-api index-web index-analytics.timer
+systemctl enable --now index-api index-web index-analytics-watch index-analytics.timer
 bin/indexd siat check              # 171 ta SIAT to'plamini solishtirish
 # operator saytda dalillarni ko'rib tasdiqlaydi: Kabinet → Ma'lumot sifati
 bin/indexd siat sync
-bin/indexd compute -methodology 1.1 && bin/indexd compute -methodology 1.2
-systemctl start index-analytics
+bin/indexd compute -methodology 1.1 && bin/indexd compute -methodology 1.2   # tahlil o'zi boshlanadi
 cp deploy/nginx.conf /etc/nginx/sites-available/index
 ln -s /etc/nginx/sites-available/index /etc/nginx/sites-enabled/index
 nginx -t && systemctl reload nginx
@@ -51,5 +50,5 @@ SIAT to'plamlari yuklanmaguncha 1.1 va 1.2 da daromad va kambag'allik yo'nalishl
 ## Yangilash
 
 Yangi relizni yoniga ochish, `bin/indexd migrate`, `current` ni almashtirish, so'ng
-`systemctl restart index-api index-web`. Orqaga qaytish: `current` ni oldingi relizga qaytarish.
+`systemctl restart index-api index-web index-analytics-watch`. Orqaga qaytish: `current` ni oldingi relizga qaytarish.
 `web/.next` katalogi `index` foydalanuvchisiga tegishli bo'lishi kerak (sahifa keshi).
