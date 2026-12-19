@@ -95,7 +95,8 @@ func (s *Server) createRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	go func() {
-		if err := s.runner.Execute(s.background, id); err != nil {
+		// Boshqa sikl bajarilayotgan bo'lsa, buni navbatdan calc.Runner.Work oladi.
+		if err := s.runner.Execute(s.background, id); err != nil && !errors.Is(err, calc.ErrBusy) {
 			s.log.Warn("fon sikli", "run", id, "err", err)
 		}
 	}()

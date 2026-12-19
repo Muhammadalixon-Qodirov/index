@@ -197,11 +197,13 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		log.Info("yordamchi til modeli bilan ishlaydi", "model", cfg.LLMModel)
 		model = ask.NewModel(cfg.LLMURL, cfg.LLMModel, cfg.LLMKey, cfg.LLMTimeout)
 	}
+	runner := calc.NewRunner(pool, log)
+	go runner.Work(ctx)
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version,
 		Auth:                 auth.NewService(pool, cfg.SessionTTL),
 		Signer:               signer,
-		Runner:               calc.NewRunner(pool, log),
+		Runner:               runner,
 		Ingest:               ing,
 		Legal:                docs,
 		Ask:                  ask.NewService(pool, log, model),

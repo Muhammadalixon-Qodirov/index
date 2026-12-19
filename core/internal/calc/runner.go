@@ -69,6 +69,15 @@ func (r *Runner) Create(ctx context.Context, req Request) (int64, error) {
 		}
 		ev.ObjectID = fmt.Sprint(id)
 		ev.Details = map[string]any{"methodology": methodology}
+		// Bosqichlar sikl bilan birga yoziladi: navbat ishchisi chala siklni ko'rmaydi.
+		stages := make([][]any, len(engine.Stages))
+		for i, s := range engine.Stages {
+			stages[i] = []any{id, int16(s.N), s.Name, "pending"}
+		}
+		if _, err := tx.CopyFrom(ctx, pgx.Identifier{"calc", "run_stage"},
+			[]string{"run_id", "stage", "name", "status"}, pgx.CopyFromRows(stages)); err != nil {
+			return err
+		}
 		return audit.Record(ctx, tx, ev)
 	})
 	if err != nil {
@@ -78,17 +87,18 @@ func (r *Runner) Create(ctx context.Context, req Request) (int64, error) {
 		}
 		return 0, err
 	}
-	stages := make([][]any, len(engine.Stages))
-	for i, s := range engine.Stages {
-		stages[i] = []any{id, int16(s.N), s.Name, "pending"}
-	}
-	_, err = r.db.CopyFrom(ctx, pgx.Identifier{"calc", "run_stage"},
-		[]string{"run_id", "stage", "name", "status"}, pgx.CopyFromRows(stages))
-	return id, err
+	return id, nil
 }
 
 // Execute siklni bajaradi. Xato bo'lsa sikl 'failed' holatiga o'tadi va xato qaytariladi.
+// Boshqa sikl bajarilayotgan bo'lsa, ErrBusy qaytadi va sikl navbatda qoladi (Work uni oladi).
 func (r *Runner) Execute(ctx context.Context, runID int64) (err error) {
+	unlock, err := r.lock(ctx)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+
 	var methodology, compass string
 	tag, err := r.db.Exec(ctx, `
 		UPDATE calc.run SET status = 'running', started_at = now() WHERE id = $1 AND status = 'queued'`, runID)

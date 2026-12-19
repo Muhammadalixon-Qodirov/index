@@ -175,23 +175,84 @@ func TestCriticalIssueBlocksRun(t *testing.T) {
 	}
 }
 
-func TestOnlyOneRunAtATime(t *testing.T) {
+// Ikki sikl birga boshlansa, ikkinchisi navbatda kutadi va keyin o'zi bajariladi.
+func TestQueuedRunStartsAfterTheBusyOne(t *testing.T) {
 	pool, runner := setup(t)
-	ctx := context.Background()
-	a, err := runner.Create(ctx, calc.Request{})
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	id, err := runner.Create(ctx, calc.Request{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := pool.Exec(ctx, `UPDATE calc.run SET status = 'running' WHERE id = $1`, a); err != nil {
-		t.Fatal(err)
-	}
-	b, err := runner.Create(ctx, calc.Request{})
+	busy, err := pool.Acquire(ctx) // boshqa jarayondagi hisob
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := runner.Execute(ctx, b); !errors.Is(err, calc.ErrBusy) {
+	defer busy.Release()
+	if _, err := busy.Exec(ctx, `SELECT pg_advisory_lock($1)`, calc.RunLock); err != nil {
+		t.Fatal(err)
+	}
+	if err := runner.Execute(ctx, id); !errors.Is(err, calc.ErrBusy) {
 		t.Fatalf("kutilgan ErrBusy, olindi %v", err)
 	}
+	if got := status(t, pool, id); got != "queued" {
+		t.Fatalf("band paytda holat %q", got)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE calc.run SET created_at = created_at - interval '1 minute' WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := busy.Exec(ctx, `SELECT pg_advisory_unlock($1)`, calc.RunLock); err != nil {
+		t.Fatal(err)
+	}
+	go runner.Work(ctx)
+	waitStatus(t, ctx, pool, id, "succeeded")
+}
+
+// Xizmat hisob paytida o'chib qolsa, uzilgan sikl yopiladi va keyingilarini to'smaydi.
+func TestInterruptedRunDoesNotBlockTheNext(t *testing.T) {
+	pool, runner := setup(t)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	dead, err := runner.Create(ctx, calc.Request{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE calc.run SET status = 'running' WHERE id = $1`, dead); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE calc.run_stage SET status = 'running' WHERE run_id = $1 AND stage = 1`, dead); err != nil {
+		t.Fatal(err)
+	}
+	go runner.Work(ctx)
+	waitStatus(t, ctx, pool, dead, "failed")
+	var open int
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM calc.run_stage WHERE run_id = $1 AND status IN ('running', 'pending')`,
+		dead).Scan(&open); err != nil || open != 0 {
+		t.Errorf("ochiq bosqichlar: %d, %v", open, err)
+	}
+	if _, err := runner.Run(ctx, calc.Request{}); err != nil {
+		t.Errorf("keyingi sikl: %v", err)
+	}
+}
+
+func status(t *testing.T, pool *pgxpool.Pool, id int64) string {
+	t.Helper()
+	var s string
+	if err := pool.QueryRow(context.Background(), `SELECT status::text FROM calc.run WHERE id = $1`, id).Scan(&s); err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+func waitStatus(t *testing.T, ctx context.Context, pool *pgxpool.Pool, id int64, want string) {
+	t.Helper()
+	for ctx.Err() == nil {
+		if status(t, pool, id) == want {
+			return
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	t.Fatalf("sikl %d: holat %q, kutilgan %q", id, status(t, pool, id), want)
 }
 
 func TestRunAnnouncesItselfToAnalytics(t *testing.T) {
