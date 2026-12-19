@@ -26,7 +26,7 @@ python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/re
 ## Rasmiy manbaga bog'lash
 
 Manba fayllarda 104 indikatorning SIAT raqami ko'rsatilmagan, 16 faol indikatorning (DM-001..011,
-KM-001..005) nomi ham yo'q edi. `tools/siat_bindings.py` katalogdagi hududiy yillik to'plamlarni
+KM-001..005) xom panelda nomi ham yo'q edi. `tools/siat_bindings.py` katalogdagi hududiy yillik to'plamlarni
 har bir indikator bilan qiymatlari bo'yicha solishtiradi. Qiymati bor 171 indikatorning hammasiga
 to'plam topildi:
 
@@ -41,6 +41,12 @@ Usul raqami ma'lum 77 indikatorda sinaldi: 72 tasida to'g'ri to'plam birinchi o'
 qolgan 5 tasi — SIAT qayta hisoblagan demografik qatorlar (AS-005, 007, 008, 010, 011).
 Olti indikatorda to'plam nomi bo'yicha qo'lda tanlangan, sababi `REVIEWED` lug'atida yozilgan.
 Bog'lanish tizimga taklif sifatida yoziladi, uni operator tasdiqlaydi.
+
+**Nomi raqamiga mos kelmagan indikatorlar.** Oraliq hisobot jadvallarida DM-001..011 va KM-003..005
+boshqa ko'rsatkich nomi bilan berilgan: KM-003 "Jini koeffitsienti (0–1)" deb yozilgan, chegaralari
+esa 891–1397, ya'ni qiymatlar 10 000 aholiga pensiya va nafaqa oluvchilar soni. Paketda indikator
+amaldagi qiymatlari bo'yicha nomlanadi. Yo'nalganlik hisobotdagidek qoldirilgan, shuning uchun DM-011,
+KM-003 va KM-005 uchun u metodolog qarorini kutadi.
 
 **Qayta hisoblangan qatorlar.** SIAT izohiga ko'ra, aholi va qishloq xo'jaligini ro'yxatga olish
 natijalari bilan YaHM, sanoat va xizmatlar qatorlari 2017-yildan qayta hisoblangan. Panelda oldingi
