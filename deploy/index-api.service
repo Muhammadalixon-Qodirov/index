@@ -1,0 +1,25 @@
+[Unit]
+Description=INDEX API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=index
+Group=index
+WorkingDirectory=/opt/index/current
+EnvironmentFile=/etc/index/index.env
+ExecStart=/opt/index/current/bin/indexd serve
+Restart=on-failure
+RestartSec=3
+MemoryMax=1G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

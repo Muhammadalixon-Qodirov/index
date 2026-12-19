@@ -1,0 +1,18 @@
+[Unit]
+Description=INDEX tahlili: prognoz, anomaliya, xavf zonalari, tumanlar
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=index
+Group=index
+WorkingDirectory=/opt/index/current/analytics
+EnvironmentFile=/etc/index/index.env
+ExecStart=/opt/index/venv/bin/python -m index_analytics
+Nice=10
+CPUQuota=200%
+MemoryMax=2G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

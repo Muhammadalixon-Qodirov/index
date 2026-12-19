@@ -1,0 +1,27 @@
+[Unit]
+Description=INDEX sayti (Next.js)
+After=index-api.service
+Wants=index-api.service
+
+[Service]
+User=index
+Group=index
+WorkingDirectory=/opt/index/current/web
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=8181 INDEX_API_URL=http://127.0.0.1:8180 NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/env node server.js
+Restart=on-failure
+RestartSec=3
+MemoryMax=1G
+NoNewPrivileges=true
+ProtectSystem=strict
+# Next.js sahifa keshi shu katalogga yoziladi
+ReadWritePaths=/opt/index/current/web/.next
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
