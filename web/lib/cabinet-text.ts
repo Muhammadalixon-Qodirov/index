@@ -43,6 +43,7 @@ const texts = {
   account: ["Hisobim", "Мой профиль", "My account"],
   diagnostic: ["Diagnostik natija. Siyosiy qarorni almashtirmaydi.", "Диагностический результат. Не заменяет политическое решение.", "Diagnostic result. It does not replace a policy decision."],
   // prognoz
+  analysisPending: ["Bu hisob uchun tahlil hali tayyor emas. Odatda bir daqiqada tugaydi, sahifani yangilang.", "Анализ для этого расчёта ещё не готов. Обычно он занимает около минуты, обновите страницу.", "The analysis for this calculation is not ready yet. It usually takes about a minute; refresh the page."],
   forecastLead: ["Prognoz rasmiy statistika emas va indeks hisobiga kirmaydi.", "Прогноз не является официальной статистикой и не входит в расчёт индекса.", "The forecast is not official statistics and is not part of the index."],
   actual: ["Haqiqiy qiymat", "Фактическое значение", "Actual value"],
   predicted: ["Prognoz", "Прогноз", "Forecast"],

@@ -1,6 +1,6 @@
 import { Badge, riskLevel } from "@/components/cabinet";
 import { Head, Section } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, optional } from "@/lib/api";
 import { closed, member, titledC, type RiskZone } from "@/lib/closed";
 import { num, signed } from "@/lib/format";
 import { nm } from "@/lib/i18n";
@@ -16,7 +16,9 @@ export default async function Page(props: Props) {
   const region = regions.find((r) => r.slug === q("region")) ?? (q("region") ? undefined : regions.find((r) => r.soato === user.region));
   const level = LEVELS.find((l) => l === q("level"));
   const params = new URLSearchParams({ ...(region && { region: String(region.soato) }), ...(level && { level }) });
-  const { data } = await closed<{ data: RiskZone[] }>(`/analytics/risk-zones?${params}`);
+  const found = await optional(closed<{ data: RiskZone[] }>(`/analytics/risk-zones?${params}`));
+  if (!found) return <><Head title={c("risks")}>{c("risksLead")}</Head><p className="warn" role="status">{c("analysisPending")}</p></>;
+  const { data } = found;
   const label = (e: RiskZone["evidence"][number]) =>
     nm((e.indicator ? indicators.find((i) => i.code === e.indicator) : directions.find((d) => d.code === e.direction))!.name, lang);
   const block = (title: string, zones: RiskZone[]) => zones.length > 0 && (

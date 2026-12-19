@@ -1,6 +1,6 @@
 import { LineChart } from "@/components/line-chart";
 import { Delta, Head, Section } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, optional } from "@/lib/api";
 import { closed, member, titledC, type Forecast } from "@/lib/closed";
 import { num, percent } from "@/lib/format";
 import { nm } from "@/lib/i18n";
@@ -14,12 +14,14 @@ export default async function Page(props: Props) {
   const region = regions.find((r) => r.slug === q("region")) ?? regions.find((r) => r.soato === user.region) ?? regions[0]!;
   const dir = directions.find((d) => d.code === q("target"));
   const target = dir?.code ?? (q("target") === "ITI" ? "ITI" : "HITHI");
-  const [{ data }, history, all] = await Promise.all([
-    closed<{ data: Forecast }>(`/analytics/forecast?target=${target}${target === "ITI" ? "" : `&region=${region.soato}`}`),
+  const [found, history, all] = await Promise.all([
+    optional(closed<{ data: Forecast }>(`/analytics/forecast?target=${target}${target === "ITI" ? "" : `&region=${region.soato}`}`)),
     target === "ITI" ? api.iti().then((r) => r.data.map((p) => ({ year: p.year, value: p.value })))
       : api.region(region.soato).then((r) => (dir ? (r.data.directions[dir.code] ?? []).map((p) => ({ year: p.year, value: p.score })) : r.data.hithi)),
-    target === "ITI" ? null : closed<{ data: Forecast }>(`/analytics/forecast?target=${target}`),
+    target === "ITI" ? null : optional(closed<{ data: Forecast }>(`/analytics/forecast?target=${target}`)),
   ]);
+  if (!found) return <><Head title={c("forecast")}>{c("forecastLead")}</Head><p className="warn" role="status">{c("analysisPending")}</p></>;
+  const { data } = found;
   const s = data.series[0];
   const last = history.at(-1);
   const years = [...history.map((p) => p.year), ...(s?.points ?? []).map((p) => p.year)];
