@@ -1,0 +1,414 @@
+{
+ "lex_id": -8066619,
+ "kind": "resolution",
+ "number": "PQ-70",
+ "title": "Qoraqalpog'iston Respublikasini 2026-yilda ijtimoiy-iqtisodiy rivojlantirish va kelgusi yillar uchun mo'ljallangan dasturlarni tasdiqlash to'g'risida",
+ "adopted": "2026-02-21",
+ "effective": "2026-02-28",
+ "paragraphs": [
+  {
+   "id": -8068183,
+   "text": "Qoraqalpog'iston Respublikasining ijtimoiy infratuzilmasi va me'moriy qiyofasini yaxshilash, shuningdek, aholi yashashi va tadbirkorlik uchun qulay infratuzilmaviy loyihalarga davlat va xususiy sektor mablag'larini jalb qilish orqali yuqori iqtisodiy o'sishni ta'minlash, loyihaviy yondashuv asosida mahallalar ixtisoslashuvini chuqurlashtirish maqsadida qaror qilaman:"
+  },
+  {
+   "id": -8068184,
+   "heading": true,
+   "text": "I. Maqsadlar"
+  },
+  {
+   "id": -8068185,
+   "text": "1. Quyidagilar Qoraqalpog'iston Respublikasini barqaror ijtimoiy-iqtisodiy rivojlantirishning asosiy maqsadlari etib belgilansin:"
+  },
+  {
+   "id": -8068186,
+   "text": "(a) 2026-yil yakuniga qadar:"
+  },
+  {
+   "id": -8068187,
+   "text": "(i) yalpi hududiy mahsulot hajmini 8,1 foizga, sanoat mahsulotlari ishlab chiqarish hajmini 8 foizga oshirish;"
+  },
+  {
+   "id": -8068188,
+   "text": "(ii) to'g'ridan-to'g'ri xorijiy investitsiyalar hajmini 3,5 milliard AQSH dollariga yetkazish;"
+  },
+  {
+   "id": -8068189,
+   "text": "(iii) ishsizlik darajasini 4,2 foizgacha, kambag'allik darajasini 3,2 foizgacha pasaytirish, Nukus shahri, Qo'ng'irot va Chimboy tumanlari hamda 109 ta mahallani ishsizlik va kambag'allikdan xoli hududga aylantirish, 5 400 nafar mutaxassisni mehnat bozorida talab yuqori bo'lgan kasblarga o'qitish;"
+  },
+  {
+   "id": -8068190,
+   "text": "(iv) “og'ir” toifadagi Bo'zatov, Qonliko'l, Mo'ynoq va Shumanay tumanlarida hamda kambag'allik darajasi yuqori bo'lgan 90 ta mahallada tadbirkorlikni rivojlantirish va infratuzilmani yaxshilash orqali kambag'allik darajasini ikki barobar qisqartirish;"
+  },
+  {
+   "id": -8068191,
+   "text": "(b) 2030-yilga qadar:"
+  },
+  {
+   "id": -8068192,
+   "text": "(i) yalpi hududiy mahsulot hajmini 102,4 trillion so'mga, qishloq xo'jaligi ishlab chiqarishini 28,9 trillion so'mga yetkazish hamda sanoat va xizmatlar sohasida jami 7,2 milliard AQSH dollari ekvivalentidagi loyihalarni amalga oshirish;"
+  },
+  {
+   "id": -8068193,
+   "text": "(ii) eksport hajmini 900 million AQSH dollariga yetkazish;"
+  },
+  {
+   "id": -8068194,
+   "text": "(iii) sun'iy intellekt texnologiyalarini rivojlantirishga 5 milliard AQSH dollaridan ortiq xorijiy investitsiyalarni jalb qilish orqali ma'lumotlarni qayta ishlash, modulli intellektual hisoblash hamda “bulutli” ma'lumotlar va hisoblash markazlari imkoniyatlaridan foydalanish darajasini o'n baravarga oshirish;"
+  },
+  {
+   "id": -8068195,
+   "text": "(iv) qayta tiklanuvchi energiya manbalari (quyosh va shamol) ulushining umumiy generatsiya quvvatidagi salmog'ini 70 foizga yetkazish;"
+  },
+  {
+   "id": -8068196,
+   "text": "(v) aholi punktlarining markazlashgan ichimlik suvi ta'minotini 83,5 foizga yetkazish."
+  },
+  {
+   "id": -8068197,
+   "text": "2. Quyidagilar:"
+  },
+  {
+   "id": -8068198,
+   "text": "(a) 2026-yilda Qoraqalpog'iston Respublikasini rivojlantirishning asosiy yo'nalishlari 1-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068199,
+   "text": "(b) har bir tuman (shahar)ning ixtisoslashuvi, geografik joylashuvi, tabiiy xomashyo va yer resurslari hamda infratuzilmaviy imkoniyatlari asosida Qoraqalpog'iston Respublikasi tuman (shahar)larining qiyosiy ustunligi asosida namunali va metodik hududga aylantirish yo'nalishlari 2-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068200,
+   "text": "(v) Qoraqalpog'iston Respublikasini 2026-yil va kelgusi yillarda kompleks ijtimoiy-iqtisodiy rivojlantirishga qaratilgan chora-tadbirlar dasturi 3-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068201,
+   "text": "(g) 2026-yilda Qoraqalpog'iston Respublikasida o'zlashtiriladigan investitsiyalarning maqsadli ko'rsatkichlari 4-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068202,
+   "text": "(d) 2030-yilgacha Qoraqalpog'iston Respublikasini rivojlantirishning asosiy maqsadli ko'rsatkichlari 5-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068203,
+   "text": "(j) 2026 — 2030-yillarda Qoraqalpog'iston Respublikasida zamonaviy sun'iy intellekt texnologiyalarini rivojlantirish maqsadida amalga oshirilishi rejalashtirilayotgan loyihalar ro'yxati 6-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068204,
+   "text": "(z) 2026 — 2030-yillarda Qoraqalpog'iston Respublikasidagi aholi punktlarining markazlashgan ichimlik suvi ta'minoti tizimlarini bosqichma-bosqich kompleks rivojlantirishga mo'ljallangan yig'ma parametrlar 7-ilovaga muvofiq;"
+  },
+  {
+   "id": -8068205,
+   "text": "(i) Qoraqalpog'iston Respublikasida xalqaro moliya institutlarining 939 million AQSH dollari va 160 million yevro miqdoridagi mablag'lari hisobidan amalga oshirilayotgan 11 ta yirik investitsiya loyihalarini jadallashtirish bo'yicha “yo'l xaritasi” 8-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8068206,
+   "heading": true,
+   "text": "II. Qishloq xo'jaligi va chorvachilikni rivojlantirish"
+  },
+  {
+   "id": -8068207,
+   "text": "3. Quyidagilar:"
+  },
+  {
+   "id": -8068208,
+   "text": "(a) Qoraqalpog'iston Respublikasi Vazirlar Kengashi Raisining Ekologiya va Orolbo'yi hududini rivojlantirish masalalari bo'yicha birinchi o'rinbosari lavozimi tugatilsin;"
+  },
+  {
+   "id": -8068209,
+   "text": "(b) Qoraqalpog'iston Respublikasi Vazirlar Kengashi Raisining yaylovlardan samarali foydalanishni tashkil etish, chorva ozuqa bazasini mustahkamlash va chorvachilikni rivojlantirish masalalari bo'yicha birinchi o'rinbosari lavozimi kiritilsin. Bunda yangi kiritilayotgan birinchi o'rinbosarning asosiy vazifalari etib quyidagilar belgilansin:"
+  },
+  {
+   "id": -8068210,
+   "text": "(i) yaylov va cho'l hududlarda iqlimga mos chorva ozuqa ekinlari, dorivor va ziravorlar urug'larini ekish orqali chorva ozuqa bazasini mustahkamlash hamda eksportbop o'simliklar yetishtirishni yo'lga qo'yish;"
+  },
+  {
+   "id": -8068211,
+   "text": "(ii) yaylov va cho'l hududlarda yerosti suv zaxiralarini aniqlash, ulardan samarali foydalanishni yo'lga qo'yish orqali hududlarda chorvachilik, tuyachilik, parrandachilik va quyonchilikni rivojlantirish bo'yicha istiqbolli loyihalarni amalga oshirish;"
+  },
+  {
+   "id": -8068212,
+   "text": "(iii) yaylovlarni muhofaza qilish, degradatsiyaga uchragan yaylovlarni qayta tiklash va global iqlim o'zgarishlariga moslashuvchan ekotizimni yaratish."
+  },
+  {
+   "id": -8068213,
+   "text": "4. Iqtisodiyot va moliya vazirligi “O'zagrostar xolding” kompaniyasi bilan birgalikda:"
+  },
+  {
+   "id": -8068214,
+   "text": "(a) “Beruniy Agro Star” MCHJ tomonidan loyihaviy yondashuv asosida Qo'ng'irot, Chimboy, Beruniy, Kegeyli, Bo'zatov, Qonliko'l, Shumanay va Mo'ynoq tumanlaridagi 33 ta mahallada tuproq va suv tahlilini o'tkazish, arzon narxlarda sifatli chorva ozuqa urug'larini yetkazib berish hamda zarur texnika va agronom xizmatlarini ko'rsatish;"
+  },
+  {
+   "id": -8068215,
+   "text": "(b) Qo'ng'irot, Chimboy, Beruniy, Bo'zatov va Qonliko'l tumanlarida chorva ozuqasini yetishtirish, saqlash, qadoqlash quvvatlarini ishga tushirish va aholiga yetkazib berish tizimini yo'lga qo'yish;"
+  },
+  {
+   "id": -8068216,
+   "text": "(v) 2026-yil yakuniga qadar Beruniy tumanida yillik quvvati 36 ming tonna bo'lgan chorva va baliq ozuqasini ishlab chiqarishga mo'ljallangan zamonaviy Agromajmua loyihasini ishga tushirish;"
+  },
+  {
+   "id": -8068217,
+   "text": "(g) 2026 — 2028-yillarda Qoraqalpog'iston Respublikasida o'n ming gektar yer maydonlarida chorva ozuqasi yetishtirish choralarini ko'rsin. Bunda sun'iy intellekt texnologiyalari yordamida o'simliklarning o'sish jarayoni monitoring qilinadi va kasalliklarni erta aniqlash choralari ko'riladi, shuningdek, zamonaviy suv tejovchi texnologiyalardan foydalaniladi."
+  },
+  {
+   "id": -8068218,
+   "text": "5. Suv resurslaridan oqilona foydalanish, ularning qo'shimcha manbalarini jalb etish maqsadida shunday tartib o'rnatilsinki, unga muvofiq:"
+  },
+  {
+   "id": -8068219,
+   "text": "(a) Qoraqalpog'iston Respublikasi Vazirlar Kengashiga Suv xo'jaligi vazirligi bilan kelishgan holda sug'orish va kollektor-drenaj tarmoqlaridan suvni chiqarib olish uchun qo'shimcha nasos agregatlari o'rnatilishini tashkil etish huquqi beriladi;"
+  },
+  {
+   "id": -8068220,
+   "text": "(b) ushbu obyektlardan foydalanish bilan bog'liq xarajatlar Suv xo'jaligi vazirligiga respublika budjetidan ajratilgan mablag'lar doirasida amalga oshiriladi."
+  },
+  {
+   "id": -8068221,
+   "heading": true,
+   "text": "III. Urbanizatsiya jarayonlarini jadallashtirish, infratuzilma va ekologik vaziyatni yaxshilash"
+  },
+  {
+   "id": -8068222,
+   "text": "6. Iqtisodiyot va moliya vazirligi, Qoraqalpog'iston Respublikasi Vazirlar Kengashi ikki oy muddatda Jahon bankining “O'rta shaharlarni kompleks rivojlantirish” loyihasi doirasida Qoraqalpog'iston Respublikasini hududiy rejalashtirish strategiyasi hamda “Yangi O'zbekiston qiyofasidagi tuman (shahar)” maqomi berilgan Qo'ng'irot va Chimboy tumanlari, shuningdek, Nukus shahri bo'yicha fazoviy va master rejalarni ishlab chiqish uchun belgilangan tartibda nufuzli kompaniyalarni jalb etsin. Bunda ishlab chiqiladigan fazoviy va master rejalar ushbu tuman (shahar)larda amalga oshiriladigan infratuzilma loyihalarini tanlash va ularga o'zgartirish kiritishga asos bo'lishi belgilab qo'yilsin."
+  },
+  {
+   "id": -8068223,
+   "text": "7. 2026-yilda Qoraqalpog'iston Respublikasining iqtisodiy o'sishiga turtki beruvchi drayver loyihalarning infratuzilmasini yaxshilash maqsadida:"
+  },
+  {
+   "id": -8068224,
+   "text": "(a) Iqtisodiyot va moliya vazirligi 2026-yil 1-martga qadar talab etiladigan mablag'lar bo'yicha bo'nak to'lovlarini respublika budjetidan ajratsin;"
+  },
+  {
+   "id": -8068225,
+   "text": "(b) Qoraqalpog'iston Respublikasi Vazirlar Kengashi 2026-yil 20-martga qadar infratuzilma loyihalari manzilli ro'yxatiga kiritilgan obyektlarning loyiha-smeta hujjatlarini ishlab chiqsin hamda obyektlarda qurilish ishlari 2026-yil 10-aprelga qadar boshlanishini ta'minlasin."
+  },
+  {
+   "id": -8068226,
+   "text": "8. Urbanizatsiya va uy-joy bozorini barqaror rivojlantirish milliy qo'mitasi Investitsiyalar, sanoat va savdo vazirligi, Iqtisodiyot va moliya vazirligi, Qurilish va uy-joy kommunal xo'jaligi vazirligi, Qoraqalpog'iston Respublikasi Vazirlar Kengashi bilan birgalikda 2027-yil 1-aprelga qadar xalqaro moliya institutlari ko'magida shaharsozlik va urbanizatsiya sohasida ilg'or kompaniyalarni jalb qilgan holda Nukus shahrining arxitekturaviy qiyofasini yangilash, qulay va zamonaviy shahar konsepsiyasini ishlab chiqsin."
+  },
+  {
+   "id": -8068227,
+   "text": "9. Qoraqalpog'iston Respublikasining ijtimoiy va ishlab chiqarish infratuzilmasini rivojlantirish maqsadida:"
+  },
+  {
+   "id": -8068228,
+   "text": "(a) Iqtisodiyot va moliya vazirligi va Osiyo taraqqiyot banki o'rtasida erishilgan kelishuvlar doirasida Qoraqalpog'iston Respublikasini rivojlantirish dasturini 2027-yildan boshlab natijaga asoslangan moliyalashtirish tizimi (PforR) bo'yicha jalb etiladigan 200 million AQSH dollari hisobiga amalga oshiriladigan loyihalarning manzilli ro'yxati 9-ilovaga muvofiq tasdiqlansin. Bunda ushbu mablag'lar:"
+  },
+  {
+   "id": -8068229,
+   "text": "(i) Nukus shahrida tirbandliklarni kamaytirish maqsadida Nukus shahri va Taxiatosh tumanini bog'lovchi 2,2 kilometr avtomobil yo'li, 1 ta ko'prik hamda “D 234 (4R176)” Nukus — Chimboy — Taxtako'pir avtomobil yo'lining 4 kilometr qismida yangidan yo'l o'tkazgich qurishga;"
+  },
+  {
+   "id": -8068230,
+   "text": "(ii) Amudaryo tumanida 6 ta mahalla fuqarolar yig'iniga 107,1 kilometr ichimlik suv tarmog'ini yangidan qurish, umumfoydalanishdagi avtomobil yo'llarining 110,5 kilometr qismini, 1 ta nasos stansiyasini hamda tuman markazidagi mavjud lokal oqova suv tozalash inshootini rekonstruksiya qilishga;"
+  },
+  {
+   "id": -8068231,
+   "text": "(iii) Shumanay tumanida umumfoydalanishdagi “D 235 (4P177)” avtomobil yo'lining 31 kilometr qismini rekonstruksiya qilishga;"
+  },
+  {
+   "id": -8068232,
+   "text": "(iv) Taxiatosh tumanining 2 ta mahalla fuqarolar yig'iniga 89,8 kilometr ichimlik suv tarmog'i hamda 2 ta suv taqsimlash inshootini qurishga;"
+  },
+  {
+   "id": -8068233,
+   "text": "(v) To'rtko'l tumani markazidagi ko'chalar hamda 11 ta mahalla fuqarolar yig'inining 389,3 kilometr ichimlik suv tarmoqlarini hamda 3 ta suv taqsimlash inshootini qurish va rekonstruksiya qilishga;"
+  },
+  {
+   "id": -8068234,
+   "text": "(vi) Ellikqal'a tumani markazi Bo'ston shahrida 35,7 kilometr markazlashgan kanalizatsiya tizimini hamda 5 ta oqova suv tozalash inshootlarini qurishga;"
+  },
+  {
+   "id": -8068235,
+   "text": "(vii) Beruniy tumani markaziga 35,7 kilometr markazlashgan kanalizatsiya tizimi hamda 4 ta oqova suv tozalash inshootlarini yangidan qurishga yo'naltirilishi belgilab qo'yilsin;"
+  },
+  {
+   "id": -8068236,
+   "text": "(b) Qoraqalpog'iston Respublikasi Jo'qorg'i Kengesiga Iqtisodiyot va moliya vazirligi bilan kelishgan holda loyihalarni amalga oshirish uchun zarur infratuzilmani yaratish yuzasidan jalb qilinadigan qarz mablag'larining tegishli xarajat yo'nalishlarini belgilash va qayta taqsimlash hamda loyihalar va ularning parametrlariga o'zgartirishlar kiritish vakolati berilsin."
+  },
+  {
+   "id": -8068237,
+   "text": "10. Qoraqalpog'iston Respublikasidagi aholi punktlarining markazlashgan ichimlik suv ta'minoti tizimlarini kompleks rivojlantirish maqsadida “O'zsuvta'minot” AJ Qoraqalpog'iston Respublikasi Vazirlar Kengashi, Iqtisodiyot va moliya vazirligi, Qurilish va uy-joy kommunal xo'jaligi vazirligi bilan birgalikda:"
+  },
+  {
+   "id": -8068238,
+   "text": "(a) ushbu qarorga 7-ilova bilan tasdiqlangan yig'ma parametrlar doirasida har yili manzilli ro'yxatlar shakllantirish;"
+  },
+  {
+   "id": -8068239,
+   "text": "(b) xalqaro moliya institutlari, Davlat budjeti, mahalliy budjetlar va homiylik mablag'lari hisobidan jami 2,2 trillion so'm mablag' yo'naltirish choralarini ko'rsin."
+  },
+  {
+   "id": -8586199,
+   "text": "11. Ekologiya va iqlim o'zgarishi milliy qo'mitasi huzuridagi Umummilliy ekologik muammolarni bartaraf etish davlat maqsadli jamg'armasi mablag'lari hisobidan 2026-yilda Qoraqalpog'iston Respublikasida maishiy chiqindilarni boshqarish tizimini modernizatsiya qilish dasturi 10-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8068241,
+   "text": "12. Qoraqalpog'iston Respublikasi Vazirlar Kengashi Ekologiya va iqlim o'zgarishi milliy qo'mitasi bilan birgalikda 2026 — 2030-yillarda Nukus shahri atrofida 15 ming gektar (shundan daraxt va butalar ekiladigan maydon 3 ming gektar) maydonda “yashil belbog'”lar barpo etsin va cho'llanishga qarshi kurashish tadbirlarini amalga oshirsin."
+  },
+  {
+   "id": -8068242,
+   "text": "Bunda ushbu tadbirlar Ekologiya va iqlim o'zgarishi milliy qo'mitasi huzuridagi Umummilliy ekologik muammolarni bartaraf etish davlat maqsadli jamg'armasi mablag'lari hisobidan moliyalashtirilishi belgilab qo'yilsin."
+  },
+  {
+   "id": -8068243,
+   "text": "13. Kambag'allikni qisqartirish va bandlik vazirligi hamda Qoraqalpog'iston Respublikasi Vazirlar Kengashining 2026 — 2028-yillarda Xitoy Xalq Respublikasining Futszyan qishloq va o'rmon xo'jaligi universiteti huzuridagi Milliy muhandislik ilmiy-tadqiqot markazi hamkorligida kamida 100 gektar yer maydonida cho'llanish jarayonlarini kamaytirishga qaratilgan va iqtisodiy ahamiyatga ega junsao o'simligini yetishtirish loyihasini Kambag'allikni qisqartirish davlat maqsadli jamg'armasi mablag'lari hisobidan “Kambag'allik va mehnat sohasidagi loyihalarni boshqarish markazi” MCHJ orqali amalga oshirish to'g'risidagi taklifi ma'qullansin."
+  },
+  {
+   "id": -8068244,
+   "heading": true,
+   "text": "IV. Sanoatni rivojlantirish"
+  },
+  {
+   "id": -8068245,
+   "text": "14. Investitsiyalar, sanoat va savdo vazirligi hamda Qoraqalpog'iston Respublikasi Vazirlar Kengashining Beruniy tumanidagi qishloq xo'jaligiga mo'ljallanmagan 13 gektar bo'sh yer uchastkasini ajratish hisobidan “Nukus” erkin iqtisodiy zonasi (keyingi o'rinlarda — “Nukus” EIZ) hududini kengaytirish to'g'risidagi taklifiga rozilik berilsin. Bunda:"
+  },
+  {
+   "id": -8068246,
+   "text": "(a) “Nukus” EIZga ajratilayotgan qo'shimcha yer uchastkasining chegaralari 11-ilovaga muvofiq tasdiqlansin;"
+  },
+  {
+   "id": -8068247,
+   "text": "(b) mazkur yer uchastkasini avtomobil yo'llari infratuzilmasi bilan ta'minlash uchun zarur mablag'lar 2026-yil ijtimoiy va ishlab chiqarish infratuzilmasini rivojlantirish dasturi doirasida ajratilishi ta'minlansin."
+  },
+  {
+   "id": -8068248,
+   "text": "15. Qoraqalpog'iston Respublikasida avtomobil sanoati uchun butlovchi qismlar ishlab chiqarishga ixtisoslashtirilgan texnologik klaster (keyingi o'rinlarda — texnologik klaster) tashkil etilsin. Bunda:"
+  },
+  {
+   "id": -8068249,
+   "text": "(a) texnologik klasterda loyihalarni amalga oshiruvchilarga “Nukus” EIZ ishtirokchisi maqomi beriladi;"
+  },
+  {
+   "id": -8068250,
+   "text": "(b) texnologik klaster Davlat budjeti parametrlarida maxsus sanoat zonalari hamda to'g'ridan-to'g'ri xorijiy investitsiyalar ishtirokidagi yirik ishlab chiqarish loyihalarining infratuzilmasini rivojlantirish uchun nazarda tutilgan mablag'lar hisobidan zarur tashqi muhandislik-kommunikatsiya tarmoqlari bilan belgilangan tartibda ta'minlanadi;"
+  },
+  {
+   "id": -8068251,
+   "text": "(v) Sanoatni rivojlantirish jamg'armasiga Tiklanish va taraqqiyot jamg'armasi mablag'lari hisobidan 60,1 million AQSH dollari miqdorida mablag'lar ajratgan holda 10 yil muddatga, 3 yillik imtiyozli davr bilan, yillik 7 foiz stavkada (bank marjasi bilan birga) ishlab chiqarish dastgohlari xaridi uchun kredit liniyasi ajratiladi."
+  },
+  {
+   "id": -8068252,
+   "text": "16. 2026 — 2030-yillarda Qoraqalpog'iston Respublikasida istiqbolli konlarni o'zlashtirish bo'yicha “yo'l xaritasi” 12-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8068253,
+   "text": "Tog'-kon sanoati va geologiya vazirligi Investitsiyalar, sanoat va savdo vazirligi, Qoraqalpog'iston Respublikasi Vazirlar Kengashi bilan birgalikda “yo'l xaritasi”ga muvofiq noruda yer qa'ri uchastkalari elektron onlayn auksion savdolariga chiqarilishini ta'minlasin."
+  },
+  {
+   "id": -8068254,
+   "text": "17. Investitsiyalar, sanoat va savdo vazirligi, Qoraqalpog'iston Respublikasi Vazirlar Kengashi, Iqtisodiyot va moliya vazirligi 2027-yildan boshlab Qo'ng'irot tumanida xalqaro standartlarga javob beruvchi “quruq port” maqomiga ega Orol logistika markazi faoliyatini yo'lga qo'yish uchun xorijiy investorlarni jalb qilsin."
+  },
+  {
+   "id": -8068255,
+   "heading": true,
+   "text": "V. Turizm sohasidagi loyihalarni amalga oshirish"
+  },
+  {
+   "id": -8068256,
+   "text": "18. Quyidagilar:"
+  },
+  {
+   "id": -8068257,
+   "text": "(a) “Barsakelmes” tuz konining ekologik va sarguzasht turizmi sohasidagi imkoniyatlarini xalqaro turizmga integratsiya qilish maqsadida tuz koni hududida tabiiy muhitga minimal ta'sir ko'rsatgan holda turli tadbirlar o'tkazish uchun ramziy maydonchalarga ega bo'lgan hududni belgilash va turistik-rekreatsion zona tashkil qilinsin;"
+  },
+  {
+   "id": -8068258,
+   "text": "(b) Qoraqalpog'iston Respublikasi hududining noodatiy landshaftli nuqtalariga tashrif buyuruvchilar sonini oshirish hamda astroturizmni rivojlantirish maqsadida Orolbo'yi va Ustyurt platosining noodatiy manzaralarini kuzatish mumkin bo'lgan nuqtalarda atrof-muhitga minimal ta'sir ko'rsatuvchi yengil infratuzilma yechimlarini qo'llagan holda turistik-glemping zonasi tashkil qilinsin;"
+  },
+  {
+   "id": -8068259,
+   "text": "(v) turistik-rekreatsion va turistik-glemping zonalarini infratuzilma obyektlari bilan ta'minlash, shuningdek, Orol dengizi tarixi muzeyini zamonaviy texnologiyalar bilan qayta jihozlash hamda modernizatsiya qilish uchun 2026-yilda O'zbekiston Respublikasi respublika budjetidan hisob-kitoblarga ko'ra mablag' ajratilsin."
+  },
+  {
+   "id": -8068260,
+   "text": "19. Belgilansinki, Qoraqalpog'iston Respublikasida davlat ro'yxatidan o'tgan hamda litsenziyaga ega bo'lgan turoperatorlarga 2029-yil 1-yanvarga qadar o'z ehtiyojlari uchun, istisno tariqasida, ekstremal turlarni tashkil qilish uchun dvigatel hajmi 2,4 litrdan kam bo'lmagan yuqori o'tish qobiliyatiga ega transport vositalari import qilinayotganda bir kalendar yilda soddalashtirilgan tartibda 5 tagacha bo'lgan transport vositasini sertifikatlashga ruxsat etiladi."
+  },
+  {
+   "id": -8068261,
+   "heading": true,
+   "text": "VI. Mahallalar faoliyatini qo'llab-quvvatlash"
+  },
+  {
+   "id": -8068262,
+   "text": "20. “Mahallani rivojlantirish va jamiyatni yuksaltirish” yilida aholi muammolarini hal etishda birinchi bo'g'in hisoblangan mahalla fuqarolar yig'inlarini zamonaviy binolar bilan ta'minlash maqsadida:"
+  },
+  {
+   "id": -8068263,
+   "text": "(a) 2026 — 2028-yillarda Qoraqalpog'iston Respublikasining tuman (shahar)larida davlat-xususiy sheriklik asosida mahalla fuqarolar yig'inlarini yangi binolarga joylashtirish bo'yicha manzilli ro'yxat 13-ilovaga muvofiq tasdiqlansin;"
+  },
+  {
+   "id": -8068264,
+   "text": "(b) Qoraqalpog'iston Respublikasi Vazirlar Kengashi, O'zbekiston mahallalari uyushmasi 14-ilovaga muvofiq davlat-xususiy sheriklik shartlari asosida mahalla fuqarolar yig'inlarini zamonaviy ko'p qavatli binolarga joylashtirish uchun tashabbuskor investorlarni (keyingi o'rinlarda — investor) jalb qilsin. Bunda maydoni 120 kv metrdan kichik bo'lmagan mahalla fuqarolar yig'ini binosini qurib foydalanishga topshirgan investorga ushbu binoning taraflar o'rtasida kelishilgan bitimga muvofiq investorga tegishli bo'ladigan qismiga mulk huquqi e'tirof etiladi."
+  },
+  {
+   "id": -8068265,
+   "text": "21. 2026-yil 1-apreldan boshlab ma'muriy boshqaruv jihatdan Nukus shahri tarkibiga kiruvchi “Qaratau” va “Bestobe” mahalla fuqarolar yig'inlari aholisiga davlat maktabgacha ta'lim tashkilotlarida bola ta'minoti uchun ota-onalar to'lovi miqdorlariga shahar (tuman)larning toifasidan qat'i nazar 50 foiz kamaytiruvchi koeffitsiyentlar qo'llanilsin."
+  },
+  {
+   "id": -8068266,
+   "heading": true,
+   "text": "VII. Imtiyozlar va moliyaviy resurslar"
+  },
+  {
+   "id": -8068267,
+   "text": "22. Qoraqalpog'iston Respublikasida aholi va tadbirkorlar uchun qulay infratuzilmaviy imkoniyatlarni yaratish maqsadida:"
+  },
+  {
+   "id": -8068268,
+   "text": "(a) O'zbekiston Respublikasi Prezidenti topshiriqlariga asosan hududlarni ijtimoiy-iqtisodiy rivojlantirish uchun nazarda tutilgan mablag'lar hisobidan 150 milliard so'm Qoraqalpog'iston Respublikasi Vazirlar Kengashiga ajratilsin;"
+  },
+  {
+   "id": -8068269,
+   "text": "(b) Iqtisodiyot va moliya vazirligi Qoraqalpog'iston Respublikasi Vazirlar Kengashi bilan birgalikda ushbu qarorda nazarda tutilgan infratuzilma obyektlarining manzilli ro'yxati shakllantirilishini hamda Qoraqalpog'iston Respublikasi Jo'qorg'i Kengesida ma'qullangandan so'ng Vazirlar Mahkamasi Rayosatiga belgilangan tartibda tasdiqlash uchun kiritilishini ta'minlasin."
+  },
+  {
+   "id": -8068270,
+   "text": "23. Belgilansinki:"
+  },
+  {
+   "id": -8068271,
+   "text": "(a) 2026-yil 1-martdan — 2027-yil 31-dekabrga qadar Qoraqalpog'iston Respublikasida eng yaxshi loyihalarni tanlab olish yo'li bilan aniqlanadigan investitsiya loyihalarini amalga oshirish uchun pichanzorlar va yaylov yer uchastkalarini ajratishda ularning yer fondi toifasini o'zgartirish hisobiga yuzaga keladigan qishloq xo'jaligi va o'rmon xo'jaligi ishlab chiqarishi nobudgarchiliklarining o'rnini qoplash bo'yicha to'lovlarda lalmi yerlar, pichanzorlar va yaylovlar holatini tubdan yaxshilash bilan bog'liq xarajatlarning 20 barobarida oshiruvchi miqdorlar, istisno tariqasida, qo'llanilmaydi (bundan lalmi yerlar va sug'orilmaydigan ko'p yillik daraxtzorlar egallagan yerlar mustasno);"
+  },
+  {
+   "id": -8068272,
+   "text": "(b) O'zbekiston Respublikasi Prezidentining 2022-yil 31-avgustdagi “Qoraqalpog'iston Respublikasida tadbirkorlik, innovatsion texnologiyalar va infratuzilmalarni jadal sur'atlarda rivojlantirish orqali aholi farovonligini oshirishning qo'shimcha chora-tadbirlari to'g'risida”gi PF-213-son Farmoni 2-bandining “a” kichik bandida nazarda tutilgan soliq imtiyozlarining (bundan aylanmadan olinadigan soliq mustasno) amal qilish muddati 2028-yil 1-yanvardan 2040-yil 1-yanvarga qadar uzaytiriladi. Bunda ushbu imtiyoz har bir xodimga ish haqi miqdori har oyda mehnatga haq to'lash eng kam miqdorining ikki baravaridan kam bo'lmagan miqdorda hisoblangan yuridik shaxslarga nisbatan tatbiq etiladi;"
+  },
+  {
+   "id": -8068273,
+   "text": "(v) Qoraqalpog'iston Respublikasida turizm va xizmatlar sohasini qo'llab-quvvatlash maqsadida maydoni besh ming kvadrat metrdan yuqori bo'lgan savdo komplekslari va mehmonxona (joylashtirish vositalari) xizmatlari bo'yicha mazkur hududda faoliyatini amalga oshirayotgan tadbirkorlik subyektlariga 2027-yil 1-yanvardan 2040-yil 1-yanvarga qadar bo'lgan davrda yer solig'i va mol-mulk solig'i stavkalari 90 foizga kamaytirilgan holda qo'llaniladi."
+  },
+  {
+   "id": -8068274,
+   "text": "24. Iqtisodiyot va moliya vazirligi Soliq qo'mitasi va Qoraqalpog'iston Respublikasi Vazirlar Kengashi bilan birgalikda uch oy muddatda mazkur qarorning 23-bandining “b” va “v” kichik bandlaridan kelib chiqib, Soliq kodeksiga o'zgartirish va qo'shimchalar kiritishni nazarda tutuvchi qonun loyihasini Vazirlar Mahkamasiga kiritsin."
+  },
+  {
+   "id": -8068275,
+   "text": "25. Qoraqalpog'iston Respublikasi Vazirlar Kengashi, Markaziy bank, Iqtisodiyot va moliya vazirligi, Davlat aktivlarini boshqarish agentligining 2028-yil 1-yanvarga qadar quyidagilarni nazarda tutuvchi takliflari ma'qullansin:"
+  },
+  {
+   "id": -8068276,
+   "text": "(a) Qoraqalpog'iston Respublikasi hududida joylashgan tijorat banklarining balansida bo'lgan mol-mulk obyektlarini bozor narxida qayta baholab, 10 yil davomida foizsiz bo'lib-bo'lib to'lash sharti bilan to'g'ridan-to'g'ri realizatsiya qilish;"
+  },
+  {
+   "id": -8068277,
+   "text": "(b) realizatsiya qilingan mol-mulk obyektlari bo'yicha tuzilgan oldi-sotdi shartnomalariga muvofiq to'lovlar olti oy ichida to'liq to'langanda shartnoma qiymatining 25 foiziga teng miqdorda chegirmalar berish."
+  },
+  {
+   "id": -8068278,
+   "heading": true,
+   "text": "VIII. Qaror ijrosini tashkil etish, ta'minlash va nazorat"
+  },
+  {
+   "id": -8068279,
+   "text": "26. Bosh vazir o'rinbosari J. Qo'chqorov mazkur qarorni amalga oshirish uchun talab etiladigan mablag'larning belgilangan tartibda to'liq va o'z muddatida moliyalashtirilishini nazorat qilib borsin."
+  },
+  {
+   "id": -8068280,
+   "text": "27. Mazkur qaror ijrosini samarali tashkil qilishga mas'ul va shaxsiy javobgar etib Bosh vazir o'rinbosarlari J.A. Qo'chqorov, J.A. Xodjayev va A.J. Ramatov hamda Qoraqalpog'iston Respublikasi Vazirlar Kengashi Raisi F.U. Ermanov belgilansin."
+  },
+  {
+   "id": -8068281,
+   "text": "28. Qaror ijrosini nazorat qilish O'zbekiston Respublikasi Bosh vaziri A.N. Aripov hamda O'zbekiston Respublikasi Prezidenti Administratsiyasi rahbari S.Sh. Mirziyoyeva zimmasiga yuklansin."
+  }
+ ]
+}

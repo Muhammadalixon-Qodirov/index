@@ -1,0 +1,304 @@
+{
+ "lex_id": -8663348,
+ "kind": "resolution",
+ "number": "PQ-419",
+ "title": "Raqamli ta'limni rivojlantirish va sun'iy intellekt texnologiyalarini keng joriy etish chora-tadbirlari to'g'risida",
+ "adopted": "2026-12-10",
+ "effective": "2026-12-14",
+ "paragraphs": [
+  {
+   "id": -8666581,
+   "text": "Raqamli ta'lim va sun'iy intellekt texnologiyalarini keng joriy etish orqali o'qitish sifati va samaradorligini oshirish, pedagog kadrlar hamda ta'lim oluvchilarning raqamli kompetensiyalarini rivojlantirish, ilmiy innovatsion faoliyatni qo'llab-quvvatlash, shuningdek, raqamli iqtisodiyot ehtiyojlariga mos raqobatbardosh kadrlar tayyorlash maqsadida qaror qilaman:"
+  },
+  {
+   "id": -8666582,
+   "heading": true,
+   "text": "I. Asosiy maqsadlar"
+  },
+  {
+   "id": -8666583,
+   "text": "1. Quyidagilar ta'lim sohasida sun'iy intellekt texnologiyalarini rivojlantirishning asosiy maqsadlari etib belgilansin:"
+  },
+  {
+   "id": -8666584,
+   "text": "(a) pedagog kadrlarning sun'iy intellekt texnologiyalaridan samarali foydalanish kompetensiyalarini rivojlantirish dasturlari bilan qamrov darajasini 100 foizga yetkazish;"
+  },
+  {
+   "id": -8666585,
+   "text": "(b) “Besh million sun'iy intellekt yetakchilari” loyihasi bilan umumiy o'rta, o'rta maxsus, kasbiy va oliy ta'lim tashkilotlarining kamida 5 million nafar ta'lim oluvchilarini qamrab olish;"
+  },
+  {
+   "id": -8666586,
+   "text": "(v) barcha oliy ta'lim tashkilotlarining o'quv, baholash va akademik boshqaruv jarayonlarida ma'lumotlar xavfsizligiga rioya qilgan holda sun'iy intellekt texnologiyalaridan foydalanishni yo'lga qo'yish."
+  },
+  {
+   "id": -8666587,
+   "heading": true,
+   "text": "II. Raqamli va sun'iy intellekt kompetensiyalarini rivojlantirish"
+  },
+  {
+   "id": -8666588,
+   "text": "2. Shunday tartib o'rnatilsinki, unga ko'ra:"
+  },
+  {
+   "id": -8666589,
+   "text": "(a) 2027/2028 o'quv yilidan boshlab:"
+  },
+  {
+   "id": -8666590,
+   "text": "(i) informatika va axborot texnologiyalari fani bo'yicha milliy sertifikatlash tizimi joriy etiladi hamda umumiy o'rta ta'lim muassasalarida mazkur sertifikatga ega bo'lgan informatika fani o'qituvchilarining bazaviy tarif stavkasiga 50 foiz oylik ustama to'lanadi;"
+  },
+  {
+   "id": -8666591,
+   "text": "(ii) umumiy o'rta ta'lim muassasalarining informatika fani o'qituvchilari o'rtasida “Yilning eng yaxshi o'qituvchisi” tanlovi tashkil etiladi hamda har bir hududdan g'olib o'qituvchilar bazaviy hisoblash miqdorining 800 baravari miqdorida bir martalik pul mukofoti bilan rag'batlantiriladi;"
+  },
+  {
+   "id": -8666592,
+   "text": "(iii) texnikumlarda kasb va mutaxassisliklarning xususiyatidan kelib chiqib, amaldagi dasturlarning umumiy hajmini oshirmagan holda sun'iy intellekt texnologiyalarini kasbiy faoliyatda qo'llash modullari kiritiladi;"
+  },
+  {
+   "id": -8666593,
+   "text": "(iv) oliy ta'lim tashkilotlarining bakalavriat va magistratura ta'lim dasturlarida tegishli fanlar doirasida kamida 8 soatlik sun'iy intellekt moduli joriy etiladi;"
+  },
+  {
+   "id": -8666594,
+   "text": "(b) 2027-yildan boshlab pedagog kadrlarni qayta tayyorlash va malakasini oshirish dasturlarining amaldagi umumiy hajmi doirasida sun'iy intellektdan samarali, xavfsiz va axloqiy foydalanish bo'yicha kamida 12 soatlik modul kiritiladi;"
+  },
+  {
+   "id": -8666595,
+   "text": "(v) Ta'lim va ilm-fan vazirligi “Yangi O'zbekiston” universiteti bilan birgalikda 2027/2028 o'quv yilidan STEM fanlarida sun'iy intellektni qo'llash bo'yicha 1 200 nafar mentor-pedagogni tayyorlashni, ular orqali boshqa pedagoglarni “Kasbiy rivojlanish kuni” doirasida kaskad usulida o'qitishni tashkil etadi."
+  },
+  {
+   "id": -8666596,
+   "text": "3. Raqamli texnologiyalar vazirligi:"
+  },
+  {
+   "id": -8666597,
+   "text": "(a) 2027-yil 1-aprelga qadar quyidagilarni nazarda tutuvchi IT-park rezidenti bo'lgan nodavlat o'quv markazlari o'qituvchi va mentorlarini qo'llab-quvvatlash dasturini joriy etsin:"
+  },
+  {
+   "id": -8666598,
+   "text": "(i) o'qituvchi va mentorlarning o'quv natijalarini bitiruvchilar bandligi asosida reyting baholash;"
+  },
+  {
+   "id": -8666599,
+   "text": "(ii) ishga joylashgan har bir bitiruvchi uchun o'qituvchi va mentorga mehnatga haq to'lashning eng kam miqdorining 7,5 foizi miqdorida uch oy davomida rag'batlantirish to'lovini, bitiruvchisi IT-xizmatlarni eksport qiluvchi tashkilotga ishga joylashgan taqdirda va (yoki) o'qituvchi va mentor Vazirlar Mahkamasining 2019-yil 7-iyundagi 471-son qaroriga 1-ilova bilan tasdiqlangan hududda (keyingi o'rinlarda — olis hudud) faoliyat yuritsa, ushbu to'lovni ikki baravar miqdorda qo'llash;"
+  },
+  {
+   "id": -8666600,
+   "text": "(iii) olis hududda faoliyat yurituvchi yuqori reytingli o'qituvchi va mentorlarning uy-joy ijarasi xarajatlarini bazaviy hisoblash miqdorining ikki baravarigacha miqdorda qoplab berish;"
+  },
+  {
+   "id": -8666601,
+   "text": "(iv) yuqori reytingli o'qituvchi va mentorlarni har yili rag'batlantirish, malakasini oshirish va xalqaro platformalardan foydalanish imkoniyatlarini yaratish;"
+  },
+  {
+   "id": -8666602,
+   "text": "(b) 2027-yil yakuniga qadar hududlardagi nodavlat ta'lim tashkilotlarining kamida 1 000 nafar informatika fani o'qituvchilari va mentorlarini zamonaviy axborot texnologiyalari va sun'iy intellekt bo'yicha maxsus kurslar bilan qamrab olsin."
+  },
+  {
+   "id": -8666603,
+   "text": "4. Ta'limni rivojlantirish respublika ilmiy-metodik markazi (keyingi o'rinlarda — Markaz), Ta'lim va ilm-fan vazirligi hamda Raqamli texnologiyalar vazirligi:"
+  },
+  {
+   "id": -8666604,
+   "text": "(a) 2027-yil 1-martga qadar YUNESKOning o'qituvchilar uchun sun'iy intellekt kompetensiyalari modeli va ilg'or xorijiy amaliyot asosida Pedagoglarning sun'iy intellekt kompetensiyalari bo'yicha milliy modelni ishlab chiqsin;"
+  },
+  {
+   "id": -8666605,
+   "text": "(b) 2027-yil 1-aprelga qadar YUNISEF va boshqa manfaatdor tashkilotlarni jalb etgan holda sun'iy intellektdan pedagog nazorati ostida foydalanish, yoshga mos cheklovlar, shaxsga doir ma'lumotlarni himoya qilish, akademik halollik, algoritmlar natijalarini tekshirish va axborot xavfsizligiga doir minimal talablarni nazarda tutuvchi Ta'limda sun'iy intellektdan foydalanishning milliy ramkasini ishlab chiqsin."
+  },
+  {
+   "id": -8666606,
+   "heading": true,
+   "text": "III. Ta'lim jarayonini raqamli transformatsiya qilish"
+  },
+  {
+   "id": -8666607,
+   "text": "5. 2027 — 2030-yillarda umumiy o'rta ta'lim tashkilotlarini zamonaviy kompyuter texnikasi va boshqa texnik vositalar bilan jihozlash dasturi 1-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8666608,
+   "text": "6. Iqtisodiyot va moliya vazirligi 1-ilovaga muvofiq kompyuter texnikasi va boshqa texnik vositalarni xarid qilish uchun Ta'lim va ilm-fan vazirligining so'roviga ko'ra zarur mablag'larni ajratsin."
+  },
+  {
+   "id": -8666609,
+   "text": "7. Telekommunikatsiyalarni tartibga solish agentligi Iqtisodiyot va moliya vazirligi hamda Ta'lim va ilm-fan vazirligi bilan birgalikda 2027-yil 1-fevralga qadar umumiy o'rta ta'lim tashkilotlari uchun internet xizmatlari tarif rejalarini qayta ko'rib chiqib, internet tezligini oshirish choralarini ko'rsin."
+  },
+  {
+   "id": -8666610,
+   "text": "Bunda umumiy o'rta ta'lim tashkilotlarida internet tezligi o'quvchilar soni 400 nafargacha bo'lganda — kamida 100 Mbit/s, 400 nafardan 1 000 nafargacha bo'lganda — kamida 500 Mbit/s, 1 000 nafardan ortiq bo'lganda — kamida 1 Gbit/s bo'lishini ta'minlasin."
+  },
+  {
+   "id": -8666611,
+   "text": "8. Markaz Ta'lim va ilm-fan vazirligi bilan birgalikda:"
+  },
+  {
+   "id": -8666612,
+   "text": "(a) 2027-yildan boshlab davlat umumiy o'rta ta'lim tashkilotlarini sun'iy intellekt bo'yicha o'quv-uslubiy majmualar va raqamli ta'lim resurslari bilan bosqichma-bosqich ta'minlasin;"
+  },
+  {
+   "id": -8666613,
+   "text": "(b) 2027/2028 o'quv yilidan informatika fani doirasida 1 — 4-sinflarda kamida 4 soat, 5 — 11-sinflarda kamida 8 soat sun'iy intellektga oid mavzularni amaldagi o'quv rejalarning umumiy yuklamasi doirasida kiritsin."
+  },
+  {
+   "id": -8666614,
+   "text": "9. Quyidagilar:"
+  },
+  {
+   "id": -8666615,
+   "text": "(a) Ta'lim sohasida sun'iy intellekt texnologiyalarini rivojlantirishning asosiy yo'nalishlari 2-ilovaga muvofiq;"
+  },
+  {
+   "id": -8666616,
+   "text": "(b) Ta'lim sohasida sun'iy intellekt texnologiyalarini rivojlantirish bo'yicha chora-tadbirlar rejasi 3-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8666617,
+   "heading": true,
+   "text": "IV. Malakali kadrlar tayyorlash va iqtidorli yoshlarni qo'llab-quvvatlash"
+  },
+  {
+   "id": -8666618,
+   "text": "10. 2027/2028 o'quv yilidan boshlab sun'iy intellekt va axborot-kommunikatsiya texnologiyalari yo'nalishlarida tahsil olayotgan iqtidorli talabalar uchun Muhammad al-Xorazmiy nomli davlat stipendiyasi ta'sis etilsin."
+  },
+  {
+   "id": -8666619,
+   "text": "11. 2027-yil 1-martdan boshlab quyidagilarni nazarda tutuvchi “Mening birinchi noutbukim” milliy tashabbusi amalga oshirilsin:"
+  },
+  {
+   "id": -8666620,
+   "text": "(a) 10 ming nafar iqtidorli yoshga marketpleyslar orqali noutbuk xarid qilish qiymatining 50 foizi, biroq bazaviy hisoblash miqdorining 20 baravaridan oshmagan qismi Raqamli texnologiyalarni rivojlantirish jamg'armasi mablag'lari hisobidan qoplab beriladi;"
+  },
+  {
+   "id": -8666621,
+   "text": "(b) milliy tashabbusda “Besh million sun'iy intellekt yetakchilari”, “Muhammad al-Xorazmiy vorislari”, “IT-shaharcha” va “IT-is'tedod” kabi raqamli ta'lim loyihalarining ishtirokchilari qatnashishi mumkin hamda ularning reyestri “Raqamli yoshlar” platformasida shakllantiriladi va yuritiladi."
+  },
+  {
+   "id": -8666622,
+   "text": "12. Davlat oliy ta'lim tashkilotlariga budjetdan tashqari mablag'lari hisobidan:"
+  },
+  {
+   "id": -8666623,
+   "text": "(a) talabalarning istiqbolli startap loyihalarini qo'llab-quvvatlash uchun har bir loyihaga 10 ming AQSH dollarigacha mablag' ajratishga;"
+  },
+  {
+   "id": -8666624,
+   "text": "(b) professor-o'qituvchi, tadqiqotchi va talabalar uchun xalqaro raqamli ta'lim va sun'iy intellekt platformalarining pulli obunalari va xizmatlarini to'g'ridan-to'g'ri xarid qilishga ruxsat berilsin."
+  },
+  {
+   "id": -8666625,
+   "text": "13. Raqamli texnologiyalar vazirligi Ta'lim va ilm-fan vazirligi hamda Yoshlar ishlari agentligi bilan birgalikda:"
+  },
+  {
+   "id": -8666626,
+   "text": "(a) “Besh million sun'iy intellekt yetakchilari” loyihasi doirasida 2027-yildan boshlab sun'iy intellekt va ma'lumotlar ilmi bo'yicha chuqurlashtirilgan o'quv kurslarini tashkil etish va davlat tilidagi raqamli ta'lim resurslarini ko'paytirish choralarini ko'rsin;"
+  },
+  {
+   "id": -8666627,
+   "text": "(b) 2027-yildan boshlab robototexnika, kompyuter o'yinlarini ishlab chiqish, startap loyihalar va boshqa istiqbolli raqamli texnologiyalar bo'yicha yoshlarni ommaviy o'qitish dasturini yo'lga qo'ysin;"
+  },
+  {
+   "id": -8666628,
+   "text": "(v) 2027-yildan boshlab matematika, fizika, informatika va sun'iy intellekt bo'yicha olimpiadalarning hududiy bosqichlari g'olibi bo'lgan iqtidorli 9-10-sinf o'quvchilari uchun chuqurlashtirilgan o'quv kurslarini tashkil etsin hamda ularni xalqaro olimpiadalarga tayyorlash tizimini yo'lga qo'ysin."
+  },
+  {
+   "id": -8666629,
+   "text": "14. Ta'lim va ilm-fan vazirligi:"
+  },
+  {
+   "id": -8666630,
+   "text": "(a) 2030-yilga qadar nufuzli xorijiy oliy ta'lim tashkilotlari bilan sun'iy intellekt va turdosh sohalarda kamida 3 ta qo'shma magistratura dasturini yo'lga qo'ysin hamda sohadagi kamida 5 ta ta'lim dasturini xalqaro akkreditatsiyadan o'tkazish chorasini ko'rsin;"
+  },
+  {
+   "id": -8666631,
+   "text": "(b) “El-yurt umidi” jamg'armasi bilan birgalikda 2027-yildan boshlab har yili oliy ta'lim tashkilotlarining 50 nafargacha professor-o'qituvchilari va yosh olimlarini nufuzli xalqaro reyting tashkilotlari global reytingida so'nggi ikki yilda eng yuqori 300 talik ro'yxatga kiritilgan ta'lim tashkilotlari va ilmiy markazlarda stajirovka o'tashini tashkil etsin;"
+  },
+  {
+   "id": -8666632,
+   "text": "(v) Raqamli texnologiyalar vazirligi bilan birgalikda 2027/2028 o'quv yilidan boshlab axborot-kommunikatsiya texnologiyalari va tegishli muhandislik yo'nalishlarining o'quv dasturlariga chiplarni loyihalash, uchuvchisiz uchish apparatlari (dronlar) texnologiyalari, kompyuter o'yinlarini ishlab chiqish, o'rnatilgan tizimlar, mikroelektronika, buyumlar interneti hamda foydalanuvchi tomonidan dasturlanadigan mantiqiy matritsalar (FPGA) bo'yicha zamonaviy fan yoki modullarni bosqichma-bosqich kiritib borsin."
+  },
+  {
+   "id": -8666633,
+   "heading": true,
+   "text": "V. Sun'iy intellekt sohasida ilmiy tadqiqotlar va innovatsion infratuzilmani rivojlantirish"
+  },
+  {
+   "id": -8666634,
+   "text": "15. “Yangi O'zbekiston” universiteti tarkibida yuridik shaxs maqomiga ega bo'lmagan Sun'iy intellekt sanoati va tadqiqotlari instituti (keyingi o'rinlarda — Institut) tashkil etilsin hamda uning asosiy faoliyat yo'nalishlari 4-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8666635,
+   "text": "16. Belgilansinki:"
+  },
+  {
+   "id": -8666636,
+   "text": "(a) Institut “Yangi O'zbekiston” universitetining tarkibiy bo'linmasi hisoblanadi, uning tuzilmasi, shtat birliklari va laboratoriyalari universitet tomonidan belgilanadi;"
+  },
+  {
+   "id": -8666637,
+   "text": "(b) Institut davlat oliy ta'lim tashkilotlarida tashkil etilgan sun'iy intellekt laboratoriyalari faoliyatini, shu jumladan, ularning qo'shma tadqiqot va amaliy loyihalarini muvofiqlashtiruvchi tayanch tuzilma hisoblanadi, bunda mazkur laboratoriyalarning bo'ysunuvi o'zgartirilmaydi;"
+  },
+  {
+   "id": -8666638,
+   "text": "(v) Institut faoliyati Davlat budjeti, qonunchilikka muvofiq ajratiladigan mablag'lar, xo'jalik faoliyatidan tushadigan tushumlar, grantlar va homiylik xayriyalari hamda qonunchilikda taqiqlanmagan boshqa manbalar hisobidan moliyalashtiriladi."
+  },
+  {
+   "id": -8666639,
+   "text": "17. Raqamli texnologiyalar vazirligi Ta'lim va ilm-fan vazirligi bilan birgalikda 2027 — 2030-yillarda:"
+  },
+  {
+   "id": -8666640,
+   "text": "(a) Muhammad al-Xorazmiy nomidagi Toshkent axborot texnologiyalari universitetini tadbirkorlik universiteti modeli asosida bosqichma-bosqich transformatsiya qilish orqali ilmiy ishlanmalarni tijoratlashtirish va startap loyihalarni qo'llab-quvvatlash tizimini yo'lga qo'ysin;"
+  },
+  {
+   "id": -8666641,
+   "text": "(b) Toshkent viloyati Parkent tumanida “Digital Innovation and Start-up Valley” loyihasini amalga oshirish hamda hududiy IT-markazlarning innovatsion va startap faoliyatini rivojlantirish choralarini ko'rsin."
+  },
+  {
+   "id": -8666642,
+   "text": "18. Koreya xalqaro hamkorlik agentligi (KOICA) grant mablag'lari hisobidan “Raqamli ta'lim markazlari faoliyatini tashkil etish” loyihasini samarali amalga oshirish maqsadida:"
+  },
+  {
+   "id": -8666643,
+   "text": "(a) Davlat aktivlarini boshqarish agentligi, Qoraqalpog'iston Respublikasi Vazirlar Kengashi, Qashqadaryo viloyati hokimligi, Kadastr agentligi 2027-yil 1-martga qadar loyiha uchun Raqamli texnologiyalar vazirligi bilan kelishilgan holda Raqamli ta'limni rivojlantirish markaziga Nukus va Qarshi shaharlaridan binoning bir qismi (maydonlari) hamda 14 ta shahar va tumanlardan zarur yer maydonlari belgilangan tartibda ajratilishini ta'minlasin;"
+  },
+  {
+   "id": -8666644,
+   "text": "(b) mazkur grant mablag'lari hisobidan olib kiriladigan va sotib olinadigan tovarlar (ishlar, xizmatlar) bojxona boji to'lovlaridan ozod qilinsin;"
+  },
+  {
+   "id": -8666645,
+   "text": "(v) Tashqi ishlar vazirligi mazkur grant loyihasini amalga oshirishda ishtirok etadigan yuqori malakali xorijiy mutaxassislar va ekspertlarga kirish vizalari konsullik yig'imlari va haqiqiy xarajatlarning o'rnini qoplash hisobidan yig'imlar undirilmasdan belgilangan tartibda rasmiylashtirilishini ta'minlasin."
+  },
+  {
+   "id": -8666646,
+   "text": "19. O'zbekiston Respublikasi Prezidentining 2025-yil 30-oktabrdagi PQ-320-son qaroriga asosan startap loyihalarni moliyalashtirish uchun 2026-2027-yillarda Tiklanish va taraqqiyot jamg'armasi ulushi sifatida ajratilishi belgilangan mablag'lardan 50 million AQSH dollari miqdoridagi qismi quyidagi maqsadlar uchun beg'araz yo'naltirilsin:"
+  },
+  {
+   "id": -8666647,
+   "text": "(a) 25 million AQSH dollari sun'iy intellektni rivojlantirish maqsadlariga O'zbekiston Respublikasi Prezidenti Administratsiyasi taqsimotiga ko'ra beg'araz asosda, shu jumladan, 10 million AQSH dollari Institut faoliyatini yo'lga qo'yish uchun;"
+  },
+  {
+   "id": -8666648,
+   "text": "(b) 25 million AQSH dollari “AI Ventures” venchur jamg'armasi ustav kapitaliga Tiklanish va taraqqiyot jamg'armasining ulushi sifatida kiritish uchun."
+  },
+  {
+   "id": -8666649,
+   "heading": true,
+   "text": "VI. Qaror ijrosini tashkil etish, ta'minlash va nazorat"
+  },
+  {
+   "id": -8666650,
+   "text": "20. Raqamli texnologiyalar vazirligi uch oy muddatda qonunchilik hujjatlariga ushbu qarordan kelib chiqadigan o'zgartirish va qo'shimchalar to'g'risida Vazirlar Mahkamasiga takliflar kiritsin."
+  },
+  {
+   "id": -8666651,
+   "text": "21. Mazkur qarorning ijrosini samarali tashkil etishga mas'ul va shaxsan javobgar etib Bosh vazirning birinchi o'rinbosari — ta'lim va ilm-fan vaziri E.O. Turdimov hamda raqamli texnologiyalar vaziri Sh.X. Shermatov belgilansin."
+  },
+  {
+   "id": -8666652,
+   "text": "22. Qaror ijrosini nazorat qilish O'zbekiston Respublikasi Bosh vaziri A.N. Aripov va O'zbekiston Respublikasi Prezidenti Administratsiyasi Rahbarining ta'limni isloh qilish bo'yicha o'rinbosari O.A. Xakimov zimmasiga yuklansin."
+  }
+ ]
+}

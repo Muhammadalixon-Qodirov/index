@@ -1,0 +1,389 @@
+{
+ "lex_id": -8651832,
+ "kind": "resolution",
+ "number": "PQ-411",
+ "title": "Investitsiyaviy va infratuzilmaviy loyihalarning samaradorligini oshirishning yangi mexanizmlarini joriy etish chora-tadbirlari to'g'risida",
+ "adopted": "2026-12-03",
+ "effective": "2026-12-04",
+ "paragraphs": [
+  {
+   "id": -8653694,
+   "text": "Investitsiyaviy va infratuzilmaviy loyihalarning loyihaoldi hujjatlarini tayyorlash va baholashni yangi bosqichga olib chiqish, amalga oshirishni jadallashtirish, loyiha boshqaruvining zamonaviy mexanizmlarini xalqaro tajribalar asosida joriy etish hamda korrupsion holatlarning oldini olish maqsadida qaror qilaman:"
+  },
+  {
+   "id": -8653695,
+   "heading": true,
+   "text": "I. Asosiy maqsadlar"
+  },
+  {
+   "id": -8653696,
+   "text": "1. Quyidagilar mazkur qarorning asosiy maqsadlari etib belgilansin:"
+  },
+  {
+   "id": -8653697,
+   "text": "(a) tarmoq ilmiy-texnik kengashlari faoliyatini transformatsiya qilish hamda raqamlashtirish orqali loyihalarni samarali baholash;"
+  },
+  {
+   "id": -8653698,
+   "text": "(b) loyihaoldi hujjatlarni ishlab chiqish va kompleks ekspertizadan o'tkazishni xalqaro talablar asosida yanada takomillashtirish;"
+  },
+  {
+   "id": -8653699,
+   "text": "(v) loyihaoldi va xarid hujjatlarini kompleks ekspertizadan o'tkazish jarayoniga sun'iy intellekt texnologiyalarini joriy qilish orqali ekspertiza samaradorligini oshirish;"
+  },
+  {
+   "id": -8653700,
+   "text": "(g) loyihalarni jadallashtirishda samarali mexanizmlarni joriy qilish hisobiga amalga oshirish muddatlarini qisqartirish;"
+  },
+  {
+   "id": -8653701,
+   "text": "(d) loyihalarni amalga oshirishda nazorat mexanizmlarini joriy qilish orqali davlat mablag'laridan maqsadli foydalanishni tartibga solish."
+  },
+  {
+   "id": -8653702,
+   "heading": true,
+   "text": "II. Tarmoqlarda loyihalar samaradorligini baholash tizimini takomillashtirish"
+  },
+  {
+   "id": -8653703,
+   "text": "2. Iqtisodiyot va moliya vazirligi hamda Sanoat kooperatsiyasi va davlat xaridlari agentligining (keyingi o'rinlarda — Agentlik) tarmoq ilmiy-texnik kengashlari faoliyatiga loyiha boshqaruvining zamonaviy usullarini joriy qilishga qaratilgan quyidagi takliflari ma'qullansin:"
+  },
+  {
+   "id": -8653704,
+   "text": "(a) 2027-yil 1-apreldan boshlab tarmoq ilmiy-texnik kengashlarini loyihalar samaradorligini baholash kengashlari (keyingi o'rinlarda — Kengash) etib qayta tashkil etish;"
+  },
+  {
+   "id": -8653705,
+   "text": "(b) korporativ buyurtmachilar huzuridagi Kengash faoliyatini uch pog'onali tahlil baholash mezonlari hamda loyiha drayveri mexanizmlari asosida transformatsiya qilish."
+  },
+  {
+   "id": -8653706,
+   "text": "3. Shunday tartib o'rnatilsinki, unga muvofiq 2027-yil 1-apreldan boshlab:"
+  },
+  {
+   "id": -8653707,
+   "text": "(a) qiymati 15 mln AQSH dollarigacha bo'lgan loyihalarning loyihaoldi va loyihani baholash hujjatlarini Kengash bilan kelishishda ular uch pog'onali tahlil mezoni asosida baholanadi. Bunda Kengash tomonidan:"
+  },
+  {
+   "id": -8653708,
+   "text": "(i) texnologik yechimlarning zamonaviyligi, energiya tejamkorligi va samaradorligi;"
+  },
+  {
+   "id": -8653709,
+   "text": "(ii) loyihaning moliyaviy va iqtisodiy samaradorlik ko'rsatkichlari;"
+  },
+  {
+   "id": -8653710,
+   "text": "(iii) arxitektura-qurilish yechimlari hamda ularning shaharsozlik normalari va qoidalari talablariga mosligi baholanadi;"
+  },
+  {
+   "id": -8653711,
+   "text": "(b) Kengash tarkibini shakllantirishda soha mutaxassislari bilan bir qatorda moliyaviy-iqtisodiy tahlilchilar va arxitektura-qurilish muhandislari ham jalb qilinadi;"
+  },
+  {
+   "id": -8653712,
+   "text": "(v) murakkab va muhim ahamiyatga ega loyihalarni Kengash tomonidan baholash jarayoniga zarur hollarda mustaqil xalqaro ekspertlar yoki konsalting kompaniyalari shartnoma asosida jalb etiladi;"
+  },
+  {
+   "id": -8653713,
+   "text": "(g) Kengash tomonidan loyihaoldi va loyihani baholash hujjatlarini baholashda samaradorlikni baholash mezonlarini o'zida jamlagan “chek list” baholash tizimi joriy qilinadi;"
+  },
+  {
+   "id": -8653714,
+   "text": "(d) qiymati 15 mln AQSH dollarigacha bo'lgan loyihalarni baholashda korporativ buyurtmachilar tomonidan Kengash a'zolari (davlat fuqarolik xizmatchilari bundan mustasno) mehnatiga haq to'lash har bir baholangan loyiha doirasida amalga oshiriladi;"
+  },
+  {
+   "id": -8653715,
+   "text": "(j) Kengashga loyihalarni baholash bilan bir qatorda ularning samaradorligini oshirishga xizmat qiluvchi quyidagi loyiha drayveri mexanizmlarini qo'llash vazifalari yuklatiladi:"
+  },
+  {
+   "id": -8653716,
+   "text": "(i) samaradorlik ko'rsatkichlari past loyihalarni rad etmasdan, tashabbuskor (buyurtmachi) bilan birgalikda loyiha xarajatlarini (CAPEX/OPEX) maqbullashtirish hamda samarali muqobil texnologik yechimlarni ishlab chiqish va joriy etish yuzasidan tavsiyalar berish;"
+  },
+  {
+   "id": -8653717,
+   "text": "(ii) xalqaro standartlarni, ekologik, ijtimoiy va korporativ boshqaruv (ESG) tamoyillarini, ishlab chiqarish faoliyatiga sun'iy intellekt texnologiyalarini joriy etish yuzasidan takliflar berish;"
+  },
+  {
+   "id": -8653718,
+   "text": "(iii) tarmoqda yuqori texnologiyali va raqobatbardosh mahsulotlar ishlab chiqarishda qo'shilgan qiymat zanjirini yaratish, o'zlashtirish tavsiya etiladigan mahsulotlarni aniqlash;"
+  },
+  {
+   "id": -8653719,
+   "text": "(iv) loyihalarda mahalliylashtirish ulushini oshirish bo'yicha takliflar va tavsiyalar ishlab chiqish."
+  },
+  {
+   "id": -8653720,
+   "text": "4. Shunday tartib o'rnatilsinki, unga ko'ra 2027-yil 1-yanvardan boshlab loyihalarning loyihaoldi hujjatlari kompleks ekspertizadan o'tkazilgunga qadar loyiha tashabbuskor (buyurtmachi)lari tomonidan Agentlik bilan hamkorlikda mahalliy ishlab chiqaruvchilar ishtirokida alohida “roadshow” yoki sanoat zanjiri ko'rgazmalari doirasida taqdimotlar o'tkazish amaliyoti yo'lga qo'yiladi. Bunda mazkur taqdimotlar va ko'rgazmalarni o'tkazish bilan bog'liq xarajatlarni tashabbuskor (buyurtmachi) hamda zarur hollarda Agentlik yoki uning tarkibidagi tashkilotlarning mablag'lari hisobidan amalga oshirishga ruxsat beriladi."
+  },
+  {
+   "id": -8653721,
+   "text": "5. Belgilansinki, 2027-yil 1-iyundan boshlab:"
+  },
+  {
+   "id": -8653722,
+   "text": "(a) Kengash faoliyatini to'liq raqamlashtiruvchi markazlashtirilgan yagona elektron platforma ishga tushiriladi. Bunda mazkur platformani joriy etish va uzluksiz ishlashini ta'minlashga Agentlik va Raqamli texnologiyalar vazirligi mas'ul hisoblanadi;"
+  },
+  {
+   "id": -8653723,
+   "text": "(b) Kengash xulosalari faqat elektron raqamli imzo (ERI) bilan rasmiylashtiriladi hamda ularning haqiqiyligi QR kod orqali verifikatsiya qilinadi."
+  },
+  {
+   "id": -8653724,
+   "heading": true,
+   "text": "III. Loyihaoldi hujjatlarni ishlab chiqish va kompleks ekspertizadan o'tkazishni xalqaro talablar asosida yanada takomillashtirish"
+  },
+  {
+   "id": -8653725,
+   "text": "6. Belgilansinki, 2027-yil 1-mayga qadar:"
+  },
+  {
+   "id": -8653726,
+   "text": "(a) investitsiyaviy va infratuzilmaviy loyihalarning loyihaoldi hujjatlarining namunaviy tuzilishi xalqaro standartlar va talablar asosida qayta ishlab chiqiladi;"
+  },
+  {
+   "id": -8653727,
+   "text": "(b) loyihaoldi hujjatni ishlab chiqishda va ekspertizadan o'tkazishda loyiha doirasida xarid qilinadigan raqobatbardosh mahalliy tovarlar va xizmatlar ro'yxatini shakllantirish hamda ularni ishlab chiqaruvchilarga e'lon qilish tartibi joriy etiladi."
+  },
+  {
+   "id": -8653728,
+   "text": "7. Shunday tartib o'rnatilsinki, unga muvofiq:"
+  },
+  {
+   "id": -8653729,
+   "text": "(a) 2027-yil 1-maydan boshlab xalqaro yetakchi injiniring yoki konsalting kompaniyalari tomonidan tayyorlangan loyihaoldi hujjatlar soddalashtirilgan tartibda ekspertizadan o'tkaziladi. Bunda mazkur loyihaoldi hujjatlar ekspertizadan o'tkazilishidan oldin majburiy tartibda mahalliy loyiha institutlari va tashkilotlari tomonidan milliy normalar hamda talablarga moslashtiriladi (adaptatsiya qilinadi);"
+  },
+  {
+   "id": -8653730,
+   "text": "(b) 2027-yil 1-apreldan boshlab investitsiyaviy va infratuzilmaviy loyihalar (xalqaro moliya institutlari va xorijiy hukumat moliya tashkilotlari ishtirokidagi loyihalar bundan mustasno) quyidagi hujjatlarni ishlab chiqish orqali belgilangan tartibda amalga oshiriladi:"
+  },
+  {
+   "id": -8653731,
+   "text": "(i) qiymati 5 million AQSH dollari ekvivalentidan kam bo'lgan loyihalar bo'yicha — ishchi loyiha;"
+  },
+  {
+   "id": -8653732,
+   "text": "(ii) qiymati 5 million AQSH dollaridan 15 million AQSH dollari ekvivalentigacha bo'lgan loyihalar bo'yicha — loyihani baholash hujjati. Bunda loyiha buyurtmachisi tomonidan ixtiyoriy tarzda loyihani baholash hujjati o'rniga loyihaoldi hujjat ishlab chiqilishiga ruxsat etiladi;"
+  },
+  {
+   "id": -8653733,
+   "text": "(iii) qiymati 15 million AQSH dollari va undan yuqori bo'lgan loyihalar bo'yicha — loyihaoldi hujjat (texnik-iqtisodiy asos (TIA), texnik-iqtisodiy hisob-kitob (TIHK), ishchi loyiha ishlab chiqiladigan loyihalar bundan mustasno;"
+  },
+  {
+   "id": -8653734,
+   "text": "(v) qiymati 15 million AQSH dollari ekvivalentigacha bo'lgan investitsiyaviy va infratuzilmaviy loyihalar doirasida ishlab chiqilgan loyihani baholash hujjati (loyihaoldi hujjati)ni Vazirlar Mahkamasining alohida qarori bilan tasdiqlash talab etilmaydi;"
+  },
+  {
+   "id": -8653735,
+   "text": "(g) 2027-yil 1-maydan boshlab loyihalarning xususiyatidan kelib chiqib, texnik jihatdan murakkab va ish hajmini oldindan aniq belgilash imkoni cheklangan loyihaoldi hujjatlarni (TIA/TIHK) ishlab chiqish va ekspertizadan o'tkazishda:"
+  },
+  {
+   "id": -8653736,
+   "text": "(i) qurilish-montaj ishlari qiymatini hisoblashda amaldagi usullar bilan bir qatorda hajm usulini qo'llash tartibi joriy etiladi;"
+  },
+  {
+   "id": -8653737,
+   "text": "(ii) texnologik uskunalarning montaj ishlari qiymatini hisoblashda yaxlit baholash usuli joriy etiladi."
+  },
+  {
+   "id": -8653738,
+   "text": "8. Belgilansinki, 2027-yil 1-yanvardan boshlab loyiha tashabbuskori (buyurtmachisi)ga loyihaoldi hujjatlarni ishlab chiqish uchun xalqaro konsalting kompaniyalari xizmatlari xaridini xarid qiymatidan qat'i nazar, belgilangan tartibda eng yaxshi takliflarni tanlash orqali amalga oshirishga ruxsat beriladi. Bunda eng yaxshi takliflarni tanlashda xalqaro tajriba, sohaviy ixtisoslashuv, o'xshash loyihalarni amalga oshirish tajribasi, zamonaviy modellashtirish texnologiyalaridan (BIM, Micromine, CAD va boshqalar) foydalanish hamda narx taklifi bo'yicha baholash mezonlari xarid hujjatlarida aks etishi majburiy hisoblanadi."
+  },
+  {
+   "id": -8653739,
+   "heading": true,
+   "text": "IV. Loyihaoldi va xarid hujjatlarini kompleks ekspertizadan o'tkazish jarayoniga sun'iy intellekt texnologiyalarini joriy qilish"
+  },
+  {
+   "id": -8653740,
+   "text": "9. 2027-yil 1-avgustga qadar Agentlik Raqamli texnologiyalar vazirligi bilan birgalikda “Loyihalar va xaridlar samaradorligini oshirish markazi” DM (keyingi o'rinlarda — Markaz) loyihaoldi va xarid hujjatlarini ekspertizadan o'tkazish jarayonlariga sun'iy intellekt texnologiyalarini joriy etsin. Bunda:"
+  },
+  {
+   "id": -8653741,
+   "text": "(a) loyihaoldi va xarid hujjatlarini ekspertizadan o'tkazishga mo'ljallangan sun'iy intellektga asoslangan “AI-Expertiza” platformasi (keyingi o'rinlarda — Platforma) ishlab chiqiladi va Markazning mavjud axborot tizimlari bilan integratsiya qilinadi;"
+  },
+  {
+   "id": -8653742,
+   "text": "(b) Platformani ishlab chiqish, joriy etish, rivojlantirish va texnik qo'llab-quvvatlash bilan bog'liq xarajatlar Agentlik faoliyatiga ko'maklashish jamg'armasi mablag'lari hisobidan moliyalashtiriladi;"
+  },
+  {
+   "id": -8653743,
+   "text": "(v) loyihaoldi va xarid hujjatlarini ekspertizadan o'tkazish masalalari bo'yicha foydalanuvchilarga real vaqt rejimida axborot va tushuntirishlar taqdim etuvchi sun'iy intellektga asoslangan “Yordamchi-Maslahatchi” maslahat moduli ishga tushiriladi;"
+  },
+  {
+   "id": -8653744,
+   "text": "(g) Platforma “Raqamli hukumat loyihalarini boshqarish markazi” davlat muassasasining ma'lumotlarni qayta ishlash markazi (data-markaz) server infratuzilmasida beg'araz asosda joylashtiriladi va ishga tushiriladi."
+  },
+  {
+   "id": -8653745,
+   "text": "10. Belgilab qo'yilsinki, loyihaoldi va xarid hujjatlarini Platforma orqali ekspertizadan o'tkazishda sun'iy intellektning dastlabki tahliliy yo'nalishlari joriy qilinadi. Bunda:"
+  },
+  {
+   "id": -8653746,
+   "text": "(a) loyiha doirasida ko'zda tutilgan texnologik yechimlarning zamonaviyligi, energiya tejamkorligi va samaradorligi tahlil qilinadi;"
+  },
+  {
+   "id": -8653747,
+   "text": "(b) loyihaoldi va xarid hujjatlarining amaldagi qonunchilik, texnik reglamentlar talablariga muvofiqligi o'rganiladi;"
+  },
+  {
+   "id": -8653748,
+   "text": "(v) raqobatni cheklovchi, muayyan ishtirokchi, tovar belgisi yoki ishlab chiqaruvchiga asossiz ustunlik beruvchi shartlar aniqlanadi;"
+  },
+  {
+   "id": -8653749,
+   "text": "(g) tovarlar (ishlar, xizmatlar) narxlari ochiq ma'lumotlar bazalari, birja kotirovkalari va bozor narxlari bilan solishtiriladi."
+  },
+  {
+   "id": -8653750,
+   "text": "Bunda Platforma orqali ekspertizadan o'tkazish jarayonida olingan natijalar asosida uning funksional imkoniyatlari hamda tahliliy yo'nalishlari bosqichma-bosqich kengaytirib boriladi."
+  },
+  {
+   "id": -8653751,
+   "heading": true,
+   "text": "V. Investitsiyaviy va infratuzilmaviy loyihalarni amalga oshirishning samarali nazorat mexanizmlarini joriy qilish"
+  },
+  {
+   "id": -8653752,
+   "text": "11. Shunday tartib o'rnatilsinki, unga muvofiq investitsiyaviy va infratuzilmaviy loyihalarni bosqichma-bosqich ishlab chiqilgan loyiha-smeta hujjatlari asosida amalga oshirish jarayonida:"
+  },
+  {
+   "id": -8653753,
+   "text": "(a) loyihalarning loyihaoldi hujjatlarini ishlab chiqish va Markazda ekspertizadan o'tkazishda loyihaning har bir mustaqil qismi (majmuasi)ning texnik-iqtisodiy ko'rsatkichlari aniqlanadi;"
+  },
+  {
+   "id": -8653754,
+   "text": "(b) loyihaning xususiyatidan kelib chiqib, qurilishi tugallangan mustaqil obyektlarni belgilangan tartibda foydalanishga topshirishga ruxsat beriladi."
+  },
+  {
+   "id": -8653755,
+   "text": "12. 2026-yil 15-dekabrdan boshlab O'zbekiston Respublikasi Prezidentining 2025-yil 26-dekabrdagi PF-259-son Farmonining 1-ilovasi 27-bandiga asosan “taklif so'rovi” tartib-taomili asosida amalga oshiriladigan, tovarlarning (ishlarning, xizmatlarning) qiymati bir shartnoma bo'yicha bazaviy hisoblash miqdorining yigirma besh ming (budjet buyurtmachilari uchun — olti ming) baravari miqdoridan yuqori bo'lgan davlat xaridlariga doir texnik topshiriqlar Markazda belgilangan tartibda majburiy ekspertizadan o'tkaziladi, qonunchilik hujjatlarida belgilangan hollar bundan mustasno."
+  },
+  {
+   "id": -8653756,
+   "text": "13. Shunday tartib o'rnatilsinki, unga muvofiq:"
+  },
+  {
+   "id": -8653757,
+   "text": "(a) Markaz tomonidan tovar (ish, xizmat) qiymati bo'yicha kompleks ekspertiza natijasida berilgan tegishli xulosa nazorat va huquqni muhofaza qiluvchi organlar tomonidan asoslantiruvchi hujjat sifatida inobatga olinadi;"
+  },
+  {
+   "id": -8653758,
+   "text": "(b) loyiha Markazning ijobiy xulosasi asosida amalga oshirilganda mazkur loyihaning loyihaoldi va xarid hujjatlarining takroriy ekspertizasi jinoyat ishlari doirasida faqatgina O'zbekiston Respublikasi Bosh prokurori tomonidan tayinlanishi mumkin. Bunda takroriy ekspertiza komissiyaviy tarzda o'tkaziladi hamda uning tarkibiga Markazning sohaviy xodimlari ham majburiy tartibda kiritiladi."
+  },
+  {
+   "id": -8653759,
+   "text": "14. Belgilab qo'yilsinki, 2027-yil 1-martdan boshlab loyihalar va davlat xaridlarini amalga oshirishda hamda ekspertizadan o'tkazishda quyidagilarni nazarda tutuvchi qat'iy tartib o'rnatiladi:"
+  },
+  {
+   "id": -8653760,
+   "text": "(a) loyihalar va davlat xaridlari amalga oshirilgunga qadar ularning qiymati belgilangan tartibda faqatgina Markazning xulosasi asosida baholanadi (Markazning xulosasi talab etilmaydigan hollar bundan mustasno);"
+  },
+  {
+   "id": -8653761,
+   "text": "(b) Markazda belgilangan tartibda ekspertizadan o'tkazilmasdan amalga oshirib bo'lingan (yakunlangan) loyihalar va xaridlar doirasidagi loyihaoldi va xarid hujjatlarini kompleks ekspertizadan o'tkazishning alohida tartibi joriy etiladi;"
+  },
+  {
+   "id": -8653762,
+   "text": "(v) nazorat va huquqni muhofaza qiluvchi organlar tomonidan ularning vakolati doirasida tayinlanadigan tekshirishlarga (o'rganish, taftish va ekspertiza) Markaz xodimlarini asosiy ish joyidan ajratgan holda jalb etish qat'iyan taqiqlanadi."
+  },
+  {
+   "id": -8653763,
+   "text": "15. Bosh prokuratura Hisob palatasi hamda Iqtisodiyot va moliya vazirligi bilan birgalikda uch oy muddatda quyidagi huquqbuzarliklar uchun qonunchilikda belgilangan javobgarlik choralarini kuchaytirishni nazarda tutuvchi qonun loyihasini Vazirlar Mahkamasiga kiritsin:"
+  },
+  {
+   "id": -8653764,
+   "text": "(a) loyihaoldi va xarid hujjatlarini sun'iy ravishda mayda qismlarga bo'lish orqali ekspertizadan o'tkazmay amalga oshirish;"
+  },
+  {
+   "id": -8653765,
+   "text": "(b) loyiha doirasidagi xaridlar va pudrat shartnomalarini ekspertiza xulosasidan oldin tuzish;"
+  },
+  {
+   "id": -8653766,
+   "text": "(v) loyihaoldi yoki loyiha hujjatlari bo'yicha vakolatli ekspertiza tashkilotining ijobiy xulosasini olmasdan turib qurilish-montaj ishlarini boshlash;"
+  },
+  {
+   "id": -8653767,
+   "text": "(g) davlat xaridlari sohasida manfaatlar to'qnashuviga yo'l qo'yish;"
+  },
+  {
+   "id": -8653768,
+   "text": "(d) tasdiqlangan loyihaoldi hujjati mavjud bo'lmagan loyihalarni moliyalashtirish hamda obyektlarni foydalanishga qabul qilish."
+  },
+  {
+   "id": -8653769,
+   "text": "16. Vazirlar Mahkamasi Bosh prokuratura, Agentlik, Qurilish va uy-joy kommunal xo'jaligi vazirligi hamda Markaz bilan birgalikda uch oy muddatda “Yagona buyurtmachi xizmati” injiniring kompaniyalari faoliyatini kompleks tahlil qilib, ularni isloh qilish bo'yicha qaror loyihasini O'zbekiston Respublikasi Prezidenti Administratsiyasiga kiritsin."
+  },
+  {
+   "id": -8653770,
+   "heading": true,
+   "text": "VI. Kadrlar salohiyatini mustahkamlash va xalqaro hamkorlikni rivojlantirish"
+  },
+  {
+   "id": -8653771,
+   "text": "17. “El-yurt umidi” jamg'armasi (keyingi o'rinlarda — Jamg'arma) tomonidan 2027 — 2030-yillarda loyiha boshqaruvi, investitsiya loyihalarini moliyalashtirish va texnik-iqtisodiy baholash, shuningdek, davlat xaridlarini boshqarish bo'yicha magistratura dasturlari uchun har yili ochiq tanlov asosida Markaz hamda uning faoliyatini muvofiqlashtiruvchi davlat organlarining tegishli sohada kamida 3 yil ish stajiga ega bo'lgan mas'ul xodimlari uchun 10 tagacha kvota ajratilsin."
+  },
+  {
+   "id": -8653772,
+   "text": "18. 2027-yil 1-yanvardan boshlab “Vatandoshlar” jamoat fondi va Jamg'arma mazkur sohalarda xorijda faoliyat yuritayotgan, yetakchi oliy ta'lim muassasalarida tahsil olayotgan hamda xalqaro tashkilotlarda amaliy tajribaga ega yuqori malakali mutaxassis vatandoshlarni jalb etish bo'yicha Agentlik hamda Markaz faoliyatiga ko'maklashsin."
+  },
+  {
+   "id": -8653773,
+   "text": "19. Agentlik Markaz bilan birgalikda oliy ta'lim muassasalarining talabalarini Markaz faoliyatiga jalb etish va istiqbolli kadrlar zaxirasini shakllantirish maqsadida quyidagilarni joriy etsin:"
+  },
+  {
+   "id": -8653774,
+   "text": "(a) tegishli yo'nalishlarda tahsil olayotgan iqtidorli talabalar uchun loyiha institutlari va Markazda amaliy stajirovka o'tash hamda “ustoz-shogird” tizimini tashkil etish;"
+  },
+  {
+   "id": -8653775,
+   "text": "(b) talabalarni loyihaoldi hujjatlarni ishlab chiqish va ekspertizadan o'tkazish jarayoniga jalb qilish hamda ularni bajargan ishlari va tashabbuskorligini inobatga olgan holda rag'batlantirish;"
+  },
+  {
+   "id": -8653776,
+   "text": "(v) stajirovka davomida yuqori natija ko'rsatgan talabalarni Markazning istiqbolli kadrlar zaxirasiga kiritish hamda ularni o'qishni tamomlaganidan so'ng ishga qabul qilish choralarini ko'rish."
+  },
+  {
+   "id": -8653777,
+   "text": "20. Tashqi ishlar vazirligi, Agentlik uch oy muddatda Singapur, Koreya Respublikasi va boshqa rivojlangan davlatlarda Markaz xodimlari tomonidan loyihaoldi va xarid hujjatlarini baholash bo'yicha zamonaviy mexanizmlarni, ilg'or tajribasini o'rganish hamda o'zaro tajriba almashishni tashkil etish choralarini ko'rsin."
+  },
+  {
+   "id": -8653778,
+   "text": "21. Ta'lim va ilm-fan vazirligi Qurilish va uy-joy kommunal xo'jaligi vazirligi va Agentlik bilan birgalikda 2027/2028 o'quv yilidan boshlab oliy ta'lim muassasalarida loyihaoldi va xarid hujjatlarini baholash, loyiha boshqaruvi hamda arxitektura-qurilish yechimlarini baholash va ekspertizadan o'tkazish sohasida mutaxassislar tayyorlashga ixtisoslashgan magistratura mutaxassisliklarini tashkil etsin."
+  },
+  {
+   "id": -8653779,
+   "text": "22. Davlat aktivlarini boshqarish agentligi bir oy muddatda Toshkent shahridagi bo'sh turgan davlat ko'chmas mulk obyektlari orasidan Markazga to'rt qavatdan kam bo'lmagan ma'muriy bino operativ boshqaruv huquqi asosida berilishini ta'minlasin. Bunda ajratiladigan ma'muriy binoda loyiha tashabbuskorlari (buyurtmachilari), mahalliy ishlab chiqaruvchilar va ekspertlar ishtirokida loyihalar taqdimotlari (Roadshow), amaliy uchrashuvlar va muhokamalar o'tkazishga mo'ljallangan alohida ko'rgazma hamda konferensiya maydonlarini tashkil etish imkoniyati nazarda tutilsin."
+  },
+  {
+   "id": -8653780,
+   "text": "23. Belgilansinki, zarur hollarda Markazga ajratiladigan ma'muriy binoni ta'mirlash hamda zarur jihozlar bilan ta'minlash xarajatlari Agentlikning budjetdan tashqari mablag'lari hisobidan moliyalashtiriladi."
+  },
+  {
+   "id": -8653781,
+   "heading": true,
+   "text": "VII. Qaror ijrosini tashkil etish, ta'minlash va nazorat"
+  },
+  {
+   "id": -8653782,
+   "text": "24. Investitsiyaviy va infratuzilmaviy loyihalarning samaradorligini oshirishning yangi mexanizmlarini joriy etish bo'yicha chora-tadbirlar rejasi 1-ilovaga muvofiq tasdiqlansin."
+  },
+  {
+   "id": -8653783,
+   "text": "25. O'zbekiston Respublikasi Prezidentining va O'zbekiston Respublikasi Hukumatining ayrim qarorlariga 2-ilovaga muvofiq o'zgartirish va qo'shimchalar kiritilsin."
+  },
+  {
+   "id": -8653784,
+   "text": "26. Adliya vazirligi manfaatdor vazirlik va idoralar bilan birgalikda uch oy muddatda qonunchilik hujjatlariga ushbu qarordan kelib chiqadigan o'zgartirish va qo'shimchalar to'g'risida Vazirlar Mahkamasiga takliflar kiritsin."
+  },
+  {
+   "id": -8653785,
+   "text": "27. Mazkur qaror ijrosini samarali tashkil etishga mas'ul va shaxsan javobgar etib qurilish va uy-joy kommunal xo'jaligi vaziri Sh.S. Xidoyatov, iqtisodiyot va moliya vazirining birinchi o'rinbosari I.I. Norqulov, Sanoat kooperatsiyasi va davlat xaridlari agentligi direktori B.X. Xaydarov belgilansin."
+  },
+  {
+   "id": -8653786,
+   "text": "28. Qaror ijrosini nazorat qilish O'zbekiston Respublikasi Bosh vaziri A.N. Aripov zimmasiga yuklansin."
+  }
+ ]
+}

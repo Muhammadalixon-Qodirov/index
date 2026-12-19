@@ -1,0 +1,55 @@
+code,kind,name_uz,name_ru,name_en,aliases
+vm,government,Vazirlar Mahkamasi,Кабинет Министров,Cabinet of Ministers,vazirlar mahkamasi
+moliya,ministry,Iqtisodiyot va moliya vazirligi,Министерство экономики и финансов,Ministry of Economy and Finance,iqtisodiyot va moliya vazirligi
+bandlik,ministry,Kambag'allikni qisqartirish va bandlik vazirligi,Министерство занятости и сокращения бедности,Ministry of Employment and Poverty Reduction,kambag'allikni qisqartirish va bandlik vazirligi|bandlik va kambag'allikni qisqartirish vazirligi
+investitsiya,ministry,"Investitsiyalar, sanoat va savdo vazirligi","Министерство инвестиций, промышленности и торговли","Ministry of Investment, Industry and Trade","investitsiyalar, sanoat va savdo vazirligi"
+qurilish,ministry,Qurilish va uy-joy kommunal xo'jaligi vazirligi,Министерство строительства и жилищно-коммунального хозяйства,Ministry of Construction and Housing,qurilish va uy-joy kommunal xo'jaligi vazirligi
+talim,ministry,Ta'lim va ilm-fan vazirligi,Министерство образования и науки,Ministry of Education and Science,ta'lim va ilm-fan vazirligi
+maktab,ministry,Maktabgacha va maktab ta'limi vazirligi,Министерство дошкольного и школьного образования,Ministry of Preschool and School Education,maktabgacha va maktab ta'limi vazirligi
+oliytalim,ministry,"Oliy ta'lim, fan va innovatsiyalar vazirligi","Министерство высшего образования, науки и инноваций","Ministry of Higher Education, Science and Innovation","oliy ta'lim, fan va innovatsiyalar vazirligi"
+sogliq,ministry,Sog'liqni saqlash vazirligi,Министерство здравоохранения,Ministry of Health,sog'liqni saqlash vazirligi
+raqamli,ministry,Raqamli texnologiyalar vazirligi,Министерство цифровых технологий,Ministry of Digital Technologies,raqamli texnologiyalar vazirligi
+suv,ministry,Suv xo'jaligi vazirligi,Министерство водного хозяйства,Ministry of Water Resources,suv xo'jaligi vazirligi
+qishloq,ministry,Qishloq xo'jaligi vazirligi,Министерство сельского хозяйства,Ministry of Agriculture,qishloq xo'jaligi vazirligi
+energetika,ministry,Energetika vazirligi,Министерство энергетики,Ministry of Energy,energetika vazirligi
+transport,ministry,Transport vazirligi,Министерство транспорта,Ministry of Transport,transport vazirligi
+togkon,ministry,Tog'-kon sanoati va geologiya vazirligi,Министерство горнодобывающей промышленности и геологии,Ministry of Mining and Geology,tog'-kon sanoati va geologiya vazirligi
+adliya,ministry,Adliya vazirligi,Министерство юстиции,Ministry of Justice,adliya vazirligi
+iiv,ministry,Ichki ishlar vazirligi,Министерство внутренних дел,Ministry of Internal Affairs,ichki ishlar vazirligi
+fvv,ministry,Favqulodda vaziyatlar vazirligi,Министерство по чрезвычайным ситуациям,Ministry of Emergency Situations,favqulodda vaziyatlar vazirligi
+mudofaa,ministry,Mudofaa vazirligi,Министерство обороны,Ministry of Defence,mudofaa vazirligi
+tiv,ministry,Tashqi ishlar vazirligi,Министерство иностранных дел,Ministry of Foreign Affairs,tashqi ishlar vazirligi
+madaniyat,ministry,Madaniyat vazirligi,Министерство культуры,Ministry of Culture,madaniyat vazirligi
+sport,ministry,Sport vazirligi,Министерство спорта,Ministry of Sports,sport vazirligi|yoshlar siyosati va sport vazirligi
+ekologiya,committee,Ekologiya va iqlim o'zgarishi milliy qo'mitasi,Национальный комитет по экологии и изменению климата,National Committee on Ecology and Climate Change,"ekologiya va iqlim o'zgarishi milliy qo'mitasi|ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi"
+urbanizatsiya,committee,Urbanizatsiya va uy-joy bozorini barqaror rivojlantirish milliy qo'mitasi,Национальный комитет по урбанизации и устойчивому развитию рынка жилья,National Committee on Urbanization and Housing Market,urbanizatsiya va uy-joy bozorini barqaror rivojlantirish milliy qo'mitasi
+soliq,committee,Soliq qo'mitasi,Налоговый комитет,Tax Committee,soliq qo'mitasi
+bojxona,committee,Bojxona qo'mitasi,Таможенный комитет,Customs Committee,bojxona qo'mitasi
+turizm,committee,Turizm qo'mitasi,Комитет по туризму,Tourism Committee,turizm qo'mitasi
+yol,committee,Avtomobil yo'llari qo'mitasi,Комитет по автомобильным дорогам,Committee for Roads,avtomobil yo'llari qo'mitasi
+veterinariya,committee,Veterinariya va chorvachilikni rivojlantirish qo'mitasi,Комитет ветеринарии и развития животноводства,Veterinary and Livestock Committee,veterinariya va chorvachilikni rivojlantirish qo'mitasi
+oila,committee,Oila va xotin-qizlar qo'mitasi,Комитет семьи и женщин,Committee for Family and Women,oila va xotin-qizlar qo'mitasi
+raqobat,committee,Raqobatni rivojlantirish va iste'molchilar huquqlarini himoya qilish qo'mitasi,Комитет по развитию конкуренции и защите прав потребителей,Competition and Consumer Protection Committee,raqobatni rivojlantirish va iste'molchilar huquqlarini himoya qilish qo'mitasi|raqobat qo'mitasi
+statistika,committee,Milliy statistika qo'mitasi,Национальный комитет по статистике,National Statistics Committee,milliy statistika qo'mitasi|statistika agentligi
+aktivlar,agency,Davlat aktivlarini boshqarish agentligi,Агентство по управлению государственными активами,State Assets Management Agency,davlat aktivlarini boshqarish agentligi
+ijtimoiy,agency,Ijtimoiy himoya milliy agentligi,Национальное агентство социальной защиты,National Agency for Social Protection,ijtimoiy himoya milliy agentligi
+kadastr,agency,Kadastr agentligi,Кадастровое агентство,Cadastre Agency,kadastr agentligi
+ormon,agency,O'rmon xo'jaligi agentligi,Агентство лесного хозяйства,Forestry Agency,"o'rmon xo'jaligi agentligi|o'rmon va yashil hududlarni ko'paytirish, cho'llanishga qarshi kurashish agentligi"
+yoshlar,agency,Yoshlar ishlari agentligi,Агентство по делам молодёжи,Youth Affairs Agency,yoshlar ishlari agentligi
+energiya,agency,Energiya samaradorligi milliy agentligi,Национальное агентство по энергоэффективности,National Energy Efficiency Agency,energiya samaradorligi milliy agentligi
+migratsiya,agency,Migratsiya agentligi,Агентство миграции,Migration Agency,migratsiya agentligi
+agrosanoat,agency,Agrosanoatni rivojlantirish agentligi,Агентство по развитию агропромышленности,Agro-industry Development Agency,agrosanoatni rivojlantirish agentligi
+yengilsanoat,agency,Yengil sanoatni rivojlantirish agentligi,Агентство по развитию лёгкой промышленности,Light Industry Development Agency,yengil sanoatni rivojlantirish agentligi
+karantin,agency,O'simliklar karantini va himoyasi agentligi,Агентство карантина и защиты растений,Plant Quarantine and Protection Agency,o'simliklar karantini va himoyasi agentligi
+markaziybank,bank,Markaziy bank,Центральный банк,Central Bank,markaziy bank
+hisobpalatasi,other,Hisob palatasi,Счётная палата,Accounts Chamber,hisob palatasi
+savdopalatasi,other,Savdo-sanoat palatasi,Торгово-промышленная палата,Chamber of Commerce and Industry,savdo-sanoat palatasi
+mahallalar,other,O'zbekiston mahallalari uyushmasi,Ассоциация махаллей Узбекистана,Association of Mahallas of Uzbekistan,o'zbekiston mahallalari uyushmasi
+tiklanish,other,Tiklanish va taraqqiyot jamg'armasi,Фонд реконструкции и развития,Fund for Reconstruction and Development,tiklanish va taraqqiyot jamg'armasi
+samaradorlik,agency,Boshqaruv samaradorligi agentligi,Агентство эффективности управления,Agency for Government Efficiency,boshqaruv samaradorligi agentligi
+innovatsiya,agency,Innovatsion rivojlanish agentligi,Агентство инновационного развития,Innovative Development Agency,innovatsion rivojlanish agentligi
+kasbiy,agency,Kasbiy ta'lim agentligi,Агентство профессионального образования,Agency for Vocational Education,kasbiy ta'lim agentligi
+prokuratura,other,Bosh prokuratura,Генеральная прокуратура,Prosecutor General's Office,bosh prokuratura
+aoka,agency,Axborot va ommaviy kommunikatsiyalar agentligi,Агентство информации и массовых коммуникаций,Agency for Information and Mass Communications,axborot va ommaviy kommunikatsiyalar agentligi
+uza,other,O'zbekiston Milliy axborot agentligi,Национальное информационное агентство Узбекистана,National News Agency of Uzbekistan,o'zbekiston milliy axborot agentligi
+mtrk,other,O'zbekiston Milliy teleradiokompaniyasi,Национальная телерадиокомпания Узбекистана,National Television and Radio Company,o'zbekiston milliy teleradiokompaniyasi

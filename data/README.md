@@ -15,6 +15,9 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `supplementary_indicators.csv`, `supplementary_observations.csv` | Indeksga kirmaydigan 22 ta qo'shimcha hududiy qator (tahlil va qiyos uchun) |
 | `absolute_indicators.csv` | 96 ta mutlaq sonli indikator: 1.2 metodologiyasida 10 000 aholiga keltiriladi |
 | `districts.csv`, `district_metrics.csv`, `district_context.csv`, `district_observations.csv` | 206 tuman va shahar, 15 ko'rsatkich, 2010–2025; indeksga kirmaydi. Hamma tumanda nol turgan yillar (kiritilmagan ma'lumot) olib tashlangan |
+| `legal/documents/*.json` | lex.uz dan olingan 31 ta hujjat matni, bandlarining manzili bilan |
+| `legal/executors.csv` | Hujjatlardagi ijrochilar reyestri: uz/ru/en nomi va yozilish shakllari |
+| `legal/direction_keywords.csv` | Topshiriqni INDEX yo'nalishiga bog'laydigan kalit so'zlar |
 | `sources.csv` | Tashqi ma'lumot manbalari va ularning ulanish rejimi |
 
 ## Qayta yig'ish
