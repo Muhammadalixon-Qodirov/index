@@ -1,0 +1,231 @@
+package ask
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"regexp"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/testdb"
+)
+
+var quiet = slog.New(slog.NewTextHandler(io.Discard, nil))
+
+// published boshlang'ich paket yuklangan va 1.0 natijasi e'lon qilingan baza.
+func published(t *testing.T) *pgxpool.Pool {
+	t.Helper()
+	pool, ctx := testdb.New(t), context.Background()
+	if _, err := seed.Load(ctx, pool, testdb.DataDir()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := NewService(pool, quiet, nil).Ask(ctx, "Xorazm qanday?", "uz", nil, Asker{}); err != ErrNoRun {
+		t.Fatalf("rasmiy natijasiz ErrNoRun kutilgan: %v", err)
+	}
+	id, err := calc.NewRunner(pool, quiet).Run(ctx, calc.Request{Methodology: "1.0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE calc.run SET status = 'published', published_at = now() WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	return pool
+}
+
+func TestAnswers(t *testing.T) {
+	pool := published(t)
+	ctx := context.Background()
+	s := NewService(pool, quiet, nil)
+	ask := func(t *testing.T, q, lang string, prev *Query, who Asker) *Answer {
+		t.Helper()
+		a, err := s.Ask(ctx, q, lang, prev, who)
+		if err != nil {
+			t.Fatalf("%s: %v", q, err)
+		}
+		return a
+	}
+
+	for _, c := range []struct {
+		lang, question string
+		status         Status
+		want           string // birinchi gapda bo'lishi kerak
+	}{
+		{"uz", "Xorazm qanday ahvolda?", Answered, "Xorazm viloyati, 2024-yil: HITHI 46,4 ball, 14 hudud ichida 10-o‘rin"},
+		{"en", "Which region ranks last?", Answered, "lowest is Syrdarya Region, 34.7 points"},
+		{"uz", "Hududlar orasidagi farq qisqaryaptimi?", Answered, "(ITI) 69,8 ball"},
+		{"uz", "Samarqandda o'rtacha ish haqi qancha?", Answered, "so‘m"},
+		{"uz", "Navoiy 2015 yildan beri qanday o'zgardi?", Answered, "2015-yilda 32,2, 2024-yilda 38,5"},
+		{"uz", "Uy-joy bo'yicha eng yomon hudud qaysi?", NoData, "deyarli farqlamaydi"},
+		{"uz", "Xorazm 2005 yilda", NoData, "2005-yil uchun rasmiy natija yo‘q"},
+		{"uz", "Ertaga ob-havo qanday?", NoData, "topilmadi"},
+		{"uz", "Xorazm 2027 yilda qanday bo'ladi?", Forbidden, "yopiq bo‘limda"},
+		{"ru", "Где зоны риска?", Forbidden, "закрытом разделе"},
+		{"uz", "HITHI nima?", Answered, "0 dan 100 gacha"},
+		{"uz", "Urgut tumanida shifokorlar soni qancha?", Answered, "Urgut tumani, Samarqand viloyati"},
+	} {
+		a := ask(t, c.question, c.lang, nil, Asker{})
+		if a.Status != c.status || !strings.Contains(a.Text[0], c.want) {
+			t.Errorf("%s\n  %s %q\n  kutilgan: %s %q", c.question, a.Status, a.Text, c.status, c.want)
+		}
+		if a.Status == Answered && len(a.Sources) == 0 {
+			t.Errorf("%s: manba ko'rsatilmagan", c.question)
+		}
+		if a.Status != Answered && len(a.Suggest) == 0 {
+			t.Errorf("%s: namuna savollar yo'q", c.question)
+		}
+		if a.Run == nil || a.Run.Methodology != "1.0" {
+			t.Errorf("%s: sikl ko'rsatilmagan", c.question)
+		}
+	}
+
+	t.Run("jadvaldagi sonlar bazadagi natija bilan bir xil", func(t *testing.T) {
+		a := ask(t, "Samarqand va Buxoroni solishtir", "en", nil, Asker{})
+		var want float64
+		if err := pool.QueryRow(ctx, `SELECT value FROM calc.hithi WHERE run_id = $1 AND region = 1718 AND year = 2024`, a.Run.ID).Scan(&want); err != nil {
+			t.Fatal(err)
+		}
+		if got := a.Table.Rows[0][1]; got != voice(2).num(want, 1) {
+			t.Errorf("Samarqand: %s, bazada %v", got, want)
+		}
+	})
+	t.Run("suhbat davomi", func(t *testing.T) {
+		a := ask(t, "Xorazmning zaif tomonlari nima?", "uz", nil, Asker{})
+		a = ask(t, "Nega?", "uz", &a.Query, Asker{})
+		if a.Query.Topic != TopicWeak || !strings.Contains(strings.Join(a.Text, " "), "isbotlamaydi") {
+			t.Errorf("nega: %+v", a)
+		}
+		a = ask(t, "Buxoroda-chi?", "uz", &a.Query, Asker{})
+		if a.Query.Topic != TopicWeak || a.Query.Regions[0] != 1706 {
+			t.Errorf("Buxoroda-chi: %+v", a.Query)
+		}
+	})
+	t.Run("o'z hududi", func(t *testing.T) {
+		if a := ask(t, "Mening hududim qanday?", "uz", nil, Asker{Region: 1733}); len(a.Query.Regions) != 1 || a.Query.Regions[0] != 1733 {
+			t.Errorf("%+v", a.Query)
+		}
+	})
+	t.Run("tahlil hali yo'q", func(t *testing.T) {
+		if a := ask(t, "Xorazm 2027 yilda qanday bo'ladi?", "uz", nil, Asker{Analytics: true}); a.Status != NoData {
+			t.Errorf("%+v", a)
+		}
+	})
+	t.Run("barcha tillar va mavzular", func(t *testing.T) {
+		leak := regexp.MustCompile(`%!|\{[a-z]+\}|NaN`)
+		for _, q := range []string{"Xorazm qanday?", "Navoiy kuchli tomoni", "Eng past hudud", "Samarqand va Navoiy", "Tengsizlik 2018", "Qaysi hudud eng ko'p o'sgan?",
+			"Eng yuqori ish haqi qayerda?", "Samarqandda ishsizlik 2015 yildan beri qanday o'zgardi?", "Urgut tumani", "ITI nima?", "Yo'nalishlar qaysilar?", "Ma'lumot manbalari"} {
+			for lang := range langs {
+				a := ask(t, q, lang, nil, Asker{})
+				text := strings.Join(a.Text, " ")
+				if a.Status != Answered || leak.MatchString(text) || strings.Contains(text, "  ") {
+					t.Errorf("%s (%s): %s %q", q, lang, a.Status, a.Text)
+				}
+			}
+		}
+	})
+	t.Run("rasmiy sikl almashsa, javob yangilanadi", func(t *testing.T) {
+		old := ask(t, "Xorazm qanday?", "uz", nil, Asker{}).Run.ID
+		id, err := calc.NewRunner(pool, quiet).Run(ctx, calc.Request{Methodology: "1.0"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := ask(t, "Xorazm qanday?", "uz", nil, Asker{}).Run.ID; got != old {
+			t.Errorf("e'lon qilinmagan sikldan javob berildi: %d", got)
+		}
+		if _, err := pool.Exec(ctx, `UPDATE calc.run SET status = CASE WHEN id = $1 THEN 'published' ELSE 'withdrawn' END::calc.run_status, published_at = now() WHERE id IN ($1, $2)`, id, old); err != nil {
+			t.Fatal(err)
+		}
+		if got := ask(t, "Xorazm qanday?", "uz", nil, Asker{}).Run.ID; got != id {
+			t.Errorf("yangi sikl %d, javob %d", id, got)
+		}
+	})
+}
+
+func TestDocuments(t *testing.T) {
+	pool := published(t)
+	ctx := context.Background()
+	s := NewService(pool, quiet, nil)
+	// Yuborilmagan (operator tekshirmagan) hujjat javobga tushmaydi.
+	if _, err := pool.Exec(ctx, `UPDATE legal.document SET status = 'new'`); err != nil {
+		t.Fatal(err)
+	}
+	const q = "Ichimlik suvi bo'yicha qanday topshiriqlar bor?"
+	if a, err := s.Ask(ctx, q, "uz", nil, Asker{}); err != nil || a.Status != NoData {
+		t.Fatalf("tekshirilmagan hujjat: %+v %v", a, err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE legal.document SET status = 'sent'`); err != nil {
+		t.Fatal(err)
+	}
+	a, err := s.Ask(ctx, q, "uz", nil, Asker{})
+	if err != nil || a.Status != Answered || len(a.Quotes) == 0 || len(a.Sources) != len(a.Quotes) {
+		t.Fatalf("%+v %v", a, err)
+	}
+	for _, x := range a.Quotes {
+		if !strings.HasPrefix(x.Href, "https://lex.uz/") || x.Text == "" || x.Document == "" {
+			t.Errorf("%+v", x)
+		}
+	}
+}
+
+// TestModel model faqat savolni tushunishda ishlatilishini va uning javobi tekshirilishini sinaydi.
+func TestModel(t *testing.T) {
+	pool := published(t)
+	var reply string
+	var calls int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		var in struct {
+			Model    string
+			Messages []struct{ Role, Content string }
+		}
+		if err := json.NewDecoder(r.Body).Decode(&in); err != nil || in.Model != "sinov" || len(in.Messages) != 2 || r.URL.Path != "/v1/chat/completions" {
+			t.Errorf("so'rov: %s %+v %v", r.URL.Path, in, err)
+		}
+		if reply == "" {
+			http.Error(w, "band", http.StatusServiceUnavailable)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]string{"content": reply}}}})
+	}))
+	defer srv.Close()
+	s := NewService(pool, quiet, NewModel(srv.URL+"/v1/", "sinov", "", time.Second))
+	const hard = "Navoiydagi vaziyatni batafsil tahlil qilib odamlarga tushuntirib ber"
+
+	for _, c := range []struct {
+		name, question, reply string
+		by                    string
+		topic                 Topic
+		calls                 int
+	}{
+		{"aniq savolda model chaqirilmaydi", "Xorazmning zaif tomonlari nima?", `{"topic":"none"}`, "rules", TopicWeak, 0},
+		{"tushunarsiz savolni model o'giradi", hard, `{"topic":"region","regions":[1712]}`, "model", TopicRegion, 1},
+		{"mavjud bo'lmagan hudud qabul qilinmaydi", hard, `{"topic":"region","regions":[9999]}`, "rules", TopicNone, 1},
+		{"noma'lum mavzu qabul qilinmaydi", hard, `{"topic":"hack","regions":[1712]}`, "rules", TopicNone, 1},
+		{"buzuq JSON", hard, `Navoiy yaxshi`, "rules", TopicNone, 1},
+		{"model ishlamayapti", hard, "", "rules", TopicNone, 1},
+		{"model ham bilmasa, javob to'qilmaydi", hard, `{"topic":"none"}`, "model", TopicNone, 1},
+		{"prognoz model orqali ham yopiq", hard, `{"topic":"forecast","regions":[1712]}`, "model", TopicForecast, 1},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			reply, calls = c.reply, 0
+			a, err := s.Ask(context.Background(), c.question, "uz", nil, Asker{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if a.By != c.by || a.Query.Topic != c.topic || calls != c.calls {
+				t.Errorf("by=%s topic=%s chaqiruv=%d; kutilgan %s %s %d", a.By, a.Query.Topic, calls, c.by, c.topic, c.calls)
+			}
+			if c.topic == TopicForecast && a.Status != Forbidden {
+				t.Errorf("yopiq ma'lumot: %+v", a)
+			}
+		})
+	}
+}

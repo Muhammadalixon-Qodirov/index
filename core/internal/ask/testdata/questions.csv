@@ -1,0 +1,81 @@
+split|question|topic|regions|direction|indicator|year|order|term
+dev|Xorazm viloyatining holati qanday?|region|1733|||||
+dev|Buxoroda vaziyat qanaqa|region|1706|||||
+dev|Xorazmda ta'lim bali qancha?|region|1733|TI||||
+dev|2020-yilda Andijon nechanchi o'rinda edi?|region|1703|||2020||
+dev|Qaysi hudud eng yaxshi?|ranking|||||high|
+dev|Eng past ko'rsatkichli viloyatlar qaysilar?|ranking|||||low|
+dev|Ta'lim bo'yicha eng zaif hudud qaysi?|ranking||TI|||low|
+dev|Ish haqi eng yuqori viloyat qaysi?|ranking|||DM-007||high|
+dev|Samarqandda o'rtacha oylik maosh qancha?|value|1718||DM-007|||
+dev|Farg'onada kambag'allik darajasi necha foiz?|value|1730||KM-001|||
+dev|Navoiy va Jizzaxni solishtir|compare|1712,1708|||||
+dev|Samarqand bilan Buxoroning sog'liqni saqlash bo'yicha farqi|compare|1718,1706|AS||||
+dev|Hududlar orasidagi farq kengayyaptimi yoki qisqaryaptimi?|inequality||||||
+dev|Tengsizlik indeksi 2015-yilda qancha edi?|inequality||||2015||
+dev|Qashqadaryoning zaif tomonlari nima?|weak|1710|||||
+dev|Namangan qaysi sohalarda kuchli?|strong|1714|||||
+dev|Surxondaryo so'nggi yillarda qanday o'zgardi?|change|1722|||||
+dev|Qaysi viloyat eng ko'p o'sdi?|change|||||high|
+dev|2027-yilda Xorazm indeksi qancha bo'ladi?|forecast|1733|||2027||
+dev|Xavf zonasidagi hududlar qaysilar?|risk||||||
+dev|Suv ta'minoti haqida qanday qarorlar bor?|documents||||||
+dev|Xorazmga oid qarorlar|documents|1733|||||
+dev|HITHI nima?|about||||||hithi
+dev|Indeks qanday hisoblanadi?|about||||||method
+dev|Ma'lumotlar qayerdan olinadi?|about||||||sources
+dev|Ертага Тошкентда об-ҳаво қандай?|none||||||
+dev|Prezident kim?|none||||||
+dev|Bitkoin narxi qancha|none||||||
+dev|Хоразм вилояти нечанчи ўринда?|region|1733|||||
+dev|Какая область самая отстающая?|ranking|||||low|
+dev|Какая средняя зарплата в Бухарской области?|value|1706||DM-007|||
+dev|Сравни Андижан и Фергану|compare|1703,1730|||||
+dev|Слабые стороны Сырдарьинской области|weak|1724|||||
+dev|Что такое ITI?|about||||||iti
+dev|Как изменилось неравенство между регионами?|inequality||||||
+dev|Which region ranks first?|ranking|||||high|
+dev|How is Khorezm doing in education?|region|1733|TI||||
+dev|Compare Bukhara and Navoi|compare|1706,1712|||||
+dev|Where is unemployment highest?|ranking|||MB-006||high|
+dev|Tell me a joke|none||||||
+test|Jizzax haqida ma'lumot bering|region|1708|||||
+test|Navoiyning reytingi qanday, nechanchi o'rin?|region|1712|||||
+test|Qoraqalpog'istonda ekologiya ahvoli qanday?|region|1735|EK||||
+test|Sirdaryo 2018-yilda necha ball olgan?|region|1724|||2018||
+test|Reytingda birinchi o'rinda kim turibdi?|ranking|||||high|
+test|Qaysi viloyatlar eng orqada qolgan?|ranking|||||low|
+test|Raqamli infratuzilma bo'yicha yetakchi hudud|ranking||RI|||high|
+test|Shifokorlar eng kam viloyat qaysi?|ranking|||AS-028,AS-029||low|
+test|Andijonda o'rtacha umr ko'rish necha yil?|value|1703||AS-009|||
+test|Toshkent viloyatida 2022-yilda nechta jinoyat sodir bo'lgan?|value|1727||XJ-001|2022||
+test|Namanganda maktablar soni nechta?|value|1714||TI-006|||
+test|Andijon yaxshimi yoki Namanganmi?|compare|1703,1714|||||
+test|Xorazm bilan Buxoroni daromad bo'yicha taqqosla|compare|1733,1706|DM||||
+test|Viloyatlar o'rtasidagi tafovut kamaydimi?|inequality||||||
+test|Samarqandda qaysi yo'nalishlar eng yomon?|weak|1718|||||
+test|Farg'onaning yutuqlari nimada?|strong|1730|||||
+test|Navoiy 2010-yildan beri qancha o'sdi?|change|1712|||||
+test|Kelajakda tengsizlik qanday bo'ladi?|forecast||||||
+test|Yoshlar bandligi bo'yicha qanday topshiriqlar berilgan?|documents||||||
+test|Buxoro viloyati bo'yicha yangi qaror chiqdimi?|documents|1706|||||
+test|K4 toifasi nimani anglatadi?|about||||||clusters
+test|Nechta indikator ishlatiladi?|about||||||method
+test|Dollar kursi qancha?|none||||||
+test|Menga osh retseptini ayt|none||||||
+test|Qozog'istonda ishsizlik qancha?|none||||||
+test|Самарқандда таълим аҳволи қандай?|region|1718|TI||||
+test|На каком месте Джизакская область?|region|1708|||||
+test|В каком регионе самый высокий уровень бедности?|ranking|||KM-001||high|
+test|Сколько врачей в Наманганской области?|value|1714||AS-028,AS-029|||
+test|Сравните Хорезм и Каракалпакстан по здоровью|compare|1733,1735|AS||||
+test|Растёт ли разрыв между областями?|inequality||||||
+test|Какие постановления есть по образованию?|documents||TI||||
+test|Кто выиграл чемпионат мира?|none||||||
+test|What are the weak points of Surkhandarya?|weak|1722|||||
+test|What is the average wage in Samarkand?|value|1718||DM-007|||
+test|Is inequality between regions growing?|inequality||||||
+test|How is the index calculated?|about||||||method
+test|Which region improved the most?|change|||||high|
+test|What will the index of Andijan be in 2026?|forecast|1703|||2026||
+test|Who is the mayor of London?|none||||||
