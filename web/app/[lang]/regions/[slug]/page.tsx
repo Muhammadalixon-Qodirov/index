@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LineChart } from "@/components/line-chart";
+import { RegionDocs } from "@/components/legal";
 import { L, PrintButton } from "@/components/nav";
 import { Chip, GapBar, Head, Section, Tier } from "@/components/ui";
 import { api, optional } from "@/lib/api";
+import { cabinetText } from "@/lib/cabinet-text";
 import { num, raw, signed } from "@/lib/format";
 import { apostrophes, isLang, nm } from "@/lib/i18n";
+import { today } from "@/lib/legal";
 import { context, type Props } from "@/lib/page";
 import { mean } from "@/lib/scale";
 
@@ -22,8 +25,8 @@ export default async function Page(props: P) {
   const regions = await api.regions();
   const region = regions.find((r) => r.slug === params.slug);
   if (!region) notFound();
-  const [{ data }, hithi, directions, clusters] = await Promise.all([
-    api.region(region.soato), api.hithi(), api.directions(), optional(api.clusters()),
+  const [{ data }, hithi, directions, clusters, docs] = await Promise.all([
+    api.region(region.soato), api.hithi(), api.directions(), optional(api.clusters()), api.regionDocs(region.soato),
   ]);
   const now = data.hithi.find((p) => p.year === year)!;
   const profile = directions.flatMap((d) => {
@@ -81,6 +84,7 @@ export default async function Page(props: P) {
           <p className="no-print"><L href={`/${lang}/districts?region=${region.slug}`}>{t("regionDistricts")}</L></p>
         </div>
       </div>
+      <RegionDocs docs={docs} ctx={{ lang, t, c: cabinetText(lang), now: today(), directions, regions }} />
     </>
   );
 }

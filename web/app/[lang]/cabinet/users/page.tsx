@@ -13,7 +13,7 @@ const KINDS = ["ministry", "agency", "khokimiyat", "research", "other"];
 
 export default async function Page(props: Props) {
   const { lang, t, c, user } = await member(props, "/users", "users.manage");
-  const [users, orgs, regions] = await Promise.all([closed<User[]>("/admin/users"), closed<Org[]>("/admin/orgs"), api.regions()]);
+  const [users, orgs, regions, executors] = await Promise.all([closed<User[]>("/admin/users"), closed<Org[]>("/admin/orgs"), api.regions(), api.executors()]);
   const region = (v?: number | null) => <label className="field">{t("region")}<select name="region" data-type="number" data-initial={v ?? ""} defaultValue={v ?? ""}><option value="">—</option>{regions.map((r) => <option key={r.soato} value={r.soato}>{nm(r.name, lang)}</option>)}</select></label>;
   const org = (v?: number | null) => <label className="field">{c("org")}<select name="org_id" data-type="number" data-initial={v ?? ""} defaultValue={v ?? ""}><option value="">—</option>{orgs.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></label>;
   const role = (v: string) => <label className="field">{c("role")}<select name="role" data-initial={v} defaultValue={v}>{ROLES.map((r) => <option key={r} value={r}>{c(r)}</option>)}</select></label>;
@@ -45,12 +45,14 @@ export default async function Page(props: Props) {
         </ActionForm>
       </Section>
       <Section title={c("orgs")}>
-        <div className="scroll"><table><thead><tr><th>{t("name")}</th><th>{c("kind")}</th><th className="n">{c("users")}</th></tr></thead>
-          <tbody>{orgs.map((o) => <tr key={o.id}><th scope="row">{o.name}</th><td>{c(`o_${o.kind}` as CKey)}</td><td className="n">{o.users}</td></tr>)}</tbody></table></div>
+        <div className="scroll"><table><thead><tr><th>{t("name")}</th><th>{c("kind")}</th><th>{c("orgExecutor")}</th><th className="n">{c("users")}</th></tr></thead>
+          <tbody>{orgs.map((o) => <tr key={o.id}><th scope="row">{o.name}</th><td>{c(`o_${o.kind}` as CKey)}</td><td>{o.executor ? nm(executors.find((e) => e.code === o.executor)!.name, lang) : "—"}</td><td className="n">{o.users}</td></tr>)}</tbody></table></div>
         <h3>{c("newOrg")}</h3>
         <ActionForm lang={lang} path="/admin/orgs" submit={c("create")}>
           <label className="field wide">{t("name")}<input name="name" required /></label>
           <label className="field">{c("kind")}<select name="kind">{KINDS.map((k) => <option key={k} value={k}>{c(`o_${k}` as CKey)}</option>)}</select></label>{region()}
+          <label className="field wide">{c("orgExecutor")}<select name="executor"><option value="">—</option>{executors.map((e) => <option key={e.code} value={e.code}>{nm(e.name, lang)}</option>)}</select></label>
+          <p className="note" style={{ flexBasis: "100%" }}>{c("orgExecutorNote")}</p>
         </ActionForm>
       </Section>
     </>

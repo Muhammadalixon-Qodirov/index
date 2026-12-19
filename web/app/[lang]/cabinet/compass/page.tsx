@@ -1,9 +1,11 @@
 import { INSTRUMENTS, MixBar, MixCells, MixHead, MixLegend } from "@/components/cabinet";
+import { RegionDocs } from "@/components/legal";
 import { Head, Section } from "@/components/ui";
 import { api } from "@/lib/api";
 import { closed, member, titledC, type Compass, type Mix, type Strategy } from "@/lib/closed";
 import { num } from "@/lib/format";
 import { nm } from "@/lib/i18n";
+import { today } from "@/lib/legal";
 import type { Props } from "@/lib/page";
 
 export const generateMetadata = titledC("compass");
@@ -15,6 +17,7 @@ export default async function Page(props: Props) {
     api.regions(), api.directions(), closed<{ data: Strategy[] }>("/results/strategy"), closed<Compass>("/analytics/compass"),
   ]);
   const region = regions.find((r) => r.slug === q("region")) ?? regions.find((r) => r.soato === user.region) ?? regions[0]!;
+  const docs = await api.regionDocs(region.soato);
   const dir = directions.find((d) => d.code === q("d")) ?? directions[0]!;
   const own = strategy.data.find((s) => s.soato === region.soato)!;
   const average = (s: Strategy) => of((k) => Object.values(s.mix).reduce((a, m) => a + m[k], 0) / Object.keys(s.mix).length);
@@ -56,6 +59,7 @@ export default async function Page(props: Props) {
           <tbody>{directions.map((d) => own.mix[d.code] && <tr key={d.code}><th scope="row"><a href={`?region=${region.slug}&d=${d.code}#region`}>{nm(d.name, lang)}</a></th><td><MixBar mix={own.mix[d.code]!} c={c} lang={lang} /></td><MixCells mix={own.mix[d.code]!} lang={lang} /></tr>)}</tbody>
         </table></div>
       </Section>
+      <RegionDocs docs={docs} ctx={{ lang, t, c, now: today(), directions, regions }} />
       {own.expert_mix && (
         <Section title={`${c("expert")}: ${nm(region.name, lang)}`} note={c("expertNote")}>
           <div className="scroll"><table>
