@@ -26,6 +26,8 @@ type NewOrg struct {
 	Name   string `json:"name"`
 	Kind   string `json:"kind"`
 	Region *int   `json:"region"`
+	// Executor — hujjatlardagi ijrochi kodi (legal.executor): tashkilotga tegishli topshiriqlar shu bo'yicha topiladi.
+	Executor *string `json:"executor"`
 }
 
 // CreateOrg tashkilot yaratadi (actor nil — tizim/CLI).
@@ -39,12 +41,12 @@ func (s *Service) CreateOrg(ctx context.Context, o NewOrg, actor *Principal, ip 
 	}
 	var id int64
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if err := tx.QueryRow(ctx, `INSERT INTO iam.org (name_uz, kind, region) VALUES ($1, $2, $3) RETURNING id`,
-			o.Name, o.Kind, o.Region).Scan(&id); err != nil {
+		if err := tx.QueryRow(ctx, `INSERT INTO iam.org (name_uz, kind, region, executor) VALUES ($1, $2, $3, $4) RETURNING id`,
+			o.Name, o.Kind, o.Region, o.Executor).Scan(&id); err != nil {
 			return err
 		}
 		e := audit.Event{Action: "org.create", ObjectType: "org", ObjectID: fmt.Sprint(id), IP: ip,
-			Details: map[string]any{"name": o.Name, "kind": o.Kind, "region": o.Region}}
+			Details: map[string]any{"name": o.Name, "kind": o.Kind, "region": o.Region, "executor": o.Executor}}
 		if actor != nil {
 			e.ActorID, e.ActorRole = &actor.UserID, string(actor.Role)
 		}
@@ -56,7 +58,7 @@ func (s *Service) CreateOrg(ctx context.Context, o NewOrg, actor *Principal, ip 
 		case "23505":
 			return 0, ErrOrgTaken
 		case "23503":
-			return 0, fmt.Errorf("%w: hudud kodi topilmadi", ErrInvalidOrg)
+			return 0, fmt.Errorf("%w: hudud yoki ijrochi kodi topilmadi", ErrInvalidOrg)
 		}
 	}
 	return id, err

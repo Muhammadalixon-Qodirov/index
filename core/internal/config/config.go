@@ -28,6 +28,12 @@ type Config struct {
 	SIATBaseURL string
 	// SIATSyncEvery — avtomatik yuklash oralig'i (0 — o'chirilgan).
 	SIATSyncEvery time.Duration
+
+	LexBaseURL string
+	// LexSyncEvery — lex.uz yangi hujjatlarini avtomatik tekshirish oralig'i (0 — o'chirilgan).
+	LexSyncEvery time.Duration
+	// SMTPAddr bo'sh bo'lsa, xabarnomalar faqat tizim ichida ko'rinadi.
+	SMTPAddr, SMTPFrom, SMTPUser, SMTPPassword string
 }
 
 func Load() (Config, error) {
@@ -42,6 +48,11 @@ func Load() (Config, error) {
 		TrustProxy:      env("INDEX_TRUST_PROXY", "false") == "true",
 		SessionTTL:      12 * time.Hour,
 		SIATBaseURL:     env("INDEX_SIAT_BASE_URL", "https://api.siat.stat.uz"),
+		LexBaseURL:      env("INDEX_LEX_BASE_URL", "https://lex.uz"),
+		SMTPAddr:        env("INDEX_SMTP_ADDR", ""),
+		SMTPFrom:        env("INDEX_SMTP_FROM", ""),
+		SMTPUser:        env("INDEX_SMTP_USER", ""),
+		SMTPPassword:    env("INDEX_SMTP_PASSWORD", ""),
 	}
 	var err error
 	if c.AnonymousHourlyLimit, err = positiveInt("INDEX_ANON_HOURLY_LIMIT", 3600); err != nil {
@@ -58,6 +69,16 @@ func Load() (Config, error) {
 			return c, err
 		}
 		c.SIATSyncEvery = time.Duration(h) * time.Hour
+	}
+	if os.Getenv("INDEX_LEX_SYNC_HOURS") != "" {
+		h, err := positiveInt("INDEX_LEX_SYNC_HOURS", 24)
+		if err != nil {
+			return c, err
+		}
+		c.LexSyncEvery = time.Duration(h) * time.Hour
+	}
+	if c.SMTPAddr != "" && c.SMTPFrom == "" {
+		return c, fmt.Errorf("INDEX_SMTP_FROM: jo'natuvchi manzili ko'rsatilmagan")
 	}
 	if v := os.Getenv("INDEX_SHUTDOWN_TIMEOUT_SEC"); v != "" {
 		n, err := strconv.Atoi(v)

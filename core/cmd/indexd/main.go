@@ -25,6 +25,7 @@ import (
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/legal"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
@@ -141,7 +142,8 @@ func cmdSeed(ctx context.Context, cfg config.Config, log *slog.Logger, dir strin
 		"regions", st.Regions, "directions", st.Directions, "indicators", st.Indicators,
 		"sources", st.Sources, "observations", st.Observations, "goalposts", st.Goalposts,
 		"compass_cells", st.CompassCells, "siat_bindings", st.Bindings, "absolute", st.Absolute,
-		"districts", st.Districts, "district_values", st.DistrictValues, "took", time.Since(start).Round(time.Millisecond))
+		"districts", st.Districts, "district_values", st.DistrictValues, "executors", st.Executors,
+		"documents", st.Documents, "took", time.Since(start).Round(time.Millisecond))
 	return nil
 }
 
@@ -180,12 +182,22 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		log.Info("SIAT avtomatik yuklash yoqilgan", "every", cfg.SIATSyncEvery)
 		go ing.Schedule(ctx, cfg.SIATSyncEvery)
 	}
+	var mailer legal.Mailer
+	if cfg.SMTPAddr != "" {
+		mailer = legal.SMTP{Addr: cfg.SMTPAddr, From: cfg.SMTPFrom, User: cfg.SMTPUser, Password: cfg.SMTPPassword}
+	}
+	docs := legal.NewService(pool, log, legal.NewClient(cfg.LexBaseURL, time.Second), signer, mailer)
+	if cfg.LexSyncEvery > 0 {
+		log.Info("lex.uz avtomatik tekshiruvi yoqilgan", "every", cfg.LexSyncEvery)
+	}
+	go docs.Schedule(ctx, cfg.LexSyncEvery)
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version,
 		Auth:                 auth.NewService(pool, cfg.SessionTTL),
 		Signer:               signer,
 		Runner:               calc.NewRunner(pool, log),
 		Ingest:               ing,
+		Legal:                docs,
 		AnonymousHourlyLimit: cfg.AnonymousHourlyLimit,
 		CookieSecure:         cfg.CookieSecure,
 		TrustProxy:           cfg.TrustProxy,
@@ -240,12 +252,15 @@ buyruqlar:
   siat check|sync [-indicators KODLAR] [-force]
                        SIAT to'plamlarini solishtirish yoki tasdiqlanganlarini yuklash
   quality scan         paneldagi barcha qiymatlarni validatsiya qoidalari bo'yicha tekshirish
+  documents [-out DIR] RAQAM...
+                       lex.uz hujjatlarini boshlang'ich paket ko'rinishida saqlash
   demo                 namoyish uchun har bir roldan foydalanuvchi, hisob va rasmiy natija
   verify [-data DIR] [-scope baseline|full]
                        oraliq hisobot natijalarini bazasiz qayta hosil qilish
   version              versiyani chiqarish
 
 muhit o'zgaruvchilari: INDEX_DATABASE_URL, INDEX_HTTP_ADDR, INDEX_DATA_DIR,
-  INDEX_ALLOWED_ORIGINS, INDEX_LOG_LEVEL, INDEX_SHUTDOWN_TIMEOUT_SEC
+  INDEX_ALLOWED_ORIGINS, INDEX_LOG_LEVEL, INDEX_SHUTDOWN_TIMEOUT_SEC,
+  INDEX_LEX_BASE_URL, INDEX_LEX_SYNC_HOURS, INDEX_SMTP_ADDR, INDEX_SMTP_FROM
 `)
 }

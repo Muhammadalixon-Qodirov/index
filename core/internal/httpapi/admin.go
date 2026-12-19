@@ -132,7 +132,7 @@ func (s *Server) listOrgs(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	s.sendJSON(w, r, "", `
 		SELECT json_agg(json_build_object(
-			'id', o.id, 'name', o.name_uz, 'kind', o.kind, 'region', o.region,
+			'id', o.id, 'name', o.name_uz, 'kind', o.kind, 'region', o.region, 'executor', o.executor,
 			'users', (SELECT count(*) FROM iam.app_user u WHERE u.org_id = o.id)) ORDER BY o.name_uz)
 		FROM iam.org o`)
 }

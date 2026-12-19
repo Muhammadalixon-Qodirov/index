@@ -22,6 +22,7 @@ import (
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/legal"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/testdb"
@@ -52,7 +53,8 @@ func newEnv(t *testing.T) *env {
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: []string{"http://localhost:3000"}, Version: "test",
 		Auth: e.auth, Signer: signer, Runner: e.runner,
-		Ingest: ingest.NewService(pool, log, ingest.NewSIAT("http://127.0.0.1:1")), SessionTTL: time.Hour, Background: ctx,
+		Ingest: ingest.NewService(pool, log, ingest.NewSIAT("http://127.0.0.1:1")),
+		Legal:  legal.NewService(pool, log, legal.NewClient("http://127.0.0.1:1", 0), signer, nil), SessionTTL: time.Hour, Background: ctx,
 	})
 	e.srv = httptest.NewServer(api.Handler())
 	t.Cleanup(e.srv.Close)

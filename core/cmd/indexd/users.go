@@ -13,11 +13,13 @@ import (
 	"strings"
 	"text/tabwriter"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/legal"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
 )
@@ -134,7 +136,11 @@ var demoUsers = []auth.NewUser{
 	{Login: "xorazm", FullName: "Xorazm viloyati hududiy nazoratchisi", Role: auth.Regional, Region: ptr(1733)},
 }
 
-var demoOrg = auth.NewOrg{Name: "Namoyish idorasi", Kind: "agency"}
+// Namoyish idorasi Kambag'allikni qisqartirish va bandlik vazirligiga berilgan topshiriqlarni oladi.
+var demoOrg = auth.NewOrg{Name: "Namoyish idorasi", Kind: "agency", Executor: ptr("bandlik")}
+
+// demoReviewFrom — shu sanadan keyingi hujjatlar operator tekshiruvini kutib turadi, oldingilari yuboriladi.
+const demoReviewFrom = "2026-12-01"
 
 func ptr[T any](v T) *T { return &v }
 
@@ -228,6 +234,9 @@ func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []strin
 		}
 		fmt.Printf("\n1.0 natijasi (sikl %d) metodolog imzosi bilan rasmiy e'lon qilindi.\n", runID)
 	}
+	if err := demoDocuments(ctx, pool, log); err != nil {
+		return err
+	}
 	if shared == "" && len(passwords) > 0 {
 		fmt.Println("\nParollar faqat hozir ko'rsatildi — ularni saqlab qo'ying.")
 	}
@@ -256,4 +265,39 @@ func randomPassword() string {
 		b[i], b[j.Int64()] = b[j.Int64()], b[i]
 	}
 	return string(b)
+}
+
+// demoDocuments boshlang'ich paketdagi hujjatlarning bir qismini mas'ullarga yuboradi. Topshiriqlar
+// avtomatik ajratilgan holicha ketadi; haqiqiy ishda har bir hujjatni operator tekshiradi.
+func demoDocuments(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) error {
+	if _, err := pool.Exec(ctx, `UPDATE iam.org SET executor = $2 WHERE name_uz = $1 AND executor IS NULL`,
+		demoOrg.Name, demoOrg.Executor); err != nil {
+		return err
+	}
+	var started bool
+	if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM legal.document WHERE decided_at IS NOT NULL)`).Scan(&started); err != nil || started {
+		return err
+	}
+	a := &legal.Actor{}
+	if err := pool.QueryRow(ctx, `SELECT id, full_name, role::text FROM iam.app_user WHERE login = 'operator'`).
+		Scan(&a.UserID, &a.FullName, &a.Role); err != nil {
+		return err
+	}
+	rows, err := pool.Query(ctx, `SELECT id FROM legal.document d WHERE status = 'new' AND adopted < $1::text::date
+		AND EXISTS (SELECT 1 FROM legal.task t WHERE t.document = d.id AND t.active) ORDER BY adopted`, demoReviewFrom)
+	if err != nil {
+		return err
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[int64])
+	if err != nil {
+		return err
+	}
+	svc := legal.NewService(pool, log, nil, nil, nil)
+	for _, id := range ids {
+		if _, err := svc.Send(ctx, id, a); err != nil {
+			return fmt.Errorf("hujjat %d: %w", id, err)
+		}
+	}
+	fmt.Printf("\n%d ta hujjat mas'ullarga yuborildi, qolganlari operator tekshiruvini kutmoqda.\n", len(ids))
+	return nil
 }

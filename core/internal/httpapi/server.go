@@ -17,6 +17,7 @@ import (
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/legal"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 )
 
@@ -29,6 +30,7 @@ type Server struct {
 	signer       sign.Signer
 	runner       *calc.Runner
 	ingest       *ingest.Service
+	legal        *legal.Service
 	limiter      *limiter
 	anonLimit    int
 	cookieSecure bool
@@ -49,6 +51,7 @@ type Options struct {
 	Signer sign.Signer
 	Runner *calc.Runner
 	Ingest *ingest.Service
+	Legal  *legal.Service
 
 	// AnonymousHourlyLimit 0 bo'lsa so'rovlar chegarasi o'chiriladi.
 	AnonymousHourlyLimit int
@@ -61,7 +64,7 @@ type Options struct {
 func New(o Options) *Server {
 	s := &Server{
 		db: o.DB, log: o.Logger, origins: o.AllowedOrigins, version: o.Version,
-		auth: o.Auth, signer: o.Signer, runner: o.Runner, ingest: o.Ingest,
+		auth: o.Auth, signer: o.Signer, runner: o.Runner, ingest: o.Ingest, legal: o.Legal,
 		anonLimit: o.AnonymousHourlyLimit, cookieSecure: o.CookieSecure, trustProxy: o.TrustProxy,
 		sessionTTL: o.SessionTTL, background: o.Background,
 	}
@@ -154,6 +157,25 @@ func (s *Server) Handler() http.Handler {
 	handle("GET /api/v1/ingest/siat/bindings", requirePerm(auth.PermQualityRead, s.listBindings))
 	handle("PUT /api/v1/ingest/siat/bindings/{indicator}", requirePerm(auth.PermDataEnter, s.checkBinding))
 	handle("POST /api/v1/ingest/siat/bindings/{indicator}/confirm", requirePerm(auth.PermDataEnter, s.confirmBinding))
+
+	// Qaror va topshiriqlar. Hujjatlar ochiq manbadan, lekin topshiriqlar operator tekshirgandan keyin ko'rinadi.
+	handle("GET /api/v1/executors", s.listExecutors)
+	handle("GET /api/v1/regions/{soato}/documents", s.regionDocuments)
+	handle("GET /api/v1/assignments", requirePerm(auth.PermAssignmentsAck, s.listAssignments))
+	handle("GET /api/v1/assignments/{id}", requirePerm(auth.PermAssignmentsAck, s.getAssignment))
+	handle("POST /api/v1/assignments/{id}/open", requirePerm(auth.PermAssignmentsAck, s.openAssignment))
+	handle("POST /api/v1/assignments/{id}/ack", requirePerm(auth.PermAssignmentsAck, s.ackAssignment))
+	handle("GET /api/v1/notices", requirePerm(auth.PermAssignmentsAck, s.listNotices))
+	handle("POST /api/v1/notices/read", requirePerm(auth.PermAssignmentsAck, s.readNotices))
+	handle("GET /api/v1/documents", requirePerm(auth.PermAssignmentsAdmin, s.listDocuments))
+	handle("POST /api/v1/documents", requirePerm(auth.PermAssignmentsAdmin, s.addDocument))
+	handle("GET /api/v1/documents/sync", requirePerm(auth.PermAssignmentsAdmin, s.documentSyncState))
+	handle("POST /api/v1/documents/sync", requirePerm(auth.PermAssignmentsAdmin, s.startDocumentSync))
+	handle("GET /api/v1/documents/{id}", requirePerm(auth.PermAssignmentsAdmin, s.getDocument))
+	handle("POST /api/v1/documents/{id}/send", requirePerm(auth.PermAssignmentsAdmin, s.sendDocument))
+	handle("POST /api/v1/documents/{id}/dismiss", requirePerm(auth.PermAssignmentsAdmin, s.dismissDocument))
+	handle("POST /api/v1/documents/{id}/reopen", requirePerm(auth.PermAssignmentsAdmin, s.reopenDocument))
+	handle("PATCH /api/v1/tasks/{id}", requirePerm(auth.PermAssignmentsAdmin, s.editTask))
 
 	// Autentifikatsiya va shaxsiy kabinet.
 	handle("POST /api/v1/auth/login", s.login)
