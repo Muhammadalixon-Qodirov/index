@@ -57,6 +57,11 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `/api/v1/me/api-keys` | Shaxsiy API kalitlari (`X-API-Key` sarlavhasi) |
 | `/api/v1/admin/{users,orgs,audit}`, `/admin/audit/verify` | Foydalanuvchilar, tashkilotlar, audit zanjiri |
 
+| `/api/v1/quality/{rules,summary,issues,scan}` | Validatsiya qoidalari, sifat paneli, muammolar |
+| `/api/v1/ingest`, `/ingest/manual`, `/ingest/siat` | Yuklash jurnali, qo'lda kiritish, SIAT yuklovchisi |
+
+Ma'lumot yig'ish va sifat nazorati: [`docs/malumot-sifati.md`](docs/malumot-sifati.md).
+
 ### Rollar
 
 Ochiq ma'lumot hisobsiz ko'rinadi, lekin faqat rasmiy e'lon qilingan sikl natijalari. Vakolatlar
