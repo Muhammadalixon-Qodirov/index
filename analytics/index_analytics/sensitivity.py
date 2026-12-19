@@ -34,16 +34,24 @@ def ranks(v: Array) -> Array:
     return stats.rankdata(-v, method="min").astype(int)
 
 
-def pca_weights(scores: Array) -> Array:
-    """Vaznlar — xos qiymati 1 dan katta komponentalardagi yuklamalar (OECD qo'llanmasi usuli)."""
-    x = scores.reshape(len(scores), -1).T
-    x = x[np.isfinite(x).all(axis=1)]
+def pca_weights(scores: Array) -> Array | None:
+    """Vaznlar — xos qiymati 1 dan katta komponentalardagi yuklamalar (OECD qo'llanmasi usuli).
+
+    Faqat barcha hudud va yillarda balli bor yo'nalishlar qatnashadi, qolganining vazni nol: aks holda
+    komponentalar ma'lumoti to'liq bitta-ikkita hududdan hisoblanardi. Ikkitadan kam bo'lsa — None.
+    """
+    full = np.isfinite(scores).all(axis=(1, 2))
+    if full.sum() < 2:
+        return None
+    x = scores[full].reshape(int(full.sum()), -1).T
     sd = x.std(axis=0)
     z = (x - x.mean(axis=0)) / np.where(sd > 0, sd, 1)
     value, vector = np.linalg.eigh(np.cov(z.T))
     keep = value > 1
     w = (vector[:, keep] ** 2) @ value[keep]
-    return w / w.sum()
+    out = np.zeros(len(scores))
+    out[full] = w / w.sum()
+    return out
 
 
 def deprivation(ext: dict[str, Array]) -> Array | None:
@@ -130,8 +138,8 @@ def run(p: Panel) -> list[Result]:
                                        for s, x, k, b in zip(p.regions, v, r, base_rank, strict=True)], **extra}))
 
     add("arithmetic", np.nanmean(last, axis=0))
-    w = pca_weights(p.scores)
-    add("pca", geometric(last, p.epsilon, w), weights=dict(zip(p.directions, map(float, w), strict=True)))
+    if (w := pca_weights(p.scores)) is not None:
+        add("pca", geometric(last, p.epsilon, w), weights=dict(zip(p.directions, map(float, w), strict=True)))
     for i, d in enumerate(p.directions):
         add(f"without_{d}", geometric(np.delete(last, i, axis=0), p.epsilon))
 

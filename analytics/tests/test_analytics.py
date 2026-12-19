@@ -120,6 +120,19 @@ def test_sensitivity_methods():
     assert all(i["lo"] <= i["hi"] for i in out["random_weights"].detail["rank_interval"])
 
 
+def test_pca_ignores_directions_without_full_data():
+    """Bitta hududda ma'lumoti bor yoki butunlay bo'sh yo'nalish vaznlarni buzmaydi."""
+    s = panel().scores.copy()
+    s[2, 1:] = np.nan
+    s[3] = np.nan
+    w = sensitivity.pca_weights(s)
+    assert w is not None
+    np.testing.assert_array_equal(w[2:], 0)
+    np.testing.assert_allclose(w[:2], sensitivity.pca_weights(s[:2]))
+    s[1] = np.nan
+    assert sensitivity.pca_weights(s) is None
+
+
 def test_size_dependence():
     p = panel()
     population = p.external["UJ-002"]
