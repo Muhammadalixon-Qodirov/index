@@ -1,0 +1,172 @@
+indicator,dataset,match,exact_share,exact_years,last_exact_year,name_uz,name_ru,name_en,unit_uz
+TI-001,691,sheet,1.000,15,2024,Maktabgacha ta՚lim tashkilotlarining pedagog xodimlari soni (jami),Численность педагогических кадров дошколъных организаций (всего),The number of teaching staff of preschool educational institutions (total),kishi
+TI-002,767,sheet,1.000,13,2024,3-6 yoshli bolalarni maktabgacha ta’lim bilan qamrab olinishi,Охват детей в возрасте 3-6 лет дошкольными организаций,Coverage of children aged 3-6 years in preschool institutions,"yil oxiriga, foizda"
+TI-003,1409,sheet,1.000,15,2024,Maktabgacha ta՚lim tashkilotlari soni (jami),Количество дошкольных образовательных организаций (всего),Number of preschool educational organizations (total),birlik
+TI-004,1420,sheet,1.000,13,2024,Maktabgacha ta՚lim tashkilotlaridagi o‘rinlar soni (jami),Количество мест в дошкольных образовательных учреждениях (всего),Number of places in preschool organizations (Total),birlik
+TI-005,724,sheet,1.000,15,2024,Umumta’lim muassasalarining o‘qituvchilari soni (jami),Численность учителей общеобразовательных учреждений (всего),Number of teachers in educational institutions (total),kishi
+TI-006,829,sheet,1.000,25,2024,Umumta’lim muassasalari soni (jami),Число общеоброзовательных учреждений (всего),Number of general education institutions (total),birlik
+TI-007,1440,sheet,1.000,15,2024,Umumta’lim muassasalarida o‘quvchilar soni (jami),Численность обучающихся в общеобразовательных учреждениях (всего),Number of students in secondary schools (total),kishi
+TI-008,2726,sheet,1.000,15,2024,Umumta’lim muassasalarida o‘quvchilar soni (o‘g‘il bolalar),Число учащихся общеобразовательных учреждений (мальчики),Number of students in general education institutions (boys),kishi
+TI-009,2727,sheet,1.000,15,2024,Umumta’lim muassasalarida o‘quvchilar soni (qizlar),Число учащихся общеобразовательных учреждений (девушка),Number of students in general education institutions (girl),kishi
+TI-010,3464,sheet,1.000,22,2024,Umumiy o‘rta ta’lim tashkilotlarining I – IV sinf o‘quvchilari soni,Численность учащихся I – IV классов в общих средних образовательных организациях,The number of students in grades I – IV in general secondary educational institutions,kishi
+TI-011,3465,sheet,1.000,22,2024,Umumiy o‘rta ta’lim tashkilotlarining V – IX sinf o‘quvchilari soni,Численность учащихся V – IX классов в общих средних образовательных организациях,The number of students in grades V – IX in general secondary educational institutions,kishi
+TI-012,3466,sheet,1.000,15,2024,Umumiy o‘rta ta’lim tashkilotlarining X – XI sinf o‘quvchilari soni,Численность учащихся X – XI классов в общих средних образовательных организациях,The number of students in grades X – XI in general secondary educational institutions,kishi
+TI-013,3494,sheet,1.000,25,2024,9-sinf bitiruvchilari soni,Количество выпускников 9-класса,The number of graduates of the 9th grade,kishi
+TI-014,1401,sheet,1.000,15,2024,Kollejlarda o‘qituvchilar soni (jami),Количество преподавателей в колледжах (всего),Number of teachers in colleges (total),kishi
+TI-015,1445,sheet,1.000,15,2024,Akademik litseylarda o‘quvchilar soni (jami),Количество учащихся Академического лицея (всего),Number of students of the Academic Lyceum (total),kishi
+TI-016,2733,sheet,1.000,15,2024,Akademik litseylar soni (jami),Число академических лицеев (всего),Number of academic lyceums (total),birlik
+TI-017,2734,sheet,1.000,15,2024,Kollejlar soni (jami),Число колледжей (всего),Number of colleges (total),birlik
+TI-018,694,sheet,1.000,25,2024,Oliy ta’lim tashkilotlarini bitiruvchi talabalar soni (jami),"Количество студентов, окончивших высшие учебные заведения (всего)",Number of students graduating from higher education institutions (total),"o'quv yili boshiga, kishi"
+TI-019,695,sheet,1.000,22,2024,Oliy ta’lim tashkilotlarini bitiruvchi talabalar soni (ayollar),Количество студентов окончивших высшие образовательные организации (женщины),Number of students who graduated from higher educational organizations (women),"o‘quv yili boshiga, kishi"
+TI-020,696,sheet,1.000,22,2024,Oliy ta’lim tashkilotlarini bitiruvchi talabalar soni (erkaklar),Количество студентов окончивших высшие образовательные организации (мужчины),Number of students graduating from higher educational organizations (men),kishi
+TI-021,1356,sheet,1.000,25,2024,Oliy ta՚lim tashkilotlarida o‘qituvchilar soni,Численность преподавателей высших образовательных организаций,The number of teachers of higher educational organizations,kishi
+TI-022,1357,sheet,1.000,25,2024,Oliy ta՚lim tashkilotlarida talabalar soni (jami),Количество студентов в высших образовательных организациях (всего),Number of students students in higher education organizations (total),kishi
+TI-023,2732,sheet,1.000,25,2024,Oliy ta՚lim tashkilotlari soni,Количество организаций высшего образования,Number of higher education institutions,"o‘quv yili boshiga, kishi"
+DM-001,660,series,0.000,0,,Aholi jon boshiga yalpi ichki (hududiy) mahsulot hajmi (yillik),Объем валового внутреннего (регионального) продукта на душу населения (годовые),Volume of gross domestic (regional) product per capita (annual),"joriy narxlarda, ming so‘m"
+DM-002,661,series,0.136,0,,Aholi jon boshiga yalpi ichki (hududiy) mahsulotning o‘sish sur’atlari (yillik),Темпы роста валового внутреннего (регионального) продукта на душу населения (годовые),Growth rates of gross domestic (regional) product per capita (annual),o‘tgan yilga nisbatan foiz hisobida
+DM-003,329,exact,1.000,11,2025,Aholi jon boshiga umumiy daromadlar hajmi (hududlar kesimida),Объем совокупного дохода на душу населения (по регионам),Total income per capita (by region),ming so‘m
+DM-004,1333,exact,1.000,11,2025,Aholi jon boshiga umumiy daromadlari o‘sish sur’ati (hududlar kesimida),Темп роста совокупного дохода на душу населения (по регионам),Growth rate of total per capita income (by region),foizda
+DM-005,403,exact,1.000,11,2025,Aholi jon boshiga real umumiy daromadlar hajmi (hududlar kesimida),Объем реального совокупного дохода на душу населения (по регионам),The volume of real total income per capita (by region),ming so‘m
+DM-006,434,exact,1.000,11,2025,Aholi jon boshiga real umumiy daromadlar o‘sish sur’ati (hududlar kesimida),Темпы роста реального совокупного дохода на душу населения (по регионам),Growth rate of real total per capita income (by region),foizda
+DM-007,500,exact,1.000,8,2024,O‘rtacha hisoblangan oylik ish haqi (yillik),Среднемесячная номинальная начисленная заработная плата (годовая),Average Nominal Wages (annual),so‘m
+DM-008,1178,revised,0.100,1,2015,Aholi jon boshiga sanoat mahsulotlari ishlab chiqarish hajmi (yillik),Объём производства промышленной продукции на душу населения (годовой),Volume of industrial production per capita (annual),Ming so`m
+DM-009,1180,revised,0.500,1,2015,Aholi jon boshiga sanoat mahsulotlari ishlab chiqarishning o‘sish sur’ati (yillik),Темп роста производства промышленной продукции на душу населения (годовой),Growth rate of industrial production per capita (annual),Foiz
+DM-010,1239,series,0.000,0,,"Aholi jon boshiga to‘g‘ri keladigan bozor xizmatlari hajmi (yillik, hududlar kesimida)","Объем рыночных услуг на душу населения (годовой, в разрезе регионов)","Services per capita (annual, by region)",ming so‘m hisobida
+DM-011,1240,series,0.065,0,,Aholi jon boshiga to‘g‘ri keladigan bozor xizmatlari hajmining o‘sish sur’ati (yillik),Темпы роста объема рыночных услуг на душу населения (годовая),Percent of services per capita (annual),"oldingi yilga nisbatan, foizda"
+AS-001,224,sheet,1.000,16,2025,Tug‘ilganlar soni (qiz bolalar),Число родившихся (девочки),Number of births (women),kishi
+AS-002,225,sheet,1.000,16,2025,Tug‘ilganlar soni (o‘g‘il bolalar),Число родившихся (мальчики),Number of births (men),kishi
+AS-003,241,sheet,0.107,0,,Tug‘ilish koeffitsienti (jami),Коэффициент рождаемости (всего),General fertility rate,promille
+AS-004,302,sheet,0.019,0,,Tug‘ilish koeffitsienti (qishloq),Коэффициент рождаемости (Село),Birth rate (rural),promille
+AS-005,305,sheet,0.022,0,,Tug‘ilish koeffitsienti (shahar),Коэффициент рождаемости (город),Birth rate (city),promille
+AS-006,229,sheet,0.384,0,,O‘lim koeffitsienti (jami),Коэффициент смертности (всего),Mortality rate,promille
+AS-007,270,sheet,0.062,0,,O‘lim koeffitsienti (qishloq),Коэффициент смертности (село),Mortality rate (rural),promille
+AS-008,273,sheet,0.107,0,,O‘lim koeffitsienti (shahar),Коэффициент смертности (город),Mortality rate (city),promille
+AS-009,295,sheet,0.024,0,,Tug‘ilishda kutilayotgan umr davomiyligi (jami),Ожидаемая продолжительность жизни при рождении (всего),Life expectancy at birth (total),yosh
+AS-010,297,sheet,0.031,0,,Tug‘ilishda kutilayotgan umr davomiyligi (qishloq),Ожидаемая продолжительность жизни при рождении (село),Life expectancy at birth (rural),yosh
+AS-011,300,sheet,0.024,0,,Tug‘ilishda kutilayotgan umr davomiyligi (shahar),Ожидаемая продолжительность жизни при рождении (город),Life expectancy at birth (city),yosh
+AS-012,503,sheet,1.000,15,2024,5 yoshgacha o‘lgan bolalar soni (jami),Детская смертность до 5 лет (всего),Information on mortality of children under 5 years-Total,kishi
+AS-013,513,sheet,1.000,15,2024,5 yoshgacha o‘lgan bolalar soni (qishloq),Детская смертность до 5 лет (село),Information on mortality of children under 5 years-Rural,kishi
+AS-014,527,sheet,1.000,15,2024,5 yoshgacha o‘lgan bolalar soni (shahar),Детская смертность до 5 лет (город),Information on mortality of children under 5 years-Urban,kishi
+AS-015,535,sheet,0.943,14,2023,5 yoshgacha bolalar o‘limi koeffitsienti (jami),Коэффициент детской смертности до 5 лет (всего),"Child Mortality Rate, under 5 - Total",Promille
+AS-016,553,sheet,0.933,14,2023,5 yoshgacha bolalar o‘limi koeffitsienti (qishloq),Коэффициент детской смертности до 5 лет (село),"Child Mortality Rate, under 5 - Rural",Promille
+AS-017,557,sheet,0.933,14,2023,5 yoshgacha bolalar o‘limi koeffitsienti (shahar),Коэффициент детской смертности до 5 лет (город),"Child Mortality Rate, under 5-Urban",Promille
+AS-018,586,sheet,0.933,14,2023,Go‘daklar o‘limi koeffisienti (jami),Коэффициент младенческой смертности (всего),Infant mortality rate (total),Promille
+AS-019,605,sheet,0.944,14,2023,Go‘daklar o‘limi koeffisienti (qishloq),Коэффициент младенческой смертности (село),Infant mortality rate (rural),Promille
+AS-020,610,sheet,0.938,14,2023,Go‘daklar o‘limi koeffisienti (shahar),Коэффициент младенческой смертности (город),Infant mortality rate (urban),Promille
+AS-021,616,sheet,1.000,15,2024,Go‘daklar o‘limi soni (jami),Младенческая смертность (всего),Information on infant mortality (total),kishi
+AS-022,628,sheet,1.000,15,2024,Go‘daklar o‘limi soni (qishloq),Младенческая смертность (село),Information on infant mortality (rural),kishi
+AS-023,659,sheet,1.000,15,2024,Go‘daklar o‘limi soni (shahar),Младенческая смертность (город),Information on infant mortality (urban),kishi
+AS-024,662,sheet,0.938,14,2023,Onalar o‘limi koeffitsienti,Коэффициент материнской смертности,Maternal mortality ratio,100 000 tirik tug'ilganga nisbatan
+AS-025,1362,sheet,1.000,15,2024,Ambulator-poliklinikalar soni (tumanlar kesimida),Число амбулаторно-поликлинических учреждений (по районам),Number of outpatient clinics (by districts),birlik
+AS-026,1418,sheet,1.000,15,2024,Shifoxona muassasalari soni (tumanlar kesimida),Число больничных учреждений (по районам),Number of hospitals (by districts),birlik
+AS-027,1432,sheet,1.000,15,2024,Shifoxona muassasalarining o‘rinlari soni,Число коек больничных учреждений,Number of beds in hospitals,ming birlik
+AS-028,2846,sheet,1.000,15,2024,Shifokorlar soni,Количество врачей,Number of doctors,kishi
+AS-029,3193,sheet,1.000,15,2024,"Shifokorlar soni, 10 000 aholiga nisbatan","Численность врачи, на 10 000 населения","Number of doctors, per 10 000 population",10 000 aholiga nisbatan
+AS-030,3194,sheet,1.000,15,2024,"Shifoxona o‘rinlari soni, 10 000 aholiga","Число больничных коек, на 10 000 населения","Number of hospital beds, per 10 000 population",10 000 aholiga
+AS-031,3195,sheet,0.938,14,2024,Statsionarlarda davolangan bemorlarning jami soni,Число пролеченных больных в стационарах всего,Number of treated patients in hospitals total,ming kishi
+AS-032,2853,sheet,1.000,5,2022,1 yoshgacha bo‘lgan bolalarni difteriyaga qarshi emlash,Вакцинация детей до 1 года против дифтерии,Vaccination of children under 1 year against diphtheria,foiz
+AS-033,2855,sheet,1.000,6,2024,1 yoshgacha bo‘lgan bolalarni poliomiyelitga qarshi emlash,Вакцинация детей до 1 года против полиомиелита,Vaccination of children under 1 year against poliomyelitis,foiz
+AS-034,2856,sheet,1.000,5,2022,1 yoshgacha bo‘lgan bolalarni qizamiqqa qarshi emlash,Вакцинация детей до 1 года от кори,Vaccination of children under 1 year against measles,foiz
+AS-035,2850,sheet,1.000,15,2024,Yengil vaznli o‘g‘il bolalarning nisbati,Доля детей-мальчиков с пониженной массой тела,Proportion of underweight children-boys,foiz
+AS-036,2851,sheet,0.933,14,2023,Yengil vaznli qiz bolalarning nisbati,Доля детей-девочек с пониженной массой тела,Proportion of underweight children-girls,foiz
+MB-001,515,exact,1.000,16,2025,Mehnat resurslari soni,Численность трудовых ресурсов,The number of labor resources,ming kishi
+MB-002,554,exact,1.000,16,2025,Iqtisodiy faol aholi soni,Численность экономически активного населения,Number of economically active population,ming kishi
+MB-003,532,exact,0.996,15,2024,Aholining iqtisodiy faollik darajasi,Уровень экономической активности населения,The level of economic activity of the population,foiz
+MB-004,566,exact,1.000,16,2025,Iqtisodiy nofaol aholi soni,Численность экономически неактивного населения,Number of economically inactive population,ming kishi
+MB-005,567,exact,1.000,16,2025,Iqtisodiyotda bandlar soni,Численность занятых в экономике,Number of Employed Population,ming kishi
+MB-006,1313,exact,1.000,16,2025,Ishsizlar soni,Численность безработных,Number of unemployed,ming kishi
+MB-008,1872,exact,1.000,16,2025,Iqtisodiyotning davlat sektorida bandlar soni,Численность занятых в государственном секторе экономики,Number of people employed in the public sectors of the economy,ming kishi
+MB-009,1873,exact,1.000,16,2025,Iqtisodiyotning nodavlat sektorida bandlar soni,Численность занятых в негосударственном секторе экономики,Number of people employed in the non-state sectors of the economy,ming kishi
+MB-010,425,revised,0.938,14,2023,Kichik tadbirkorlik subyektlarida band bo'lganlar soni,Количество занятых в субъектах малого предпринимательства,Number of employed in small businesses,Ming kishi
+MB-011,274,revised,0.938,14,2023,Kichik tadbirkorlik subyektlarining jami bandlikdagi ulushi,Доля субъектов малого предпринимательства в общей занятости,Share of small businesses in the total employment employment,Foiz
+MB-012,1840,revised,0.221,2,2016,Kichik biznes va xususiy tadbirkorlikning yalpi ichki mahsulotdagi ulushi,Доля малого бизнеса и частного предпринимательство в ВВП,Share of small business and private entrepreneurship in GDP,yalpi qo‘shilgan qiymatga nisbatan foizda
+MB-013,537,exact,1.000,10,2024,АKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni,"Численность работников в юридических лицах, осуществляющих деятельность в сфере ИКТ",Number of employees in legal entities working in the field of ICT,kishi
+MB-014,256,exact,1.000,17,2026,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni (yillik),Количество действующих предприятий и организаций (ежегодно),Number of operating enterprises and organizations (annually),Birlik
+MB-015,259,exact,1.000,16,2025,Yangi tashkil etilgan korxona va tashkilotlar soni (yillik),Количество вновь созданных предприятий и организаций (ежегодно),Number of newly created enterprises and organizations (annually),Birlik
+MB-016,3371,exact,1.000,16,2025,Faoliyati tugatilgan korxona va tashkilotlar soni (yillik),Количество ликвидированных предприятий и организаций (ежегодно),Quantity of liquidated enterprises and organizations (annually),Birlik
+UJ-001,236,series,0.009,0,,Aholi zichligi,Плотность населения,Population density,1 kv. km ga to'g'ri keladigan aholi soni (kishi)
+UJ-002,246,series,0.008,0,,Doimiy aholi soni (jami),Численность постоянного населения (всего),Permanent population-Total,ming kishi
+UJ-003,248,series,0.000,0,,Doimiy aholi soni (shahar),Численность постоянного населения (город),Permanent population-Urban,ming kishi
+UJ-004,247,series,0.005,0,,Doimiy aholi soni (qishloq),Численность постоянного населения (село),Permanent population(Rural),ming kishi
+UJ-005,280,exact,1.000,16,2025,Qishloq aholi punktlari,Сельские поселения,Rural settlements,soni
+UJ-006,287,exact,1.000,16,2025,Shaharchalar,Городские поселения,Towns,soni
+UJ-007,290,exact,1.000,16,2025,Shaharlar,Города,Cities,Soni
+UJ-008,2834,exact,1.000,14,2025,Yer maydoni to‘g‘risida ma’lumot,Информация о земельной площади,Information on the land area,Ming kv. km
+UJ-009,1325,exact,1.000,16,2025,Uy xo‘jaliklarning o‘rtacha kattaligi to‘g‘risida ma’lumot,Информация о среднем составе домашних хозяйств,Information about the average household size,kishi
+UJ-010,2630,revised,0.600,9,2018,Yakka tartibdagi uylar soni,Количество индивидуальных домов,Number of individual houses,"yil oxiriga, birlik"
+UJ-011,1245,revised,0.600,9,2018,Kvartira (uy)lar soni,Количество квартир (домов),Number of residential apartments (houses),"yil oxiriga, birlik"
+UJ-012,1244,revised,0.600,9,2018,Uy-joy fondining umumiy maydoni,Общая площадь жилищного фонда,Total area of housing stock,"yil oxiriga, kv.m"
+UJ-013,3198,revised,0.605,9,2018,Aholini o‘rtacha uy-joy bilan ta’minlanish darajasi,Средняя обеспеченность населения жильем,The average provision of the population with housing,"bir nafar aholiga to‘g‘ri keladigan uy-joy maydoni, kv.m."
+UJ-014,1254,revised,0.436,5,2018,Uy-joy fondini ommaviy mulkchilik shakli bo‘yicha taqsimlanishi,Распределение общего площади жилищного фонда по публичным формам собственности,The distribution of the total area of housing stock by private forms of ownership,"yil oxiriga, ming kv. m"
+UJ-015,1255,revised,0.455,5,2018,Uy-joy fondini xususiy mulk shakli bo‘yicha taqsimlanishi,Распределение общего площади жилищного фонда по частным формам собственности,The distribution of the total area of housing stock by public forms of ownership,"yil oxiriga, ming kv. mc"
+UJ-016,1905,exact,1.000,15,2024,Ishga tushirilgan uy-joylarning umumiy maydoni (yillik),Общая площадь введенного в эксплуатацию жилья (годовая),Total area of commissioned housing (annual),ming metr kvadrat
+UJ-017,4583,exact,1.000,25,2024,1000 kishiga to‘g‘ri keladigan foydalanishga topshirilgan turar-joy binolari maydoni (yillik),Площадь введенных в эксплуатацию жилых домов на 1000 человек (годовая),Area of commissioned residential buildings per 1000 people (annual),metr kvadrat
+UJ-018,2631,exact,1.000,15,2024,Kvartira (uy)larning ichimlik suvi bilan ta’minlanganligi,Обеспечение питьевой водой квартир (домов),Providing drinking water to apartments (houses),"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+UJ-019,3196,exact,1.000,9,2024,Kvartira (uy)larning issiq suv bilan ta’minlanganligi,Обеспеченность квартир (домов) горячим водоснабжением,The provision of apartments (houses) with hot water supply,Kvartira (uylar)ning umumiy soniga nisbatan foizda
+UJ-020,1242,exact,1.000,15,2024,Kvartira (uy)larning kanalizatsiya bilan ta‘minlanganligi,Обеспеченность квартир (домов) канализацией,Provision of apartments (houses) with sewage,"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+UJ-021,3197,exact,1.000,9,2024,Kvartira (uy)larning issiqlik bilan ta’minlanganligi,Обеспеченность квартир (домов) отоплением,The provision of apartments (houses) with heating,kvartira (uylar)ning umumiy soniga nisbatan foizda
+UJ-022,1243,exact,1.000,15,2024,Kvartira (uy)larning tabiiy gaz bilan ta’minlanganligi,Обеспеченность квартир (домов) природным газом,Provision of apartments (houses) with natural gas,"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+UJ-023,3725,exact,1.000,15,2024,Tabiiy gaz bilan ta’minlangan kvartira (uy)lar soni,"Количество квартир (домов), обеспеченных природным газом",The number of apartments (houses) provided with natural gas,"yil oxiriga, birlik"
+UJ-024,3542,exact,1.000,15,2024,Shahar hududlarida yoritish tarmog‘i bilan ta’minlangan ko‘chalar uzunligi,"Протяженность улиц, обеспеченных сетью освещения по территориям городов",Length of streets provided with a lighting network in urban areas,km
+UJ-025,1326,revised,0.467,7,2016,Asosiy kapitalga investitsiyalar hajmi (yillik),Объем инвестиций в основной капитал (годовая),The volume of investments in fixed assets (annual),mlrd. so‘m
+UJ-026,1328,revised,0.400,6,2015,Aholi jon boshiga asosiy kapitalga investitsiyalar hajmi (yillik),Объем инвестиций в основной капитал на душу населения (годовая),The volume of investments in fixed assets per capita (annual),ming so'm
+UJ-027,1910,exact,1.000,15,2024,"Ishga tushirilgan kasalxonalarda yotoqlar soni (jami, yillik)","Количество коек в введенных в эксплуатацию больниц (всего, годовая)","Number of beds in commissioned hospitals (total, annual)",yotoq
+UJ-028,1913,exact,1.000,15,2024,"Ishga tushirilgan poliklinika muassasalarida qatnovlar soni (jami, yillik)","Количество посещений в введенных в эксплуатацию поликлиник (всего, годовая)","Number of visits to commissioned polyclinics (total, annual)",smenada qatnov
+HI-001,236,series,0.009,0,,Aholi zichligi,Плотность населения,Population density,1 kv. km ga to'g'ri keladigan aholi soni (kishi)
+HI-002,280,exact,1.000,16,2025,Qishloq aholi punktlari,Сельские поселения,Rural settlements,soni
+HI-003,287,exact,1.000,16,2025,Shaharchalar,Городские поселения,Towns,soni
+HI-004,290,exact,1.000,16,2025,Shaharlar,Города,Cities,Soni
+HI-005,2631,exact,1.000,15,2024,Kvartira (uy)larning ichimlik suvi bilan ta’minlanganligi,Обеспечение питьевой водой квартир (домов),Providing drinking water to apartments (houses),"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+HI-006,3196,exact,1.000,9,2024,Kvartira (uy)larning issiq suv bilan ta’minlanganligi,Обеспеченность квартир (домов) горячим водоснабжением,The provision of apartments (houses) with hot water supply,Kvartira (uylar)ning umumiy soniga nisbatan foizda
+HI-007,1242,exact,1.000,15,2024,Kvartira (uy)larning kanalizatsiya bilan ta‘minlanganligi,Обеспеченность квартир (домов) канализацией,Provision of apartments (houses) with sewage,"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+HI-008,3197,exact,1.000,9,2024,Kvartira (uy)larning issiqlik bilan ta’minlanganligi,Обеспеченность квартир (домов) отоплением,The provision of apartments (houses) with heating,kvartira (uylar)ning umumiy soniga nisbatan foizda
+HI-009,1243,exact,1.000,15,2024,Kvartira (uy)larning tabiiy gaz bilan ta’minlanganligi,Обеспеченность квартир (домов) природным газом,Provision of apartments (houses) with natural gas,"yil oxiriga, jami kvartira (uy)larga nisbatan, % da"
+HI-010,3725,exact,1.000,15,2024,Tabiiy gaz bilan ta’minlangan kvartira (uy)lar soni,"Количество квартир (домов), обеспеченных природным газом",The number of apartments (houses) provided with natural gas,"yil oxiriga, birlik"
+HI-011,3542,exact,1.000,15,2024,Shahar hududlarida yoritish tarmog‘i bilan ta’minlangan ko‘chalar uzunligi,"Протяженность улиц, обеспеченных сетью освещения по территориям городов",Length of streets provided with a lighting network in urban areas,km
+HI-012,1905,exact,1.000,15,2024,Ishga tushirilgan uy-joylarning umumiy maydoni (yillik),Общая площадь введенного в эксплуатацию жилья (годовая),Total area of commissioned housing (annual),ming metr kvadrat
+HI-013,4583,exact,1.000,25,2024,1000 kishiga to‘g‘ri keladigan foydalanishga topshirilgan turar-joy binolari maydoni (yillik),Площадь введенных в эксплуатацию жилых домов на 1000 человек (годовая),Area of commissioned residential buildings per 1000 people (annual),metr kvadrat
+HI-014,1326,revised,0.467,7,2016,Asosiy kapitalga investitsiyalar hajmi (yillik),Объем инвестиций в основной капитал (годовая),The volume of investments in fixed assets (annual),mlrd. so‘m
+HI-015,1328,revised,0.400,6,2015,Aholi jon boshiga asosiy kapitalga investitsiyalar hajmi (yillik),Объем инвестиций в основной капитал на душу населения (годовая),The volume of investments in fixed assets per capita (annual),ming so'm
+HI-016,1910,exact,1.000,15,2024,"Ishga tushirilgan kasalxonalarda yotoqlar soni (jami, yillik)","Количество коек в введенных в эксплуатацию больниц (всего, годовая)","Number of beds in commissioned hospitals (total, annual)",yotoq
+HI-017,1913,exact,1.000,15,2024,"Ishga tushirilgan poliklinika muassasalarida qatnovlar soni (jami, yillik)","Количество посещений в введенных в эксплуатацию поликлиник (всего, годовая)","Number of visits to commissioned polyclinics (total, annual)",smenada qatnov
+HI-018,246,series,0.008,0,,Doimiy aholi soni (jami),Численность постоянного населения (всего),Permanent population-Total,ming kishi
+KM-001,3495,exact,1.000,5,2025,Kambag‘allik darajasi,Уровень бедности,Poverty rate,foizda
+KM-002,1737,exact,1.000,6,2020,Kam ta’minlangan aholi ulushi,Доля малообеспеченного населения,Share of low-income population,foizda
+KM-003,1377,exact,1.000,10,2024,"Pensiya va ijtimoiy nafaqa oluvchi shaxslarning soni, 10 000 aholiga","Численность лиц, получающих пенсии и социальные пособия на 10 000 населения",Number of people receiving pensions and social benefits per 10 000 population,10000 aholiga
+KM-004,776,exact,1.000,10,2024,Pensiya va ijtimoiy nafaqa oluvchi shaxslarning soni (Hududlar),"Численность лиц, получающих пенсии и социальные пособия (Регионы)",Number of people receiving pensions and social benefits ( Regions),ming kishi
+KM-005,1386,exact,1.000,10,2024,Pensionerlarga tayinlangan o‘rtacha oylik pensiya miqdori,"Среднемесячная пенсия, назначенная пенсионерам",The average monthly pension assigned to retirees,ming so‘m
+IS-001,256,exact,1.000,17,2026,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni (yillik),Количество действующих предприятий и организаций (ежегодно),Number of operating enterprises and organizations (annually),Birlik
+IS-002,1334,revised,0.657,16,2015,Asosiy kapitalga investitsiyalarda davlat budjeti ulushi,Доля государственного бюджета инвестиций в основной капитал,Share of the state budget of investments in fixed assets,foizda
+IS-003,1336,revised,0.640,16,2015,Asosiy kapitalga investitsiyalarda chet el investitsiyalari va kreditlarining ulushi,Доля иностранных инвестиций и кредитов в инвестициях в основной капитал,Share of foreign investments and loans in investments in fixed assets,foizda
+IS-004,3843,series,0.008,0,,Hududlar boʻyicha norasmiy iqtisodiyot hajmi,Объем неформальной экономики по регионам,Volume of informal economy by region,"milliy valyuta, mlrd so‘m"
+IS-005,3844,series,0.000,0,,Hududlar boʻyicha yashirin iqtisodiyot hajmi,Объем теневой экономики по регионам,Volume of hidden economy by region,"milliy valyuta, mlrd so‘m"
+IS-006,3845,series,0.000,0,,Hududlar boʻyicha jami norasmiy va yashirin iqtisodiyot hajmi,Общий объем неформальной и теневой экономики по регионам,Total volume of informal and hidden economy by region,"milliy valyutada, mlrd so‘m"
+IS-007,3848,series,0.008,0,,"Hududlar boʻyicha jami norasmiy va yashirin iqtisodiyotni YAIM (YAHM)dagi ulushi, foizda","Доля неформальной и теневой экономики в ВВП (ВРП) по регионам, в процентах","Share of informal and hidden economy in GDP (GRP) by region, in percent",tarkibi foizda
+EK-001,1569,exact,1.000,15,2024,Atmosferaga chiqarilgan ifloslantiruvchi moddalar,Выброшено в атмосферу загрязняющих веществ,Pollutants released into the atmosphere,ming tonna
+EK-002,1570,exact,1.000,0,,Muhofaza qilinadigan tabiiy hududlar,Охраняемые природные территории,Protected natural areas,ming gektar
+AM-001,230,sheet,1.000,16,2025,Nikohdan ajralishlar soni (jami),Число разводов (всего),Number of divorces (total),birlik
+AM-002,243,sheet,1.000,16,2025,Tuzilgan nikohlar soni (jami),Число браков (всего),Number of marriages-Total,birlik
+AM-003,564,sheet,1.000,15,2024,Erta nikohlar soni,Количество ранних браков,Number of early marriages,birlik
+AM-004,576,sheet,1.000,15,2024,Erta tug‘ruqlar soni,Преждевременные роды,Premature birth,kishi
+AM-005,238,sheet,1.000,16,2025,Ko‘chib kelganlar soni (jami),Численность прибывших (всего),Number of arrivals (total),kishi
+AM-006,239,sheet,1.000,16,2025,Ko‘chib ketganlar soni (jami),Численность выбывших (всего),Number of emigrants (total),kishi
+AM-007,607,sheet,0.011,0,,16-17 yoshli doimiy aholi soni,Численность постоянного населения в возрасте 16-17 лет,Population by age groups (16-17),kishi
+AM-008,617,sheet,0.000,0,,18-19 yoshli doimiy aholi soni,Численность постоянного населения в возрасте 18-19 лет,Population by age groups (18-19),kishi
+AM-009,626,sheet,0.000,0,,20-24 yoshli doimiy aholi soni,Численность постоянного населения в возрасте 20-24 лет,Population by age groups (20-24),kishi
+AM-010,632,sheet,0.005,0,,25-29 yoshli doimiy aholi soni,Численность постоянного населения в возрасте 25-29 лет,Population by age groups (25-29),kishi
+AM-011,664,sheet,0.938,14,2023,O‘smir (15-17 yosh) yoshdagi tug‘ish darajasi,Урoвень родов у подростков (15-17 лет),Level of childbirth in adolescents (15-17 years),jami tug'ruqlarga nisbatan % da
+AM-012,777,sheet,1.000,7,2024,11-sinf bitiruvchilari (jami),Выпуск учащихся 11-классов (всего),Graduation 11-grade students (total),kishi
+AM-013,792,sheet,1.000,15,2024,Kollejlarda bitiruvchilar soni (qizlar),"Количество девушек, окончивших колледжи (девушки)",Number of graduate girls in colleges (girls),kishi
+AM-014,1399,sheet,1.000,15,2024,Kollejlarda bitiruvchilar soni (o‘g‘il bolalar),Количество окончивших колледжи (мальчиков),Number of college graduates (boys),kishi
+AM-015,1358,sheet,1.000,14,2024,Oliy taʼlim tashkilotlarining bakalavriatiga qabul qilingan talabalar,"Студенты, поступающие в бакалавриат высших образовательных организаций",Students admitted to the baccalaureate of higher education organizations,kishi
+AM-016,1368,sheet,1.000,14,2024,Oliy taʼlim tashkilotlarining magistraturasiga qabul qilingan talabalar,"Студенты, поступающие в магистратуру высших образовательных организаций",Students entering the Master's degree of higher educational organizations,kishi
+AM-017,2733,sheet,1.000,15,2024,Akademik litseylar soni (jami),Число академических лицеев (всего),Number of academic lyceums (total),birlik
+AM-018,3130,sheet,0.062,0,,Mehnatga layoqatli yoshdagi doimiy aholi soni (jami aholiga nisbatan ulushi),Численность постоянного населения в трудоспособном возрасте (удельный вес в общей численности населения),"Number of permanent population at working age (share in the total population, percent)",%
+XJ-001,800,exact,1.000,16,2025,Ro‘yxatga olingan jinoyatlar soni (hududlar bo‘yicha),Число зарегистрированных преступлений (по регионам),Number of registered crimes (by region),birlik
+XJ-002,807,revised,0.812,13,2022,Hududlar kesimida ro‘yxatga olingan qasddan odam o‘ldirish va o‘ldirishga suiqasd qilish holatlari soni,Число зарегистрированных умышленных убийств и покушений на убийства по регионам.,The number of registered intentional murders and attempted murders by region,birlik
+XJ-003,888,exact,1.000,16,2025,Ro‘yxatga olingan o‘g‘rilik jinoyatlari soni (jami),Число зарегистрированных краж (всего),Number of reported thefts (total),birlik
+XJ-004,2746,exact,1.000,16,2025,Talonchilik va bosqinchilik jinoyati sodir etganlar soni (jami),"Число лиц, совершивших грабежи и разбои (всего)",Number of persons who committed robberies and robberies (total),kishi
+RI-001,537,exact,1.000,10,2024,АKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni,"Численность работников в юридических лицах, осуществляющих деятельность в сфере ИКТ",Number of employees in legal entities working in the field of ICT,kishi
+RI-002,256,exact,1.000,17,2026,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni (yillik),Количество действующих предприятий и организаций (ежегодно),Number of operating enterprises and organizations (annually),Birlik
+RI-003,259,exact,1.000,16,2025,Yangi tashkil etilgan korxona va tashkilotlar soni (yillik),Количество вновь созданных предприятий и организаций (ежегодно),Number of newly created enterprises and organizations (annually),Birlik
+RI-004,3371,exact,1.000,16,2025,Faoliyati tugatilgan korxona va tashkilotlar soni (yillik),Количество ликвидированных предприятий и организаций (ежегодно),Quantity of liquidated enterprises and organizations (annually),Birlik

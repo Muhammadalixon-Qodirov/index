@@ -7,6 +7,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `regions.csv` | 14 hudud: SOATO kodi, ISO 3166-2, uz/ru/en nomlari, 2024-yil aholisi (ming kishi) |
 | `directions.csv`, `pillars.csv` | HITHI ning 12 yo'nalishi va 4 ta tarkibiy guruhi |
 | `indicators.csv` | 181 indikator reyestri: yo'nalish, birlik, yo'nalganlik (P/N/U), optimum, holat |
+| `siat_bindings.csv` | Har bir indikatorning SIAT dagi rasmiy to'plami, uz/ru/en nomi, birligi va moslik dalili |
 | `observations.csv` | Xom panel, uzun format: `indicator, region, year, value, in_report` |
 | `reference/report_v1.json` | Oraliq hisobotning nazorat qiymatlari: P5/P95, yo'nalish ballari, HITHI, ITI, dispersiya |
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
@@ -17,10 +18,44 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 
 ```sh
 python tools/extract_research_panel.py --raw <xom.json> --results <natijalar.json> --out data
+python tools/siat_bindings.py fetch   # ~2 500 to'plam, var/siat/ keshiga
+python tools/siat_bindings.py match   # numpy kerak; indicators.csv dan keyin ishga tushiriladi
 python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/regions.csv --out data/geo/regions.geojson
 ```
 
+## Rasmiy manbaga bog'lash
+
+Manba fayllarda 104 indikatorning SIAT raqami ko'rsatilmagan, 16 faol indikatorning (DM-001..011,
+KM-001..005) nomi ham yo'q edi. `tools/siat_bindings.py` katalogdagi hududiy yillik to'plamlarni
+har bir indikator bilan qiymatlari bo'yicha solishtiradi. Qiymati bor 171 indikatorning hammasiga
+to'plam topildi:
+
+| `match` | Soni | Ma'nosi |
+|---|---|---|
+| `sheet` | 77 | raqam manba varag'ida ko'rsatilgan |
+| `exact` | 62 | umumiy kataklarning kamida 95 foizi bir xil |
+| `revised` | 18 | ayrim yillar to'liq mos, qolganlarini SIAT keyin qayta hisoblagan |
+| `series` | 14 | nomi va hududlar tartibi mos, butun qator qayta hisoblangan; eng ehtiyotkor tekshiruvni talab qiladi |
+
+Usul raqami ma'lum 77 indikatorda sinaldi: 72 tasida to'g'ri to'plam birinchi o'rinda chiqdi,
+qolgan 5 tasi — SIAT qayta hisoblagan demografik qatorlar (AS-005, 007, 008, 010, 011).
+Olti indikatorda to'plam nomi bo'yicha qo'lda tanlangan, sababi `REVIEWED` lug'atida yozilgan.
+Bog'lanish tizimga taklif sifatida yoziladi, uni operator tasdiqlaydi.
+
+**Qayta hisoblangan qatorlar.** SIAT izohiga ko'ra, aholi va qishloq xo'jaligini ro'yxatga olish
+natijalari bilan YaHM, sanoat va xizmatlar qatorlari 2017-yildan qayta hisoblangan. Panelda oldingi
+qiymatlar turadi; yangilari `siat sync` bilan yuklanadi, hisobotdagi qiymat esa `baseline_value`
+da saqlanadi. Yangi qiymatlar bilan 1.0 natijasi o'zgarmaydi (ITI 69,84), 1.1 da ITI 76,81 dan
+71,07 ga tushadi (2026-yil dekabr holati).
+
 ## Ma'lumot sifati bo'yicha topilmalar
+
+**Ma'lumot yo'qligi nol deb yozilgan.** SIAT ning o'zida ham nol: AM-012 (2014–2018), AS-032 va
+AS-034 (2023–2024), AS-033 (2023), IS-004..007 (2010–2016), TI-004 (2010–2011), TI-012 (2013–2016).
+XJ-002 (2023–2025) da esa nol faqat panelda, SIAT da haqiqiy qiymat bor.
+
+**SIAT dagi shubhali qator.** DM-008 (to'plam 1178) da 2017 va 2018-yil qiymatlari 14 hududning
+hammasida bir xil. UJ-012..015 da 2019-yildan qator uzilgan: UJ-014 medianasi 12 marta oshgan.
 
 **Hudud nomlarining nomuvofiqligi.** 63 ta manba varag'ida hududlar qisqa shaklda yozilgan
 ("Andijon", "Toshkent vil."). Oraliq hisobot hisobida bu yozuvlar hududga bog'lanmagan:
