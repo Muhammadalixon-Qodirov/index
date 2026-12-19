@@ -1,7 +1,8 @@
 import { LineChart } from "@/components/line-chart";
+import { Count } from "@/components/motion";
 import { L } from "@/components/nav";
 import { ScoreMap } from "@/components/score-map";
-import { Chip, Delta, Ruler, ScoreLegend, Section, Tier } from "@/components/ui";
+import { Chip, Delta, Levels, Ruler, ScoreLegend, Section, Tier } from "@/components/ui";
 import { api } from "@/lib/api";
 import { num } from "@/lib/format";
 import { nm } from "@/lib/i18n";
@@ -27,22 +28,26 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <section className="section">
-        <div className="hero">
-          <div><h1 style={{ fontSize: "1rem", fontWeight: 500, letterSpacing: 0 }}>{t("iti")}, {year}</h1>
-            <div className="figure">{num(now.value, lang)}</div></div>
-          <div className="meaning">
-            <strong>{t(now.level)}</strong>
-            <p>{t("itiHelp")}</p>
-            {now.previous != null && <p><Delta v={now.value - now.previous} lang={lang} /> {t("vsPrev")}</p>}
-          </div>
+      <section className="stage">
+        <div className="stage-text">
+          <h1>{t("iti")}, {year}</h1>
+          <div className="figure"><Count v={now.value} lang={lang} /></div>
+          <Levels value={now.value} level={now.level} t={t} />
+          <p>{t("itiHelp")}</p>
+          {now.previous != null && <p><Delta v={now.value - now.previous} lang={lang} /> {t("vsPrev")}</p>}
         </div>
+        <div className="stage-map">
+          <ScoreMap relief label={t("mapTitle")} areas={rows.map((r) => ({ id: r.soato, name: r.name, value: r.value, text: num(r.value, lang), tone: String(step(r.value)), href: `${r.href}?year=${year}` }))} />
+          <div className="stage-key"><ScoreLegend t={t} lang={lang} /><p>{t("hithi")}. {t("reliefHelp")}</p></div>
+        </div>
+      </section>
+      <section className="section strip">
         <dl className="stats">
-          <div><dt>{t("meanHithi")}</dt><dd>{num(data.hithi.mean, lang)}</dd></div>
-          <div><dt>{t("highest")}</dt><dd>{num(best.value, lang)}<small>{best.name}</small></dd></div>
-          <div><dt>{t("lowest")}</dt><dd>{num(worst.value, lang)}<small>{worst.name}</small></dd></div>
-          <div><dt>{t("gap")}</dt><dd>{num(best.value - worst.value, lang)}<small>{t("points")}</small></dd></div>
-          <div><dt>{t("coverage")}</dt><dd>{active}<small>{t("indicatorsTitle")}</small></dd></div>
+          <div><dt>{t("meanHithi")}</dt><dd><Count v={data.hithi.mean} lang={lang} /></dd></div>
+          <div><dt>{t("highest")}</dt><dd><Count v={best.value} lang={lang} /><small>{best.name}</small></dd></div>
+          <div><dt>{t("lowest")}</dt><dd><Count v={worst.value} lang={lang} /><small>{worst.name}</small></dd></div>
+          <div><dt>{t("gap")}</dt><dd><Count v={best.value - worst.value} lang={lang} /><small>{t("points")}</small></dd></div>
+          <div><dt>{t("coverage")}</dt><dd><Count v={active} lang={lang} digits={0} /><small>{t("indicatorsTitle")}</small></dd></div>
         </dl>
       </section>
 
@@ -52,11 +57,12 @@ export default async function Page(props: Props) {
         <p className="note">{t("clusterNote")}</p>
       </Section>
 
-      <div className="cols">
-        <Section title={t("mapTitle")} note={t("hithiHelp")}>
-          <ScoreMap label={t("mapTitle")} areas={rows.map((r) => ({ id: r.soato, name: r.name, text: num(r.value, lang), tone: String(step(r.value)), href: `${r.href}?year=${year}` }))} />
-          <ScoreLegend t={t} lang={lang} />
-        </Section>
+      <Section title={t("itiTitle")} note={t("itiHelp")}>
+        <LineChart lang={lang} title={t("iti")} years={iti.data.map((p) => p.year)} mark={year}
+          series={[{ name: t("iti"), slot: 1, values: iti.data.map((p) => p.value) }]} />
+      </Section>
+
+      <div className="halves">
         <Section title={t("ranking")}>
           <div className="scroll">
             <table>
@@ -67,13 +73,6 @@ export default async function Page(props: Props) {
               ))}</tbody>
             </table>
           </div>
-        </Section>
-      </div>
-
-      <div className="halves">
-        <Section title={t("itiTitle")} note={t("itiHelp")}>
-          <LineChart lang={lang} title={t("iti")} years={iti.data.map((p) => p.year)} mark={year}
-            series={[{ name: t("iti"), slot: 1, values: iti.data.map((p) => p.value) }]} />
         </Section>
         <Section title={t("directionsSpread")} note={t("spreadText")}>
           <div className="scroll">

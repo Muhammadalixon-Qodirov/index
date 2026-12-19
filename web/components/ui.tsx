@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Cluster } from "@/lib/api";
 import { num, signed } from "@/lib/format";
 import type { Lang, T } from "@/lib/i18n";
-import { BINS, spread, step } from "@/lib/scale";
+import { BINS, mean, spread, step } from "@/lib/scale";
 import { L } from "./nav";
 
 /** "Andijon viloyati" → "Andijon": grafik yorliqlari uchun. */
@@ -46,6 +46,23 @@ export function ScoreLegend({ t, lang }: { t: T; lang: Lang }) {
   );
 }
 
+/** Tenglik darajalari (TT): har biri qaysi qiymatdan boshlanadi. */
+export const LEVELS = [["critical", 0], ["high", 30], ["medium", 45], ["low", 60], ["very_low", 75]] as const;
+
+/** ITI qiymati beshta darajaning qaysi biriga tushganini ko'rsatadi. */
+export function Levels({ value, level, t }: { value: number; level: (typeof LEVELS)[number][0]; t: T }) {
+  return (
+    <div className="levels">
+      <strong>{t(level)}</strong>
+      <div className="levels-track" aria-hidden="true">
+        {LEVELS.map(([k, from], i) => <i key={k} title={t(k)} data-on={k === level} style={{ flexGrow: (LEVELS[i + 1]?.[1] ?? 100) - from }} />)}
+        <b style={{ left: `${value}%` }} />
+      </div>
+      <div className="levels-ends" aria-hidden="true">{LEVELS.map(([k, from]) => <span key={k} style={{ left: `${from}%` }}>{from}</span>)}<span style={{ left: "100%" }}>100</span></div>
+    </div>
+  );
+}
+
 export function Spark({ values, label }: { values: (number | null)[]; label: string }) {
   const v = values.filter((x): x is number => x != null);
   if (v.length < 2) return null;
@@ -78,6 +95,8 @@ export function Ruler({ marks, bounds, lang, t }: {
   const VH = 520;
   const y = (v: number) => 14 + ((hi - v) / (hi - lo)) * (VH - 28);
   const desc = [...sorted].reverse();
+  // Belgilar respublika o'rtachasidan ajralib, o'z joyiga suriladi: farq ko'z oldida ochiladi.
+  const avg = mean(marks.map((m) => m.value));
   const vat = spread(desc.map((m) => y(m.value)), 30, 14, VH - 14);
   return (
     <>
@@ -91,7 +110,7 @@ export function Ruler({ marks, bounds, lang, t }: {
           return (
             <L key={m.id} href={m.href} aria-label={`${m.name}: ${num(m.value, lang)}`}>
               <path d={`M${x(m.value)} ${mid}L${x(m.value)} ${side ? mid + 24 : mid - 24}L${at} ${end}`} className="leader" />
-              <circle cx={x(m.value)} cy={mid} r={8} data-tone={m.tone} className="pin" />
+              <circle cx={x(m.value)} cy={mid} r={9} data-tone={m.tone} className="pin" style={{ "--dx": `${(x(avg) - x(m.value)).toFixed(1)}px` } as CSSProperties} />
               <text x={at} y={side ? end + 18 : end - 24} textAnchor="middle" className="strong">{num(m.value, lang)}</text>
               <text x={at} y={side ? end + 36 : end - 7} textAnchor="middle">{short(m.name)}</text>
             </L>
@@ -105,7 +124,7 @@ export function Ruler({ marks, bounds, lang, t }: {
         {desc.map((m, i) => (
           <L key={m.id} href={m.href} aria-label={`${m.name}: ${num(m.value, lang)}`}>
             <path d={`M24 ${y(m.value)}L46 ${y(m.value)}L78 ${vat[i]}`} className="leader" />
-            <circle cx={24} cy={y(m.value)} r={8} data-tone={m.tone} className="pin" />
+            <circle cx={24} cy={y(m.value)} r={8} data-tone={m.tone} className="pin" style={{ "--dy": `${(y(avg) - y(m.value)).toFixed(1)}px` } as CSSProperties} />
             <text x={84} y={vat[i]! + 5} className="strong">{num(m.value, lang)}</text>
             <text x={126} y={vat[i]! + 5}>{short(m.name)}</text>
           </L>

@@ -1,3 +1,4 @@
+import { Count } from "@/components/motion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LineChart } from "@/components/line-chart";
@@ -48,7 +49,7 @@ export default async function Page(props: P) {
       <Head title={name} action={<PrintButton label={t("pdf")} />}>{t("population")}: {raw(region.population_thousand, lang)}</Head>
       <section className="section">
         <div className="hero">
-          <div><h2 style={{ fontSize: "1rem", fontWeight: 500 }}>{t("hithi")}, {year}</h2><div className="figure">{num(now.value, lang)}</div></div>
+          <div><h2>{t("hithi")}, {year}</h2><div className="figure"><Count v={now.value} lang={lang} /></div></div>
           <div className="meaning"><strong><Tier c={now.cluster} t={t} /> {t(now.cluster)}</strong><p>{t("hithiHelp")}</p></div>
         </div>
         <dl className="stats">

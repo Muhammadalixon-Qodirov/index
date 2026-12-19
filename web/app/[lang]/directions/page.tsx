@@ -19,9 +19,9 @@ export default async function Page(props: Props) {
         const v = known.length ? mean(known) : null;
         return (
           <li key={d.code}><L href={`/${lang}/directions/${d.code}`}>
-            <h2 style={{ fontSize: "1.05rem" }}>{nm(d.name, lang)}</h2>
+            <h2>{nm(d.name, lang)}</h2>
             <div><span className="big">{num(v, lang)}</span>
-              <span style={{ display: "block", height: 6, margin: ".5rem 0", background: "var(--band)" }}><i data-tone={step(v)} style={{ display: "block", height: 6, width: `${v ?? 0}%` }} /></span>
+              <span className="meter"><i data-tone={step(v)} style={{ width: `${v ?? 0}%` }} /></span>
               <small>{nm(d.pillar.name, lang)}. {d.indicators.active} {t("indicatorsIn")}{known.length < scores.data.regions.length && `. ${known.length} ${t("onlyRegions")}`}</small></div>
           </L></li>
         );

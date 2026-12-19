@@ -77,7 +77,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
               </g>
             );
           })}
-          {intervals.map((v, i) => <polygon key={v.name} points={ribbon(v)} className="ribbon" data-slot="2" data-depth={i} />)}
+          {intervals.map((v, i) => <polygon key={v.name} points={ribbon(v)} className="ribbon drawn" data-slot="2" data-depth={i} />)}
           {scale.map((v) => (
             <g key={v}>
               <line x1={pad.l} x2={width - pad.r} y1={y(v)} y2={y(v)} className="grid" />
@@ -89,7 +89,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
           ))}
           {focus != null && <line x1={x(focus)} x2={x(focus)} y1={pad.t} y2={height - pad.b} className="cross" />}
           {series.map((s, i) => (
-            <g key={s.name} data-slot={s.slot}>
+            <g key={s.name} data-slot={s.slot} className="drawn">
               <path d={path(s.values)} className="line" />
               {focus != null && s.values[focus] != null
                 ? <circle cx={x(focus)} cy={y(s.values[focus]!)} r={5} className="dot" />

@@ -9,6 +9,8 @@ const texts = {
   full: ["Hududlarning ijtimoiy tabaqalashuvi monitoringi", "Мониторинг социального расслоения регионов", "Monitoring social stratification across regions"],
   skip: ["Asosiy mazmunga o‘tish", "К основному содержанию", "Skip to content"],
   menu: ["Menyu", "Меню", "Menu"],
+  darkTheme: ["Qorong‘i ko‘rinish", "Тёмное оформление", "Dark theme"],
+  reliefHelp: ["Hudud qancha baland ko‘tarilsa, balli shuncha yuqori.", "Чем выше поднят регион, тем больше его балл.", "The higher a region rises, the higher its score."],
   language: ["Til", "Язык", "Language"],
   home: ["Umumiy", "Обзор", "Overview"],
   map: ["Xarita", "Карта", "Map"],

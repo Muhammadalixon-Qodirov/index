@@ -43,7 +43,7 @@ export function Chat({ lang, years }: { lang: Lang; years: [number, number] }) {
           <li key={x.id} ref={i === turns.length - 1 ? last : undefined}>
             <p className="question"><span className="sr">{t("yourQuestion")}: </span>{x.question}</p>
             {x.answer ? <Reply a={x.answer} lang={lang} t={t} put={put} /> : x.error
-              ? <p className="warn" role="alert">{x.error}</p> : <p className="note">{t("askWait")}</p>}
+              ? <p className="warn" role="alert">{x.error}</p> : <p className="note thinking"><i /><i /><i />{t("askWait")}</p>}
           </li>
         ))}
       </ol>
