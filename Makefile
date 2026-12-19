@@ -10,10 +10,13 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 
 export INDEX_DATABASE_URL ?= $(DB_URL)
 
-.PHONY: help db-init db-start db-stop db-reset build migrate seed compute demo quality siat-check siat-sync verify run test test-unit vet fmt
+PYTHON ?= python3
+VENV := analytics/.venv
+
+.PHONY: help db-init db-start db-stop db-reset build migrate seed compute demo quality siat-check siat-sync verify run test test-unit test-analytics analytics-setup analyze vet fmt
 
 help: ## buyruqlar ro'yxati
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
 db-init: ## lokal PostgreSQL klasterini yaratish (.pgdata, port $(PG_PORT))
 	$(PG_BIN)/initdb -D $(PG_DATA) -U index --auth=trust -E UTF8 --locale=C.UTF-8
@@ -68,6 +71,16 @@ test: ## barcha testlar (integratsion testlar lokal bazada)
 
 test-unit: ## faqat bazasiz testlar
 	go test -count=1 ./...
+
+analytics-setup: ## tahlil moduli uchun Python muhiti
+	$(PYTHON) -m venv $(VENV)
+	$(VENV)/bin/pip install -q -e "analytics[dev]"
+
+analyze: ## prognoz, anomaliya, klaster, sezgirlik, xavf zonalari va tumanlar tahlili
+	cd analytics && .venv/bin/python -m index_analytics $(ARGS)
+
+test-analytics: ## tahlil moduli testlari
+	cd analytics && .venv/bin/ruff check . --exclude .venv && .venv/bin/python -m pytest -q
 
 vet: ## statik tahlil va format tekshiruvi
 	go vet ./...
