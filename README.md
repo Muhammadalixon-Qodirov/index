@@ -1,11 +1,27 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/rasmlar/logo-qorongi.svg">
+  <img src="docs/rasmlar/logo.svg" alt="INDEX logotipi: 14 katak, 14 hudud" width="72">
+</picture>
+
 # INDEX
 
 **Hududlarning ijtimoiy tabaqalashuvini monitoring qilish va strategik tartibga solish axborot tizimi.**
+
+Ishlab turgan sayt: **<https://index.xous.uz>** (o'zbek, rus va ingliz tillarida, ro'yxatdan o'tish shart emas)
+
+[![Bosh sahifa](docs/rasmlar/bosh-sahifa.webp)](https://index.xous.uz)
 
 INDEX O'zbekistonning 14 ta hududini yagona o'lchov bilan baholaydi, hududlar orasidagi farq
 kengayayotgani yoki qisqarayotganini ko'rsatadi, har bir hudud uchun tartibga solish choralari
 bo'yicha tavsiya beradi hamda hududga tegishli yangi qaror va topshiriqlarni mas'ul rahbarga
 yetkazib, ular bilan tanishilganini nazorat qiladi.
+
+| | |
+|---|---|
+| ![Hududlar xaritasi](docs/rasmlar/xarita.webp) Hududlar xaritasi | ![Hudud sahifasi](docs/rasmlar/hudud-xorazm.webp) Hudud sahifasi |
+| ![Tengsizlik](docs/rasmlar/tengsizlik.webp) Hududlar orasidagi tengsizlik | ![Yordamchi](docs/rasmlar/yordamchi.webp) Savolga javob beruvchi yordamchi |
+
+## Tuzilishi
 
 | Qism | Texnologiya |
 |---|---|
@@ -40,6 +56,8 @@ make verify      # oraliq hisobot natijalarini bazasiz qayta hosil qilish
 Yordamchi: [`docs/yordamchi.md`](docs/yordamchi.md). Serverga o'rnatish: [`docs/deploy.md`](docs/deploy.md).
 Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`](docs/metodologiya.md).
 
+## API
+
 | Endpoint | Tavsif |
 |---|---|
 | `GET /api/v1/meta` | Xizmat holati, joriy metodologiya, ma'lumot hajmi |
@@ -59,16 +77,13 @@ Hisoblash metodologiyasi va hisobot bilan solishtirish: [`docs/metodologiya.md`]
 | `POST /api/v1/ask` | Yordamchi: oddiy tildagi savolga rasmiy natija va hujjatlar asosida javob |
 | `GET /api/v1/runs?methodology=&status=&limit=` | Hisob sikllari |
 | `GET /api/v1/runs/{id}` | Sikl holati, 10 bosqich va ko'rsatkichlari |
-
 | `POST /api/v1/runs` | Hisob siklini boshlash |
 | `POST /api/v1/runs/{id}/publish`, `/withdraw`; `GET …/signature` | Imzo bilan rasmiy e'lon qilish, qaytarib olish, imzoni tekshirish |
 | `POST /api/v1/auth/{login,logout,password}`, `GET /auth/me` | Sessiya |
 | `/api/v1/me/api-keys` | Shaxsiy API kalitlari (`X-API-Key` sarlavhasi) |
 | `/api/v1/admin/{users,orgs,audit}`, `/admin/audit/verify` | Foydalanuvchilar, tashkilotlar, audit zanjiri |
-
 | `/api/v1/quality/{rules,summary,issues,scan}` | Validatsiya qoidalari, sifat paneli, muammolar |
 | `/api/v1/ingest`, `/ingest/manual`, `/ingest/siat` | Yuklash jurnali, qo'lda kiritish, SIAT yuklovchisi |
-
 | `GET /api/v1/analytics/{sensitivity,clusters}` | Sezgirlik tahlili, K1–K4 toifalari izohi (ochiq) |
 | `GET /api/v1/analytics/{forecast,risk-zones,anomalies}` | Prognoz, xavf zonalari, anomaliyalar (yopiq qism) |
 | `GET /api/v1/analytics/compass` | Strategik kompas koeffitsiyentlari: baza, κ, τ (yopiq qism) |
