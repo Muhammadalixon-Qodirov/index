@@ -51,7 +51,7 @@ ul, ol, dl, figure { margin: 0; padding: 0; }
 .brand { display: flex; align-items: center; gap: .75rem; color: var(--ink); text-decoration: none; margin-right: auto; }
 .brand b { font-size: 1.3rem; letter-spacing: .05em; }
 .brand span { font-size: .82rem; line-height: 1.25; color: var(--ink-2); max-width: 15rem; }
-.brand svg { width: 46px; height: 46px; flex: none; padding: 7px; border-radius: 13px; background: var(--glass-strong); box-shadow: var(--shadow); }
+.brand svg { width: 46px; height: 46px; flex: none; overflow: visible; padding: 7px; border-radius: 13px; background: var(--glass-strong); box-shadow: var(--shadow); }
 .logo [data-cell="1"] { fill: light-dark(#0e2240, #f1f6fe); } .logo [data-cell="2"] { fill: light-dark(#2f6be0, #5b93f5); } .logo [data-cell="3"] { fill: light-dark(#a9c4f0, #35578f); }
 .field { display: inline-flex; flex-direction: column; gap: .3rem; font-size: .85rem; color: var(--ink-2); max-width: 100%; min-width: 0; }
 .bar .field { flex-direction: row; align-items: center; gap: .5rem; }
