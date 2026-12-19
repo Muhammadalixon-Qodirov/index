@@ -19,6 +19,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/dataset"
 )
 
 // Stats — yuklangan yozuvlar soni.
@@ -165,6 +167,10 @@ func loadSources(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
 	return nil
 }
 
+// MaxImputedShareFull — 1.1 metodologiyasida to'ldirilgan qiymatlar ulushining chegarasi.
+// TT talabi: to'ldirilgan qiymatlar ulushi 10% dan oshgan indikator hisobdan chiqariladi.
+const MaxImputedShareFull = 0.10
+
 // Tadqiqot panelidagi barcha indikatorlar SIAT varaqlaridan olingan.
 const panelSource = "siat"
 
@@ -196,22 +202,27 @@ func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error
 func loadMethodology(ctx context.Context, tx pgx.Tx, _ string, _ *Stats) error {
 	versions := []struct {
 		version, title, desc, scope string
-		current                     bool
+		maxImputed                  float64
+		approvedGoalposts           bool
 	}{
 		{"1.0", "Oraliq hisobot metodologiyasi",
-			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar.",
-			"baseline", true},
+			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar, " +
+				"hisobotda tasdiqlangan P5/P95 chegaralari, to'ldirilgan qiymatlar cheklanmaydi.",
+			"baseline", 1.0, true},
 		{"1.1", "To'liq panel",
-			"1.0 formulalari, hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida.",
-			"full", false},
+			"1.0 formulalari hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida; " +
+				"P5/P95 paneldan qayta hisoblanadi.",
+			"full", MaxImputedShareFull, false},
 	}
 	for _, v := range versions {
 		if _, err := tx.Exec(ctx, `
-			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year)
-			VALUES ($1, $2, $3, $4, 2010, 2024)
+			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year,
+				max_imputed_share, use_approved_goalposts)
+			VALUES ($1, $2, $3, $4, 2010, 2024, $5, $6)
 			ON CONFLICT (version) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
-				panel_scope = EXCLUDED.panel_scope`,
-			v.version, v.title, v.desc, v.scope); err != nil {
+				panel_scope = EXCLUDED.panel_scope, max_imputed_share = EXCLUDED.max_imputed_share,
+				use_approved_goalposts = EXCLUDED.use_approved_goalposts`,
+			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts); err != nil {
 			return err
 		}
 	}
@@ -326,33 +337,9 @@ func loadGoalposts(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error 
 	return nil
 }
 
-type localized struct {
-	UZ string `json:"uz"`
-	RU string `json:"ru"`
-	EN string `json:"en"`
-}
-
-type compassFile struct {
-	Version     string               `json:"version"`
-	Source      string               `json:"source"`
-	Instruments []string             `json:"instruments"`
-	BaseMatrix  map[string][]float64 `json:"base_matrix"`
-	Clusters    []struct {
-		Code     string    `json:"code"`
-		MinHITHI *float64  `json:"min_hithi"`
-		Name     localized `json:"name"`
-	} `json:"clusters"`
-	RefYear    int                  `json:"cluster_reference_year"`
-	Kappa      map[string][]float64 `json:"kappa"`
-	KappaNotes map[string]string    `json:"kappa_notes"`
-	Tau        map[string][]float64 `json:"tau"`
-	TrendRule  string               `json:"trend_rule"`
-	Expert     map[string][]float64 `json:"states_expert_mix"`
-}
-
 func loadCompass(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
-	var c compassFile
-	if err := readJSON(filepath.Join(dir, "strategy", "compass_v1.json"), &c); err != nil {
+	c, err := dataset.ReadCompassFile(filepath.Join(dir, "strategy", "compass_v1.json"))
+	if err != nil {
 		return err
 	}
 	if len(c.Instruments) != 4 {
@@ -372,10 +359,16 @@ func loadCompass(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
 		return err
 	}
 	if _, err := tx.Exec(ctx, `
-		INSERT INTO cfg.compass (version, source, ref_year, trend_rule, notes, is_current)
-		VALUES ($1, $2, $3, $4, $5, NOT EXISTS (SELECT 1 FROM cfg.compass WHERE is_current))`,
-		c.Version, c.Source, c.RefYear, c.TrendRule, notes); err != nil {
+		INSERT INTO cfg.compass (version, source, ref_year, trend_rule, trend_threshold, notes, is_current)
+		VALUES ($1, $2, $3, $4, $5, $6, NOT EXISTS (SELECT 1 FROM cfg.compass WHERE is_current))`,
+		c.Version, c.Source, c.RefYear, c.TrendRule, c.TrendThreshold, notes); err != nil {
 		return err
+	}
+	for region, o := range c.TrendOverrides {
+		if _, err := tx.Exec(ctx, `INSERT INTO cfg.trend_override VALUES ($1, $2, $3, $4)`,
+			c.Version, atoi(region), o.Trend, o.Reason); err != nil {
+			return fmt.Errorf("trend tuzatishi %s: %w", region, err)
+		}
 	}
 	for d, shares := range c.BaseMatrix {
 		if err := check4(d, shares); err != nil {

@@ -1,0 +1,224 @@
+package calc
+
+import (
+	"context"
+	"fmt"
+	"math"
+
+	"github.com/jackc/pgx/v5"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/engine"
+)
+
+type methodology struct {
+	Version           string
+	Scope             string
+	FirstYear         int
+	LastYear          int
+	Epsilon           float64
+	MaxImputedShare   float64
+	ApprovedGoalposts bool
+}
+
+// loadInput hisob kirishini bitta REPEATABLE READ tranzaksiyasida o'qiydi — sikl davomida
+// boshqa foydalanuvchi kiritgan o'zgarishlar kirishga aralashmaydi.
+func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersion string) (*engine.Input, error) {
+	var m methodology
+	err := tx.QueryRow(ctx, `
+		SELECT version, panel_scope::text, first_year, last_year, epsilon, max_imputed_share, use_approved_goalposts
+		FROM ref.methodology_version WHERE version = $1`, methodologyVersion).
+		Scan(&m.Version, &m.Scope, &m.FirstYear, &m.LastYear, &m.Epsilon, &m.MaxImputedShare, &m.ApprovedGoalposts)
+	if err != nil {
+		return nil, fmt.Errorf("metodologiya %s: %w", methodologyVersion, err)
+	}
+	in := &engine.Input{
+		Methodology:     m.Version,
+		Epsilon:         m.Epsilon,
+		MaxImputedShare: m.MaxImputedShare,
+		ITI:             engine.DefaultITI(),
+	}
+	for y := m.FirstYear; y <= m.LastYear; y++ {
+		in.Years = append(in.Years, y)
+	}
+
+	regionIdx := map[int]int{}
+	rows, err := tx.Query(ctx, `SELECT soato, population_thousand::float8 FROM ref.region ORDER BY sort`)
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var soato int
+		var pop *float64
+		if err := rows.Scan(&soato, &pop); err != nil {
+			return nil, err
+		}
+		if pop == nil {
+			return nil, fmt.Errorf("hudud %d: aholi soni kiritilmagan (Williamson indeksi uchun zarur)", soato)
+		}
+		regionIdx[soato] = len(in.Regions)
+		in.Regions = append(in.Regions, soato)
+		in.Population = append(in.Population, *pop)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	rows, err = tx.Query(ctx, `SELECT code FROM ref.direction ORDER BY sort`)
+	if err != nil {
+		return nil, err
+	}
+	if in.Directions, err = pgx.CollectRows(rows, pgx.RowTo[string]); err != nil {
+		return nil, err
+	}
+
+	pos := map[string]int{}
+	rows, err = tx.Query(ctx, `
+		SELECT i.code, i.direction, i.orientation::text, i.optimum
+		FROM ref.indicator i JOIN ref.direction d ON d.code = i.direction
+		WHERE i.status = 'active' ORDER BY d.sort, i.ordinal`)
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var code, dir, orient string
+		var opt *float64
+		if err := rows.Scan(&code, &dir, &orient, &opt); err != nil {
+			return nil, err
+		}
+		ind := engine.Indicator{Code: code, Direction: dir, Orientation: engine.Orientation(orient[0]), Optimum: math.NaN()}
+		if opt != nil {
+			ind.Optimum = *opt
+		}
+		ind.Values = make([][]float64, len(in.Regions))
+		for r := range ind.Values {
+			ind.Values[r] = make([]float64, len(in.Years))
+			for y := range ind.Values[r] {
+				ind.Values[r][y] = math.NaN()
+			}
+		}
+		pos[code] = len(in.Indicators)
+		in.Indicators = append(in.Indicators, ind)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	rows, err = tx.Query(ctx, `
+		SELECT indicator, region, year, value FROM obs.observation
+		WHERE year BETWEEN $1 AND $2 AND ($3 = 'full' OR in_baseline OR origin = 'manual')`,
+		m.FirstYear, m.LastYear, m.Scope)
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var code string
+		var region, year int
+		var v float64
+		if err := rows.Scan(&code, &region, &year, &v); err != nil {
+			return nil, err
+		}
+		k, ok := pos[code]
+		if !ok {
+			continue // faol bo'lmagan indikator
+		}
+		in.Indicators[k].Values[regionIdx[region]][year-m.FirstYear] = v
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	if m.ApprovedGoalposts {
+		in.Goalposts = map[string]engine.Goalpost{}
+		rows, err = tx.Query(ctx, `
+			SELECT indicator, p5, p95 FROM cfg.goalpost WHERE methodology = $1 AND status = 'approved'`, m.Version)
+		if err != nil {
+			return nil, err
+		}
+		for rows.Next() {
+			var code string
+			var g engine.Goalpost
+			if err := rows.Scan(&code, &g.P5, &g.P95); err != nil {
+				return nil, err
+			}
+			in.Goalposts[code] = g
+		}
+		if err := rows.Err(); err != nil {
+			return nil, err
+		}
+	}
+
+	in.Compass, err = loadCompass(ctx, tx, compassVersion)
+	return in, err
+}
+
+func loadCompass(ctx context.Context, tx pgx.Tx, version string) (engine.Compass, error) {
+	c := engine.Compass{
+		Base: map[string]engine.Vec4{}, Kappa: map[string]engine.Vec4{}, Tau: map[string]engine.Vec4{},
+		TrendOverrides: map[int]engine.TrendOverride{},
+	}
+	if err := tx.QueryRow(ctx, `SELECT ref_year, trend_threshold FROM cfg.compass WHERE version = $1`, version).
+		Scan(&c.RefYear, &c.TrendThreshold); err != nil {
+		return c, fmt.Errorf("kompas %s: %w", version, err)
+	}
+	idx := map[string]int{"D": 0, "B": 1, "N": 2, "I": 3}
+	fill := func(sql string, into map[string]engine.Vec4) error {
+		rows, err := tx.Query(ctx, sql, version)
+		if err != nil {
+			return err
+		}
+		for rows.Next() {
+			var key, ins string
+			var v float64
+			if err := rows.Scan(&key, &ins, &v); err != nil {
+				return err
+			}
+			vec := into[key]
+			vec[idx[ins]] = v
+			into[key] = vec
+		}
+		return rows.Err()
+	}
+	if err := fill(`SELECT direction, instrument::text, share::float8 FROM cfg.dbni_base WHERE compass = $1`, c.Base); err != nil {
+		return c, err
+	}
+	if err := fill(`SELECT cluster, instrument::text, kappa::float8 FROM cfg.cluster_coef WHERE compass = $1`, c.Kappa); err != nil {
+		return c, err
+	}
+	if err := fill(`SELECT trend, instrument::text, tau::float8 FROM cfg.trend_coef WHERE compass = $1`, c.Tau); err != nil {
+		return c, err
+	}
+
+	rows, err := tx.Query(ctx, `SELECT code, min_hithi FROM cfg.cluster WHERE compass = $1 ORDER BY sort`, version)
+	if err != nil {
+		return c, err
+	}
+	for rows.Next() {
+		var code string
+		var min *float64
+		if err := rows.Scan(&code, &min); err != nil {
+			return c, err
+		}
+		cl := engine.Cluster{Code: code, Min: math.NaN()}
+		if min != nil {
+			cl.Min = *min
+		}
+		c.Clusters = append(c.Clusters, cl)
+	}
+	if err := rows.Err(); err != nil {
+		return c, err
+	}
+
+	rows, err = tx.Query(ctx, `SELECT region, trend, reason FROM cfg.trend_override WHERE compass = $1`, version)
+	if err != nil {
+		return c, err
+	}
+	for rows.Next() {
+		var region int
+		var o engine.TrendOverride
+		if err := rows.Scan(&region, &o.Trend, &o.Reason); err != nil {
+			return c, err
+		}
+		c.TrendOverrides[region] = o
+	}
+	return c, rows.Err()
+}

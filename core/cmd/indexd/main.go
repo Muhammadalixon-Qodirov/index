@@ -3,6 +3,8 @@
 //	indexd migrate          sxema migratsiyalarini qo'llash
 //	indexd seed [-data DIR] boshlang'ich ma'lumot paketini yuklash
 //	indexd serve            HTTP API ni ishga tushirish
+//	indexd compute          hisob siklini bajarish
+//	indexd verify           oraliq hisobotni bazasiz qayta hosil qilish
 //	indexd version
 package main
 
@@ -18,12 +20,16 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
 	"github.com/Muhammadalixon-Qodirov/index/db"
 )
+
+// commands — bazaga ulanishni talab qilmaydigan buyruqlar.
+var commands = map[string]func(args []string) error{}
 
 // version build paytida -ldflags "-X main.version=..." bilan beriladi.
 var version = "dev"
@@ -39,6 +45,9 @@ func run(args []string) error {
 	if len(args) == 0 {
 		usage()
 		return errors.New("buyruq ko'rsatilmagan")
+	}
+	if fn, ok := commands[args[0]]; ok {
+		return fn(args[1:])
 	}
 	cfg, err := config.Load()
 	if err != nil {
@@ -61,6 +70,14 @@ func run(args []string) error {
 			return err
 		}
 		return cmdSeed(ctx, cfg, log, *dir)
+	case "compute":
+		fs := flag.NewFlagSet("compute", flag.ContinueOnError)
+		m := fs.String("methodology", "", "metodologiya versiyasi (standart — joriy)")
+		c := fs.String("compass", "", "kompas versiyasi (standart — joriy)")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return cmdCompute(ctx, cfg, log, *m, *c)
 	case "serve":
 		fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 		migrate := fs.Bool("migrate", false, "ishga tushishdan oldin migratsiyalarni qo'llash")
@@ -114,6 +131,24 @@ func cmdSeed(ctx context.Context, cfg config.Config, log *slog.Logger, dir strin
 	return nil
 }
 
+func cmdCompute(ctx context.Context, cfg config.Config, log *slog.Logger, methodology, compass string) error {
+	pool, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	id, err := calc.NewRunner(pool, log).Run(ctx, calc.Request{Methodology: methodology, Compass: compass})
+	if err != nil {
+		return fmt.Errorf("sikl %d: %w", id, err)
+	}
+	var summary string
+	if err := pool.QueryRow(ctx, `SELECT summary::text FROM calc.run WHERE id = $1`, id).Scan(&summary); err != nil {
+		return err
+	}
+	fmt.Printf("sikl %d bajarildi: %s\n", id, summary)
+	return nil
+}
+
 func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	pool, err := store.Open(ctx, cfg.DatabaseURL)
 	if err != nil {
@@ -162,6 +197,9 @@ buyruqlar:
   migrate              sxema migratsiyalarini qo'llash
   seed [-data DIR]     boshlang'ich ma'lumot paketini yuklash
   serve [-migrate]     HTTP API ni ishga tushirish
+  compute [-methodology V]  hisob siklini bajarish va natijani saqlash
+  verify [-data DIR] [-scope baseline|full]
+                       oraliq hisobot natijalarini bazasiz qayta hosil qilish
   version              versiyani chiqarish
 
 muhit o'zgaruvchilari: INDEX_DATABASE_URL, INDEX_HTTP_ADDR, INDEX_DATA_DIR,

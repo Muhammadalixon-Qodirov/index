@@ -1,64 +1,290 @@
 {
   "version": "1.0",
   "source": "Oraliq hisobot AL-9124104362, 2.3-paragraf (2.3.3–2.3.5-jadvallar)",
-  "instruments": ["D", "B", "N", "I"],
+  "instruments": [
+    "D",
+    "B",
+    "N",
+    "I"
+  ],
   "instrument_names": {
-    "D": {"uz": "Direktiv", "ru": "Директивные", "en": "Directive"},
-    "B": {"uz": "Bilvosita", "ru": "Косвенные", "en": "Indirect"},
-    "N": {"uz": "Normativ", "ru": "Нормативные", "en": "Normative"},
-    "I": {"uz": "Indikativ", "ru": "Индикативные", "en": "Indicative"}
+    "D": {
+      "uz": "Direktiv",
+      "ru": "Директивные",
+      "en": "Directive"
+    },
+    "B": {
+      "uz": "Bilvosita",
+      "ru": "Косвенные",
+      "en": "Indirect"
+    },
+    "N": {
+      "uz": "Normativ",
+      "ru": "Нормативные",
+      "en": "Normative"
+    },
+    "I": {
+      "uz": "Indikativ",
+      "ru": "Индикативные",
+      "en": "Indicative"
+    }
   },
   "profiles": {
-    "distributive": ["DM", "KM"],
-    "guarantee": ["TI", "AS", "MB", "EK", "XJ"],
-    "investment": ["UJ", "HI", "RI"],
-    "institutional": ["IS", "AM"]
+    "distributive": [
+      "DM",
+      "KM"
+    ],
+    "guarantee": [
+      "TI",
+      "AS",
+      "MB",
+      "EK",
+      "XJ"
+    ],
+    "investment": [
+      "UJ",
+      "HI",
+      "RI"
+    ],
+    "institutional": [
+      "IS",
+      "AM"
+    ]
   },
   "base_matrix": {
-    "DM": [0.50, 0.20, 0.20, 0.10],
-    "KM": [0.60, 0.10, 0.25, 0.05],
-    "TI": [0.10, 0.25, 0.55, 0.10],
-    "AS": [0.10, 0.30, 0.50, 0.10],
-    "MB": [0.15, 0.30, 0.45, 0.10],
-    "UJ": [0.15, 0.55, 0.20, 0.10],
-    "HI": [0.05, 0.65, 0.20, 0.10],
-    "RI": [0.05, 0.45, 0.20, 0.30],
-    "IS": [0.05, 0.10, 0.30, 0.55],
-    "EK": [0.05, 0.20, 0.40, 0.35],
-    "AM": [0.10, 0.20, 0.30, 0.40],
-    "XJ": [0.20, 0.05, 0.65, 0.10]
+    "DM": [
+      0.5,
+      0.2,
+      0.2,
+      0.1
+    ],
+    "KM": [
+      0.6,
+      0.1,
+      0.25,
+      0.05
+    ],
+    "TI": [
+      0.1,
+      0.25,
+      0.55,
+      0.1
+    ],
+    "AS": [
+      0.1,
+      0.3,
+      0.5,
+      0.1
+    ],
+    "MB": [
+      0.15,
+      0.3,
+      0.45,
+      0.1
+    ],
+    "UJ": [
+      0.15,
+      0.55,
+      0.2,
+      0.1
+    ],
+    "HI": [
+      0.05,
+      0.65,
+      0.2,
+      0.1
+    ],
+    "RI": [
+      0.05,
+      0.45,
+      0.2,
+      0.3
+    ],
+    "IS": [
+      0.05,
+      0.1,
+      0.3,
+      0.55
+    ],
+    "EK": [
+      0.05,
+      0.2,
+      0.4,
+      0.35
+    ],
+    "AM": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "XJ": [
+      0.2,
+      0.05,
+      0.65,
+      0.1
+    ]
   },
   "clusters": [
-    {"code": "K1", "min_hithi": 54.13, "name": {"uz": "Yetakchi", "ru": "Лидеры", "en": "Leading"}},
-    {"code": "K2", "min_hithi": 49.06, "name": {"uz": "Yuqori-o'rta", "ru": "Выше среднего", "en": "Upper-middle"}},
-    {"code": "K3", "min_hithi": 43.51, "name": {"uz": "Past-o'rta", "ru": "Ниже среднего", "en": "Lower-middle"}},
-    {"code": "K4", "min_hithi": null, "name": {"uz": "Strategik diqqat", "ru": "Зона стратегического внимания", "en": "Strategic attention"}}
+    {
+      "code": "K1",
+      "min_hithi": 54.13,
+      "name": {
+        "uz": "Yetakchi",
+        "ru": "Лидеры",
+        "en": "Leading"
+      }
+    },
+    {
+      "code": "K2",
+      "min_hithi": 49.06,
+      "name": {
+        "uz": "Yuqori-o'rta",
+        "ru": "Выше среднего",
+        "en": "Upper-middle"
+      }
+    },
+    {
+      "code": "K3",
+      "min_hithi": 43.51,
+      "name": {
+        "uz": "Past-o'rta",
+        "ru": "Ниже среднего",
+        "en": "Lower-middle"
+      }
+    },
+    {
+      "code": "K4",
+      "min_hithi": null,
+      "name": {
+        "uz": "Strategik diqqat",
+        "ru": "Зона стратегического внимания",
+        "en": "Strategic attention"
+      }
+    }
   ],
   "cluster_reference_year": 2024,
   "kappa": {
-    "K1": [0.4, 0.8, 1.0, 1.6],
-    "K2": [0.7, 1.0, 1.2, 1.1],
-    "K3": [1.3, 1.3, 1.0, 0.6],
-    "K4": [2.0, 1.3, 0.8, 0.3]
+    "K1": [
+      0.4,
+      0.8,
+      1.0,
+      1.6
+    ],
+    "K2": [
+      0.7,
+      1.0,
+      1.2,
+      1.1
+    ],
+    "K3": [
+      1.3,
+      1.3,
+      1.0,
+      0.6
+    ],
+    "K4": [
+      2.0,
+      1.3,
+      0.8,
+      0.3
+    ]
   },
   "kappa_notes": {
     "K3": "Manba jadvalida bitta katak tushib qolgan (yig'indi 4,2). Bilvosita koeffitsiyenti 1,3 deb tiklandi: K2→K4 monotonligi va matndagi 'direktiv va bilvosita kombinatsiyasi' tavsifi asosida. Metodolog tasdiqlashi kerak."
   },
   "tau": {
-    "T+": [1.0, 1.0, 1.0, 1.0],
-    "T-": [1.3, 1.1, 1.0, 0.7]
+    "T+": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "T-": [
+      1.3,
+      1.1,
+      1.0,
+      0.7
+    ]
   },
-  "trend_rule": "HITHI ning tahlil davridagi o'rtacha yillik o'sish sur'ati > 0 bo'lsa T+, aks holda T-",
+  "trend_rule": "HITHI ning bazaviy yildan klaster yiligacha o'rtacha yillik o'sish sur'ati (CAGR) trend_threshold dan katta bo'lsa T+, aks holda T-",
   "states_expert_mix": {
-    "K1+T+": [5, 15, 30, 50],
-    "K2+T+": [10, 30, 40, 20],
-    "K3+T+": [20, 40, 30, 10],
-    "K3+T-": [35, 40, 20, 5],
-    "K4+T+": [50, 30, 15, 5],
-    "K4+T-": [60, 25, 12, 3]
+    "K1+T+": [
+      5,
+      15,
+      30,
+      50
+    ],
+    "K2+T+": [
+      10,
+      30,
+      40,
+      20
+    ],
+    "K3+T+": [
+      20,
+      40,
+      30,
+      10
+    ],
+    "K3+T-": [
+      35,
+      40,
+      20,
+      5
+    ],
+    "K4+T+": [
+      50,
+      30,
+      15,
+      5
+    ],
+    "K4+T-": [
+      60,
+      25,
+      12,
+      3
+    ]
   },
-  "control_example": {
-    "region": 1724, "direction": "DM", "cluster": "K4", "trend": "T+",
-    "expected_shares": [0.69, 0.18, 0.11, 0.02]
-  }
+  "trend_threshold": 0.0,
+  "trend_overrides": {
+    "1735": {
+      "trend": "T-",
+      "reason": "Ekspert bahosi (hisobot, 2.3.5-jadval): Orol dengizi ekologik inqirozi bilan bog'liq uzoq muddatli tushkunlik"
+    },
+    "1712": {
+      "trend": "T-",
+      "reason": "Ekspert bahosi (hisobot, 2.3.5-jadval): qishloq xo'jaligi sektorining zaiflashuvi"
+    },
+    "1733": {
+      "trend": "T-",
+      "reason": "Ekspert bahosi (hisobot, 2.3.5-jadval): suv resurslari taqchilligi va infratuzilmaviy cheklovlar"
+    }
+  },
+  "control_examples": [
+    {
+      "region": 1724,
+      "direction": "DM",
+      "cluster": "K4",
+      "trend": "T+",
+      "expected_shares": [
+        0.69,
+        0.18,
+        0.11,
+        0.02
+      ]
+    },
+    {
+      "region": 1726,
+      "direction": "IS",
+      "cluster": "K1",
+      "trend": "T+",
+      "expected_shares": [
+        0.02,
+        0.06,
+        0.23,
+        0.69
+      ]
+    }
+  ]
 }
