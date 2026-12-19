@@ -62,11 +62,11 @@ TT da indikatorlar soni 181 ta deb belgilangan, shuning uchun yangi qatorlar ind
 bazaga yuklanmaydi. Ular indeksdagi bo'shliqlarni ko'rsatadi: MB da ishsizlik va bandlik darajasi, RI da
 internet va mobil aloqa qamrovi yo'q. Indikatorlar ro'yxati qayta ko'rilsa, birinchi nomzodlar shular.
 
-**Gender portali.** gender.stat.uz dagi 280 to'plamdan 109 tasi (hududiy bo'lishi mumkin bo'lganlari va
-aholi bo'limi) yuklab tekshirildi. 65 tasida hudud kesimi bor, ularning aksariyati SIAT da ham mavjud.
-Farqli joyda portal eskiroq: aholi soni qatori ro'yxatga olishdan oldingi qiymatlarda qolgan va panelning
-eski qiymatlari bilan bir xil. Shu sababli asosiy manba — SIAT; portaldan faqat SIAT da hududlar bo'yicha
-topilmagan boshqaruvdagi ayollar ulushi olindi.
+**Gender portali.** gender.stat.uz katalogidagi 280 to'plamning 114 tasi yuklab tekshirildi, 79 tasida
+hudud kesimi bor. Mos ko'rsatkichlarning aksariyati SIAT da ham mavjud va u yerda yangiroq: portaldagi
+aholi soni qatori ro'yxatga olishdan oldingi qiymatlarda qolgan va panelning eski qiymatlari bilan bir
+xil. Shu sababli asosiy manba — SIAT. Portaldan bitta qator olindi: boshqaruv xodimlari tarkibida
+ayollar ulushi (839). SIAT dagi 3819 boshqa ko'rsatkich — korxona rahbarlari orasida ayollar ulushi.
 
 ## Ma'lumot sifati bo'yicha topilmalar
 
