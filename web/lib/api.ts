@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { Name } from "./i18n.ts";
+import type { RegionDoc } from "./legal.ts";
 
 export const BASE = process.env.INDEX_API_URL ?? "http://localhost:8080";
 
@@ -90,6 +91,8 @@ export const api = {
   hithi: () => get<Result<{ soato: number; series: HithiPoint[] }[]>>("/results/hithi"),
   iti: () => get<Result<ItiYear[]>>("/results/iti"),
   scores: (year: number) => get<Result<Scores>>(`/results/directions?year=${year}`),
+  regionDocs: (soato: number) => get<RegionDoc[]>(`/regions/${soato}/documents`),
+  executors: () => get<{ code: string; kind: string; region: number | null; name: Name }[]>("/executors"),
   region: (soato: number) => get<Result<RegionResult>>(`/results/regions/${soato}`),
   convergence: () => get<Result<Convergence[]>>("/results/convergence"),
   indicatorResult: (code: string) => get<Result<IndicatorResult>>(`/results/indicators/${code}`),

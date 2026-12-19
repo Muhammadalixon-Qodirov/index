@@ -205,7 +205,7 @@ export function translator(lang: Lang): T {
 /** Reyestrdagi nom; tarjimasi bo'lmasa — o'zbekchasi. */
 export function nm(name: Name, lang: Lang): string {
   const own = name[lang];
-  return own && lang !== "uz" ? own : apostrophes(name.uz ?? "");
+  return own && lang !== "uz" && own !== name.uz ? own : apostrophes(name.uz ?? "");
 }
 
 /** O'zbek lotin yozuvidagi tutuq belgilarini to'g'ri ko'rinishga keltiradi. */

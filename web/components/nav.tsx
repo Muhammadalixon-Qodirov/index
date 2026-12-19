@@ -37,13 +37,13 @@ export function Nav({ lang }: { lang: Lang }) {
 }
 
 /** Kabinet menyusi: joriy bo'lim belgilanadi, kichik ekranda yotiq suriladi. */
-export function SideNav({ label, groups }: { label: string; groups: { title: string; items: { href: string; name: string }[] }[] }) {
+export function SideNav({ label, groups }: { label: string; groups: { title: string; items: { href: string; name: string; count?: number }[] }[] }) {
   const path = usePathname();
   return (
     <nav className="side" aria-label={label}>
       {groups.map((g) => g.items.length > 0 && (
         <div key={g.title || "_"}>{g.title && <h2>{g.title}</h2>}
-          <ul>{g.items.map((i) => <li key={i.href}><Link href={i.href} aria-current={path === i.href ? "page" : undefined}>{i.name}</Link></li>)}</ul></div>
+          <ul>{g.items.map((i) => <li key={i.href}><Link href={i.href} aria-current={path === i.href ? "page" : undefined}>{i.name}{i.count ? <span className="count">{i.count}</span> : null}</Link></li>)}</ul></div>
       ))}
     </nav>
   );

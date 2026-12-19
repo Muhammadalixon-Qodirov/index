@@ -5,13 +5,15 @@ import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { api, ApiError, BASE, optional, type Run } from "./api.ts";
 import { cabinetText, type C, type CKey } from "./cabinet-text.ts";
-import { isLang, translator, type Lang, type T } from "./i18n.ts";
+import { isLang, translator, type Lang, type Name, type T } from "./i18n.ts";
+import type { Doc, DocStatus, Position, Task } from "./legal.ts";
 import type { Props } from "./page.ts";
 
 export type Role = "researcher" | "agency" | "regional" | "operator" | "methodologist" | "admin";
 export const ROLES: Role[] = ["researcher", "agency", "regional", "operator", "methodologist", "admin"];
 export type Perm = "api_keys" | "runs.internal" | "runs.create" | "runs.publish" | "users.manage" | "audit.read" | "data.enter"
-  | "quality.read" | "analytics.read" | "goalposts.propose" | "goalposts.approve";
+  | "quality.read" | "analytics.read" | "goalposts.propose" | "goalposts.approve"
+  | "assignments.ack" | "assignments.manage";
 export interface Me { id: number; login: string; full_name: string; role: Role; region?: number; permissions: Perm[] }
 
 /** Yopiq so'rov: faqat sessiya cookie'si uzatiladi, javob hech qayerda saqlanmaydi. */
@@ -104,5 +106,16 @@ export interface Goalpost {
   proposed_by: number | null; proposer: string | null; proposed_at: string; decider: string | null; decided_at: string | null; decision_note: string | null;
 }
 export interface User { id: number; login: string; full_name: string; role: Role; region: number | null; org_id: number | null; active: boolean; locked: boolean; last_login_at: string | null }
-export interface Org { id: number; name: string; kind: string; region: number | null; users: number }
+export interface Org { id: number; name: string; kind: string; region: number | null; executor: string | null; users: number }
 export interface AuditEvent { id: number; at: string; actor: { login: string | null; role: string | null } | null; action: string; object_type: string; object_id: string | null; ip: string | null; details: unknown }
+
+export interface Assignment extends Task { own: boolean; document: Doc & { sent_at: string }; acked_at: string | null }
+export interface AssignmentDoc extends Doc { sent_at: string; opened_at: string | null; acked_at: string | null; signed: boolean; total_tasks: number; positions: Position[]; tasks: Task[] }
+export interface Notices { unread: number; items: { id: number; kind: "new" | "changed" | "unread" | "due"; document: number; number: string; title: string; clause: string | null; deadline: string | null; created_at: string; read: boolean }[] }
+export interface DocRow extends Doc { status: DocStatus; note: string | null; decided_at: string | null; tasks: number; directions: string[]; recipients: number; acked: number }
+export interface ReviewDoc extends Doc {
+  status: DocStatus; note: string | null; checked_at: string; sent_at: string | null; decider: string | null; total_tasks: number; positions: Position[]; tasks: Task[];
+  control: { user: string; role: Role; org: string | null; region: number | null; tasks: number; own: number; opened_at: string | null; acked_at: string | null; signed: boolean }[];
+}
+export interface DocState { running: boolean; last: { finished_at: string; announced: number; added: number; changed: number; waiting: number; failed: number; error?: string } | null }
+export interface ExecutorRow { code: string; kind: string; region: number | null; name: Name }

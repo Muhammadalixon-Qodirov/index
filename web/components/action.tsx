@@ -24,12 +24,19 @@ function collect(form: HTMLFormElement, onlyChanged?: boolean): Record<string, u
   const body: Record<string, unknown> = {};
   for (const el of Array.from(form.elements)) {
     if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) || !el.name) continue;
+    const value = el.type === "number" || el.dataset.type === "number" ? Number(el.value) : el.value;
+    // data-list: shu nomdagi belgilangan qiymatlar massivga yig'iladi.
+    if (el.dataset.list !== undefined) {
+      const items = (body[el.name] ??= []) as unknown[];
+      if (el.value !== "" && (!(el instanceof HTMLInputElement) || el.type !== "checkbox" || el.checked)) items.push(value);
+      continue;
+    }
     if (el instanceof HTMLInputElement && el.type === "checkbox") {
       if (!onlyChanged || String(el.checked) !== el.dataset.initial) body[el.name] = el.checked;
       continue;
     }
     if (el.value === "" || (onlyChanged && el.value === el.dataset.initial)) continue;
-    body[el.name] = el.type === "number" || el.dataset.type === "number" ? Number(el.value) : el.value;
+    body[el.name] = value;
   }
   return body;
 }
