@@ -1,0 +1,494 @@
+// Package seed data/ katalogidagi boshlang'ich ma'lumot paketini bazaga yuklaydi.
+//
+// Yuklash bitta tranzaksiyada bajariladi va qayta ishga tushirilsa natija o'zgarmaydi:
+// reyestrlar yangilanadi (upsert), manbadan kelgan kuzatuvlar to'liq almashtiriladi,
+// operator qo'lda kiritgan qiymatlar (origin = 'manual') saqlanib qoladi.
+package seed
+
+import (
+	"context"
+	"encoding/csv"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// Stats — yuklangan yozuvlar soni.
+type Stats struct {
+	Regions, Directions, Indicators, Sources int
+	Observations, Goalposts, CompassCells    int
+}
+
+// Load dir katalogidan paketni o'qiydi va bazaga yozadi.
+func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
+	var st Stats
+	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
+		steps := []struct {
+			name string
+			fn   func(context.Context, pgx.Tx, string, *Stats) error
+		}{
+			{"hududlar", loadRegions},
+			{"yo'nalishlar", loadDirections},
+			{"manbalar", loadSources},
+			{"indikatorlar", loadIndicators},
+			{"metodologiya", loadMethodology},
+			{"kuzatuvlar", loadObservations},
+			{"chegara qiymatlari", loadGoalposts},
+			{"strategik kompas", loadCompass},
+		}
+		for _, s := range steps {
+			if err := s.fn(ctx, tx, dir, &st); err != nil {
+				return fmt.Errorf("%s: %w", s.name, err)
+			}
+		}
+		return nil
+	})
+	return st, err
+}
+
+func loadRegions(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "regions.csv"))
+	if err != nil {
+		return err
+	}
+	geoms, err := readGeometries(filepath.Join(dir, "geo", "regions.geojson"))
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		soato, err := strconv.Atoi(r["soato"])
+		if err != nil {
+			return fmt.Errorf("soato %q: %w", r["soato"], err)
+		}
+		geom, ok := geoms[soato]
+		if !ok {
+			return fmt.Errorf("%d uchun chegara topilmadi", soato)
+		}
+		_, err = tx.Exec(ctx, `
+			INSERT INTO ref.region (soato, iso, slug, name_uz, name_ru, name_en, population_thousand, sort, geometry)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+			ON CONFLICT (soato) DO UPDATE SET
+				iso = EXCLUDED.iso, slug = EXCLUDED.slug, name_uz = EXCLUDED.name_uz,
+				name_ru = EXCLUDED.name_ru, name_en = EXCLUDED.name_en,
+				population_thousand = EXCLUDED.population_thousand, sort = EXCLUDED.sort,
+				geometry = EXCLUDED.geometry, updated_at = now()`,
+			soato, r["iso"], r["slug"], r["name_uz"], r["name_ru"], r["name_en"],
+			nullFloat(r["population_2024_thousand"]), atoi(r["sort"]), geom)
+		if err != nil {
+			return err
+		}
+		st.Regions++
+	}
+	return nil
+}
+
+func readGeometries(path string) (map[int]json.RawMessage, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var fc struct {
+		Features []struct {
+			ID       int             `json:"id"`
+			Geometry json.RawMessage `json:"geometry"`
+		} `json:"features"`
+	}
+	if err := json.Unmarshal(raw, &fc); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	out := make(map[int]json.RawMessage, len(fc.Features))
+	for _, f := range fc.Features {
+		out[f.ID] = f.Geometry
+	}
+	return out, nil
+}
+
+func loadDirections(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	pillars, err := readCSV(filepath.Join(dir, "pillars.csv"))
+	if err != nil {
+		return err
+	}
+	for _, p := range pillars {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.pillar (code, sort, name_uz, name_ru, name_en) VALUES ($1, $2, $3, $4, $5)
+			ON CONFLICT (code) DO UPDATE SET sort = EXCLUDED.sort, name_uz = EXCLUDED.name_uz,
+				name_ru = EXCLUDED.name_ru, name_en = EXCLUDED.name_en`,
+			p["code"], atoi(p["sort"]), p["name_uz"], p["name_ru"], p["name_en"]); err != nil {
+			return err
+		}
+	}
+	dirs, err := readCSV(filepath.Join(dir, "directions.csv"))
+	if err != nil {
+		return err
+	}
+	for _, d := range dirs {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.direction (code, sort, name_uz, name_ru, name_en, pillar, color)
+			VALUES ($1, $2, $3, $4, $5, $6, $7)
+			ON CONFLICT (code) DO UPDATE SET sort = EXCLUDED.sort, name_uz = EXCLUDED.name_uz,
+				name_ru = EXCLUDED.name_ru, name_en = EXCLUDED.name_en, pillar = EXCLUDED.pillar,
+				color = EXCLUDED.color, updated_at = now()`,
+			d["code"], atoi(d["sort"]), d["name_uz"], d["name_ru"], d["name_en"], d["pillar"], d["color"]); err != nil {
+			return err
+		}
+		st.Directions++
+	}
+	return nil
+}
+
+func loadSources(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "sources.csv"))
+	if err != nil {
+		return err
+	}
+	for _, s := range rows {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.data_source (code, name_uz, url, provides, access, mode, in_index, note)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+			ON CONFLICT (code) DO UPDATE SET name_uz = EXCLUDED.name_uz, url = EXCLUDED.url,
+				provides = EXCLUDED.provides, access = EXCLUDED.access, mode = EXCLUDED.mode,
+				in_index = EXCLUDED.in_index, note = EXCLUDED.note`,
+			s["code"], s["name_uz"], nullable(s["url"]), s["provides"], s["access"], s["mode"],
+			s["in_index"] == "true", nullable(s["note"])); err != nil {
+			return err
+		}
+		st.Sources++
+	}
+	return nil
+}
+
+// Tadqiqot panelidagi barcha indikatorlar SIAT varaqlaridan olingan.
+const panelSource = "siat"
+
+func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "indicators.csv"))
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.indicator (code, direction, ordinal, name_uz, unit_uz, orientation, optimum,
+				status, exclusion_reason, source_code, source_ref)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+			ON CONFLICT (code) DO UPDATE SET direction = EXCLUDED.direction, ordinal = EXCLUDED.ordinal,
+				name_uz = EXCLUDED.name_uz, unit_uz = EXCLUDED.unit_uz, orientation = EXCLUDED.orientation,
+				optimum = EXCLUDED.optimum, status = EXCLUDED.status,
+				exclusion_reason = EXCLUDED.exclusion_reason, source_code = EXCLUDED.source_code,
+				source_ref = EXCLUDED.source_ref, updated_at = now()`,
+			r["code"], r["direction"], atoi(r["ordinal"]), r["name_uz"], nullable(r["unit_uz"]),
+			r["orientation"], nullFloat(r["optimum"]), r["status"], nullable(r["exclusion_reason"]),
+			panelSource, nullable(r["source_sheet"])); err != nil {
+			return fmt.Errorf("%s: %w", r["code"], err)
+		}
+		st.Indicators++
+	}
+	return nil
+}
+
+func loadMethodology(ctx context.Context, tx pgx.Tx, _ string, _ *Stats) error {
+	versions := []struct {
+		version, title, desc, scope string
+		current                     bool
+	}{
+		{"1.0", "Oraliq hisobot metodologiyasi",
+			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar.",
+			"baseline", true},
+		{"1.1", "To'liq panel",
+			"1.0 formulalari, hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida.",
+			"full", false},
+	}
+	for _, v := range versions {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year)
+			VALUES ($1, $2, $3, $4, 2010, 2024)
+			ON CONFLICT (version) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
+				panel_scope = EXCLUDED.panel_scope`,
+			v.version, v.title, v.desc, v.scope); err != nil {
+			return err
+		}
+	}
+	// "Joriy" belgisi faqat hali hech biri tanlanmagan bo'lsa qo'yiladi — admin tanlovi saqlanadi.
+	_, err := tx.Exec(ctx, `
+		UPDATE ref.methodology_version SET is_current = true
+		WHERE version = '1.0' AND NOT EXISTS (SELECT 1 FROM ref.methodology_version WHERE is_current)`)
+	return err
+}
+
+func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	f, err := os.Open(filepath.Join(dir, "observations.csv"))
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	r := csv.NewReader(f)
+	header, err := r.Read()
+	if err != nil {
+		return err
+	}
+	if strings.Join(header, ",") != "indicator,region,year,value,in_report" {
+		return fmt.Errorf("kutilmagan sarlavha: %v", header)
+	}
+
+	var ingestID int64
+	if err := tx.QueryRow(ctx, `
+		INSERT INTO obs.ingest (source_code, kind, message) VALUES ($1, 'seed', 'data/observations.csv')
+		RETURNING id`, panelSource).Scan(&ingestID); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(ctx, `DELETE FROM obs.observation WHERE origin = 'source'`); err != nil {
+		return err
+	}
+	// Qo'lda kiritilgan qiymat mavjud bo'lgan kataklar manba qiymati bilan almashtirilmaydi.
+	manual := map[[3]string]bool{}
+	mrows, err := tx.Query(ctx, `SELECT indicator, region::text, year::text FROM obs.observation`)
+	if err != nil {
+		return err
+	}
+	for mrows.Next() {
+		var k [3]string
+		if err := mrows.Scan(&k[0], &k[1], &k[2]); err != nil {
+			return err
+		}
+		manual[k] = true
+	}
+	if err := mrows.Err(); err != nil {
+		return err
+	}
+
+	var batch [][]any
+	read := 0
+	for {
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		read++
+		if manual[[3]string{rec[0], rec[1], rec[2]}] {
+			continue
+		}
+		val, err := strconv.ParseFloat(rec[3], 64)
+		if err != nil {
+			return fmt.Errorf("qator %d: qiymat %q: %w", read+1, rec[3], err)
+		}
+		batch = append(batch, []any{rec[0], int32(atoi(rec[1])), int16(atoi(rec[2])), val, rec[4] == "1", ingestID})
+	}
+	n, err := tx.CopyFrom(ctx, pgx.Identifier{"obs", "observation"},
+		[]string{"indicator", "region", "year", "value", "in_baseline", "ingest_id"},
+		pgx.CopyFromRows(batch))
+	if err != nil {
+		return err
+	}
+	st.Observations = int(n)
+	_, err = tx.Exec(ctx, `
+		UPDATE obs.ingest SET status = 'succeeded', rows_read = $2, rows_written = $3, finished_at = now()
+		WHERE id = $1`, ingestID, read, n)
+	return err
+}
+
+type reference struct {
+	Goalposts map[string]struct {
+		P5  float64 `json:"p5"`
+		P95 float64 `json:"p95"`
+	} `json:"goalposts"`
+}
+
+// loadGoalposts hisobotdagi P5/P95 qiymatlarini 1.0 metodologiyasining tasdiqlangan
+// chegaralari sifatida yozadi (proposed_by NULL — tizim tomonidan import qilingan).
+func loadGoalposts(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	var ref reference
+	if err := readJSON(filepath.Join(dir, "reference", "report_v1.json"), &ref); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM cfg.goalpost WHERE methodology = '1.0' AND proposed_by IS NULL`); err != nil {
+		return err
+	}
+	for code, g := range ref.Goalposts {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO cfg.goalpost (methodology, indicator, p5, p95, status, rationale, decided_at)
+			VALUES ('1.0', $1, $2, $3, 'approved', 'Oraliq hisobot, 2.2-paragraf', now())`,
+			code, g.P5, g.P95); err != nil {
+			return fmt.Errorf("%s: %w", code, err)
+		}
+		st.Goalposts++
+	}
+	return nil
+}
+
+type localized struct {
+	UZ string `json:"uz"`
+	RU string `json:"ru"`
+	EN string `json:"en"`
+}
+
+type compassFile struct {
+	Version     string               `json:"version"`
+	Source      string               `json:"source"`
+	Instruments []string             `json:"instruments"`
+	BaseMatrix  map[string][]float64 `json:"base_matrix"`
+	Clusters    []struct {
+		Code     string    `json:"code"`
+		MinHITHI *float64  `json:"min_hithi"`
+		Name     localized `json:"name"`
+	} `json:"clusters"`
+	RefYear    int                  `json:"cluster_reference_year"`
+	Kappa      map[string][]float64 `json:"kappa"`
+	KappaNotes map[string]string    `json:"kappa_notes"`
+	Tau        map[string][]float64 `json:"tau"`
+	TrendRule  string               `json:"trend_rule"`
+	Expert     map[string][]float64 `json:"states_expert_mix"`
+}
+
+func loadCompass(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	var c compassFile
+	if err := readJSON(filepath.Join(dir, "strategy", "compass_v1.json"), &c); err != nil {
+		return err
+	}
+	if len(c.Instruments) != 4 {
+		return fmt.Errorf("4 ta vosita kutilgan, %d berildi", len(c.Instruments))
+	}
+	notes, _ := json.Marshal(map[string]any{"kappa": c.KappaNotes})
+	// Versiya to'liq qayta yoziladi: bog'liq jadvallar ON DELETE CASCADE bilan tozalanadi.
+	// Hisob sikllari ushbu versiyaga bog'langan bo'lsa, o'chirish o'rniga yangilash kerak.
+	var used bool
+	if err := tx.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE compass = $1)`, c.Version).Scan(&used); err != nil {
+		return err
+	}
+	if used {
+		return nil // ishlatilgan konfiguratsiya o'zgarmas
+	}
+	if _, err := tx.Exec(ctx, `DELETE FROM cfg.compass WHERE version = $1`, c.Version); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO cfg.compass (version, source, ref_year, trend_rule, notes, is_current)
+		VALUES ($1, $2, $3, $4, $5, NOT EXISTS (SELECT 1 FROM cfg.compass WHERE is_current))`,
+		c.Version, c.Source, c.RefYear, c.TrendRule, notes); err != nil {
+		return err
+	}
+	for d, shares := range c.BaseMatrix {
+		if err := check4(d, shares); err != nil {
+			return err
+		}
+		for i, ins := range c.Instruments {
+			if _, err := tx.Exec(ctx, `INSERT INTO cfg.dbni_base VALUES ($1, $2, $3, $4)`, c.Version, d, ins, shares[i]); err != nil {
+				return fmt.Errorf("bazaviy matritsa %s: %w", d, err)
+			}
+			st.CompassCells++
+		}
+	}
+	for i, cl := range c.Clusters {
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO cfg.cluster (compass, code, sort, min_hithi, name_uz, name_ru, name_en)
+			VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+			c.Version, cl.Code, i+1, cl.MinHITHI, cl.Name.UZ, cl.Name.RU, cl.Name.EN); err != nil {
+			return err
+		}
+		k, ok := c.Kappa[cl.Code]
+		if !ok {
+			return fmt.Errorf("%s uchun κ yo'q", cl.Code)
+		}
+		if err := check4(cl.Code, k); err != nil {
+			return err
+		}
+		for j, ins := range c.Instruments {
+			if _, err := tx.Exec(ctx, `INSERT INTO cfg.cluster_coef VALUES ($1, $2, $3, $4)`, c.Version, cl.Code, ins, k[j]); err != nil {
+				return err
+			}
+		}
+	}
+	for trend, t := range c.Tau {
+		if err := check4(trend, t); err != nil {
+			return err
+		}
+		for j, ins := range c.Instruments {
+			if _, err := tx.Exec(ctx, `INSERT INTO cfg.trend_coef VALUES ($1, $2, $3, $4)`, c.Version, trend, ins, t[j]); err != nil {
+				return err
+			}
+		}
+	}
+	for state, mix := range c.Expert {
+		if err := check4(state, mix); err != nil {
+			return err
+		}
+		for j, ins := range c.Instruments {
+			if _, err := tx.Exec(ctx, `INSERT INTO cfg.expert_mix VALUES ($1, $2, $3, $4)`, c.Version, state, ins, mix[j]); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func check4(key string, v []float64) error {
+	if len(v) != 4 {
+		return fmt.Errorf("%s: 4 ta qiymat kutilgan, %d berildi", key, len(v))
+	}
+	return nil
+}
+
+func readCSV(path string) ([]map[string]string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	recs, err := csv.NewReader(f).ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	if len(recs) == 0 {
+		return nil, fmt.Errorf("%s: bo'sh fayl", path)
+	}
+	out := make([]map[string]string, 0, len(recs)-1)
+	for _, rec := range recs[1:] {
+		m := make(map[string]string, len(rec))
+		for i, h := range recs[0] {
+			m[h] = rec[i]
+		}
+		out = append(out, m)
+	}
+	return out, nil
+}
+
+func readJSON(path string, v any) error {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(raw, v); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}
+
+func nullable(s string) any {
+	if strings.TrimSpace(s) == "" {
+		return nil
+	}
+	return s
+}
+
+func nullFloat(s string) any {
+	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
+	if err != nil {
+		return nil
+	}
+	return f
+}
+
+func atoi(s string) int {
+	n, _ := strconv.Atoi(s)
+	return n
+}
