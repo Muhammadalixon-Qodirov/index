@@ -119,6 +119,35 @@ func TestFullPanelExcludesHeavilyImputedIndicators(t *testing.T) {
 	}
 }
 
+// 1.2 da mutlaq sonlar 10 000 aholiga keltiriladi, nisbatlar va 1.1 natijasi o'zgarmaydi.
+func TestPerCapitaMethodology(t *testing.T) {
+	pool, runner := setup(t)
+	ctx := context.Background()
+	ids := map[string]int64{}
+	for _, m := range []string{"1.1", "1.2"} {
+		id, err := runner.Run(ctx, calc.Request{Methodology: m})
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids[m] = id
+	}
+	var absolute, ratios, wrong int
+	if err := pool.QueryRow(ctx, `
+		SELECT count(*) FILTER (WHERE i.absolute), count(*) FILTER (WHERE NOT i.absolute),
+		       count(*) FILTER (WHERE abs(b.value - CASE WHEN i.absolute THEN a.value / p.value * 10 ELSE a.value END)
+		                        > 1e-9 * greatest(abs(a.value), 1))
+		FROM calc.indicator_score a
+		JOIN calc.indicator_score b ON b.run_id = $2 AND (b.indicator, b.region, b.year) = (a.indicator, a.region, a.year)
+		JOIN ref.indicator i ON i.code = a.indicator
+		JOIN obs.observation p ON p.indicator = 'UJ-002' AND (p.region, p.year) = (a.region, a.year)
+		WHERE a.run_id = $1 AND NOT a.imputed`, ids["1.1"], ids["1.2"]).Scan(&absolute, &ratios, &wrong); err != nil {
+		t.Fatal(err)
+	}
+	if absolute == 0 || ratios == 0 || wrong != 0 {
+		t.Errorf("mutlaq %d, nisbat %d, noto'g'ri %d katak", absolute, ratios, wrong)
+	}
+}
+
 func TestCriticalIssueBlocksRun(t *testing.T) {
 	pool, runner := setup(t)
 	ctx := context.Background()

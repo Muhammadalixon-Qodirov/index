@@ -288,7 +288,11 @@ func (s *Server) resultsIndicator(w http.ResponseWriter, r *http.Request) {
 	// imputed = true qiymatlar interfeysda alohida (to'ldirilgan) ko'rinishda chiqariladi.
 	s.sendResult(w, r, ref, `
 		SELECT json_build_object(
-			'code', g.indicator, 'included', g.included, 'reason', g.reason,
+			'code', g.indicator,
+			-- true: qiymatlar 10 000 aholiga keltirilgan (metodologiya 1.2).
+			'per_capita', (SELECT m.per_capita AND i.absolute FROM calc.run r JOIN ref.methodology_version m ON m.version = r.methodology
+				JOIN ref.indicator i ON i.code = g.indicator WHERE r.id = g.run_id),
+			'included', g.included, 'reason', g.reason,
 			'goalpost', json_build_object('p5', g.p5, 'p95', g.p95), 'imputed_share', g.imputed_share,
 			'regions', (SELECT json_agg(json_build_object('soato', x.region, 'series', x.series) ORDER BY rg.sort) FROM (
 				SELECT region, json_agg(json_build_object('year', year, 'value', value, 'imputed', imputed, 'score', score)

@@ -29,6 +29,7 @@ type Stats struct {
 	Observations, Goalposts, CompassCells    int
 	Bindings                                 int // SIAT to'plami ma'lum indikatorlar
 	Districts, DistrictValues                int
+	Absolute                                 int // mutlaq sonli indikatorlar
 }
 
 // Load dir katalogidan paketni o'qiydi va bazaga yozadi.
@@ -43,6 +44,7 @@ func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
 			{"yo'nalishlar", loadDirections},
 			{"manbalar", loadSources},
 			{"indikatorlar", loadIndicators},
+			{"mutlaq sonlar", loadAbsolute},
 			{"SIAT bog'lanishlari", loadBindings},
 			{"metodologiya", loadMethodology},
 			{"tumanlar", loadDistricts},
@@ -203,6 +205,28 @@ func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error
 	return nil
 }
 
+// loadAbsolute mutlaq sonli indikatorlarni belgilaydi (1.2 da ular aholi jon boshiga keltiriladi).
+func loadAbsolute(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "absolute_indicators.csv"))
+	if err != nil {
+		return err
+	}
+	codes := make([]string, len(rows))
+	for i, r := range rows {
+		codes[i] = r["indicator"]
+	}
+	if _, err := tx.Exec(ctx, `UPDATE ref.indicator SET absolute = code = ANY ($1)`, codes); err != nil {
+		return err
+	}
+	if err := tx.QueryRow(ctx, `SELECT count(*) FROM ref.indicator WHERE absolute`).Scan(&st.Absolute); err != nil {
+		return err
+	}
+	if st.Absolute != len(codes) {
+		return fmt.Errorf("absolute_indicators.csv: %d koddan %d tasi topildi", len(codes), st.Absolute)
+	}
+	return nil
+}
+
 // loadBindings indikatorlarning SIAT dagi rasmiy to'plamini va ruscha, inglizcha nomini yozadi
 // (tools/siat_bindings.py natijasi). Bog'lanish faqat taklif: tasdiqni operator beradi, shuning
 // uchun mavjud yozuvga tegilmaydi.
@@ -234,25 +258,30 @@ func loadMethodology(ctx context.Context, tx pgx.Tx, _ string, _ *Stats) error {
 		version, title, desc, scope string
 		maxImputed                  float64
 		approvedGoalposts           bool
+		perCapita                   bool
 	}{
 		{"1.0", "Oraliq hisobot metodologiyasi",
 			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar, " +
 				"hisobotda tasdiqlangan P5/P95 chegaralari, to'ldirilgan qiymatlar cheklanmaydi.",
-			"baseline", 1.0, true},
+			"baseline", 1.0, true, false},
 		{"1.1", "To'liq panel",
 			"1.0 formulalari hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida; " +
 				"P5/P95 paneldan qayta hisoblanadi.",
-			"full", MaxImputedShareFull, false},
+			"full", MaxImputedShareFull, false, false},
+		{"1.2", "Aholi jon boshiga",
+			"1.1 dan farqi: mutlaq sonlar (o'qituvchilar, muassasalar, bandlar soni va h.k.) shu yilgi " +
+				"aholining har 10 000 kishisiga keltiriladi, shuning uchun katta hudud faqat kattaligi uchun yuqori ball olmaydi.",
+			"full", MaxImputedShareFull, false, true},
 	}
 	for _, v := range versions {
 		if _, err := tx.Exec(ctx, `
 			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year,
-				max_imputed_share, use_approved_goalposts)
-			VALUES ($1, $2, $3, $4, 2010, 2024, $5, $6)
+				max_imputed_share, use_approved_goalposts, per_capita)
+			VALUES ($1, $2, $3, $4, 2010, 2024, $5, $6, $7)
 			ON CONFLICT (version) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
 				panel_scope = EXCLUDED.panel_scope, max_imputed_share = EXCLUDED.max_imputed_share,
-				use_approved_goalposts = EXCLUDED.use_approved_goalposts`,
-			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts); err != nil {
+				use_approved_goalposts = EXCLUDED.use_approved_goalposts, per_capita = EXCLUDED.per_capita`,
+			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts, v.perCapita); err != nil {
 			return err
 		}
 	}

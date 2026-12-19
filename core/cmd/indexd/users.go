@@ -139,7 +139,7 @@ var demoOrg = auth.NewOrg{Name: "Namoyish idorasi", Kind: "agency"}
 func ptr[T any](v T) *T { return &v }
 
 // cmdDemo namoyish muhitini tayyorlaydi: foydalanuvchilar (parol INDEX_DEMO_PASSWORD yoki
-// har biriga tasodifiy), 1.0 va 1.1 hisob sikllari va 1.0 ning rasmiy e'loni.
+// har biriga tasodifiy), 1.0, 1.1 va 1.2 hisob sikllari va 1.0 ning rasmiy e'loni.
 func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []string) error {
 	pool, err := store.Open(ctx, cfg.DatabaseURL)
 	if err != nil {
@@ -190,7 +190,7 @@ func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []strin
 	tw.Flush()
 
 	runner := calc.NewRunner(pool, log)
-	for _, m := range []string{"1.0", "1.1"} {
+	for _, m := range []string{"1.0", "1.1", "1.2"} {
 		var has bool
 		if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = $1
 			AND status IN ('succeeded', 'published'))`, m).Scan(&has); err != nil {

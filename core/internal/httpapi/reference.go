@@ -169,7 +169,7 @@ func (s *Server) listMethodology(w http.ResponseWriter, r *http.Request) {
 		SELECT json_agg(json_build_object(
 			'version', m.version, 'title', m.title, 'description', m.description,
 			'panel_scope', m.panel_scope, 'first_year', m.first_year, 'last_year', m.last_year,
-			'epsilon', m.epsilon, 'is_current', m.is_current, 'published_at', m.published_at
+			'epsilon', m.epsilon, 'per_capita', m.per_capita, 'is_current', m.is_current, 'published_at', m.published_at
 		) ORDER BY m.version)
 		FROM ref.methodology_version m`)
 }

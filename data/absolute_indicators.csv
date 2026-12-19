@@ -1,0 +1,97 @@
+indicator,name_uz
+TI-001,MTT pedagog xodimlari soni
+TI-003,Maktabgacha taʼlim tashkilotlari soni
+TI-004,MTT oʻrinlar soni
+TI-005,Umumtaʼlim muassasalarining oʻqituvchilari soni
+TI-006,Umumtaʼlim muassasalari soni
+TI-007,Umumtaʼlim oʻquvchilari soni (jami)
+TI-008,Oʻquvchilar — oʻgʻil bolalar
+TI-009,Oʻquvchilar — qizlar
+TI-010,I–IV sinf (boshlangʻich) oʻquvchilari
+TI-011,V–IX sinf oʻquvchilari
+TI-012,X–XI sinf oʻquvchilari
+TI-013,9-sinf bitiruvchilari soni
+TI-014,Kollej oʻqituvchilari soni
+TI-015,Akademik litsey oʻquvchilari soni
+TI-016,Akademik litseylar soni
+TI-017,Kollejlar soni
+TI-018,OTT bitiruvchi talabalari (jami)
+TI-019,OTT bitiruvchi ayol talabalari
+TI-020,OTT bitiruvchi erkak talabalari
+TI-021,OTT shtatdagi oʻqituvchilari
+TI-022,OTT talabalari soni (jami)
+TI-023,OTT soni
+AS-001,Tug'ilganlar soni (qiz bolalar)
+AS-002,Tug'ilganlar soni (o'g'il bolalar)
+AS-012,5 yoshgacha o'lgan bolalar soni (jami)
+AS-013,5 yoshgacha o'lgan bolalar soni (qishloq)
+AS-014,5 yoshgacha o'lgan bolalar soni (shahar)
+AS-021,Go'daklar o'limi soni (jami)
+AS-022,Go'daklar o'limi soni (qishloq)
+AS-023,Go'daklar o'limi soni (shahar)
+AS-025,Ambulator-poliklinikalar soni (tumanlar kesimida)
+AS-026,Shifoxona muassasalari soni (tumanlar kesimida)
+AS-027,Shifoxona muassasalarining o'rinlari soni
+AS-028,Shifokorlar soni
+AS-031,Statsionarlarda davolangan bemorlarning jami soni
+MB-001,Mehnat resurslari soni
+MB-002,Iqtisodiy faol aholi soni
+MB-004,Iqtisodiy nofaol aholi soni
+MB-005,Iqtisodiyotda bandlar soni
+MB-006,Ishsizlar soni
+MB-008,Iqtisodiyotning davlat sektorlarida band bo'lganlar soni
+MB-009,Iqtisodiyotning nodavlat sektorida bandlar soni
+MB-010,Kichik tadbirkorlik subyektlarida band bo'lganlar soni
+MB-013,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni
+MB-014,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni
+MB-015,Yangi tashkil etilgan korxona va tashkilotlar soni
+MB-016,Tugatilgan korxona va tashkilotlar soni
+UJ-002,Doimiy aholi soni (jami)
+UJ-003,Doimiy aholi soni (shahar)
+UJ-004,Doimiy aholi soni (qishloq)
+UJ-010,Yakka tartibdagi uylar soni
+UJ-011,Kvartira (uy)lar soni
+UJ-012,Uy-joy fondining umumiy maydoni
+UJ-016,Ishga tushirilgan uy-joylar umumiy maydoni
+UJ-023,Tabiiy gaz iste'molchilariga berish
+UJ-024,Shahar hududlarida yoritish tarmog'i
+UJ-025,Asosiy kapitalga investitsiyalar hajmi
+UJ-027,Ishga tushirilgan kasalxona yotoqlari
+UJ-028,Ishga tushirilgan poliklinika qatnovlari
+HI-010,Tabiiy gaz iste'molchilariga berish
+HI-011,Shahar hududlarida yoritish tarmog'i
+HI-012,Ishga tushirilgan uy-joylar umumiy maydoni
+HI-014,Asosiy kapitalga investitsiyalar hajmi
+HI-016,Ishga tushirilgan kasalxona yotoqlari
+HI-017,Ishga tushirilgan poliklinika qatnovlari
+HI-018,Doimiy aholi soni (jami)
+KM-004,Pensiya va ijtimoiy nafaqa oluvchi shaxslarning soni (Hududlar)
+IS-001,Faoliyat ko'rsatayotgan korxonalar soni
+IS-004,Norasmiy iqtisodiyot hajmi
+IS-005,Yashirin iqtisodiyot hajmi
+IS-006,Jami norasmiy va yashirin iqtisodiyot hajmi
+EK-001,Atmosferaga chiqarilgan ifloslantiruvchi moddalar
+AM-001,Nikohdan ajralishlar soni (jami)
+AM-002,Tuzilgan nikohlar soni (jami)
+AM-003,Erta nikohlar soni
+AM-004,Erta tug'ruqlar soni
+AM-005,Ko'chib kelganlar soni (jami)
+AM-006,Ko'chib ketganlar soni (jami)
+AM-007,16-17 yoshli doimiy aholi soni
+AM-008,18-19 yoshli doimiy aholi soni
+AM-009,20-24 yoshli doimiy aholi soni
+AM-010,25-29 yoshli doimiy aholi soni
+AM-012,11-sinf bitiruvchilari
+AM-013,Kollejlarda bitiruvchi qizlar soni
+AM-014,Kollejlarda bitiruvchi o'g'il bolalar soni
+AM-015,OTT bakalavriatiga qabul qilingan talabalar
+AM-016,OTT magistraturasiga qabul qilingan talabalar
+AM-017,Akademik litseylar soni (jami)
+XJ-001,Ro'yxatga olingan jinoyatlar (jami)
+XJ-002,Qasddan odam o'ldirish jinoyatlari
+XJ-003,Ro'yxatga olingan o'g'riliklar (jami)
+XJ-004,Talonchilik aniqlangan shaxslar (jami)
+RI-001,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni
+RI-002,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni
+RI-003,Yangi tashkil etilgan korxona va tashkilotlar soni
+RI-004,Tugatilgan korxona va tashkilotlar soni

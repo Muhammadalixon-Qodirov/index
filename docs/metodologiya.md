@@ -11,7 +11,32 @@ Hisoblash yadrosi: [`core/internal/engine`](../core/internal/engine). Asos — o
 | **1.0** | faqat hisobotga kirgan kuzatuvlar | tasdiqlangan (hisobotdagi) | cheklanmaydi | Hisobotni aynan qayta hosil qilish |
 | **1.1** | to'liq panel (hududlar SOATO bo'yicha tiklangan) | paneldan hisoblanadi | 10% (TT talabi) | TT ga to'liq mos hisob |
 
+| **1.2** | 1.1 dagidek, mutlaq sonlar 10 000 aholiga | paneldan hisoblanadi | 10% | Hudud kattaligining bevosita ta'sirini olib tashlash (loyiha, metodolog tasdig'i kutiladi) |
+
 Versiya parametrlari `ref.methodology_version` jadvalida. Joriy versiyani administrator tanlaydi.
+
+## 1.2: aholi jon boshiga
+
+1.0 va 1.1 da reyting aholi soni reytingiga 0,91 darajada o'xshaydi: ko'p indikatorlar mutlaq sonda
+(o'qituvchilar, muassasalar, bandlar soni), shuning uchun katta hudud ko'p ball oladi. 1.2 da 96 ta
+mutlaq sonli faol indikator (`data/absolute_indicators.csv`, `ref.indicator.absolute`) 2-bosqichdan
+oldin shu yilgi doimiy aholining (UJ-002) har 10 000 kishisiga keltiriladi. Qolgan qadamlar o'zgarmaydi.
+
+Bo'linmaydi: nisbat va koeffitsiyentlar, aholi punktlari soni va qo'riqxonalar maydoni (aholiga emas,
+hududga bog'liq). Aholi sonining o'zi (UJ-002, HI-018) bo'lingach o'zgarmas bo'ladi va neytral 50 ball oladi.
+
+| 2024 | 1.0 | 1.1 | 1.2 |
+|---|---|---|---|
+| ITI | 69,84 | 71,07 | 84,06 |
+| Aholi soni bilan Spearman | 0,91 | 0,91 | −0,56 |
+| Kambag'allik darajasi bilan | 0,51 | 0,51 | 0,17 |
+| Mahrumlik yaqinlashmasi bilan | −0,24 | −0,20 | 0,42 |
+
+Cheklovlari:
+- bog'lanish yo'qolmadi, o'rtacha darajada teskari bo'ldi: kichik hududlarda aholi boshiga muassasa ko'proq;
+- K1–K4 chegaralari 1.0 taqsimotidan olingan: 1.2 da K1 bo'sh. 1.2 uchun alohida chegara kerak;
+- ayrim juftliklar bir narsani o'lchaydigan bo'lib qoladi (masalan, KM-004 va KM-003, AS-028 va AS-029);
+- reyting RI yoki HI yo'nalishi chiqarilsa ko'proq o'zgaradi (Spearman 0,86–0,87).
 
 ## 10 bosqich
 

@@ -13,7 +13,7 @@ import (
 func TestScenario(t *testing.T) {
 	pool, runner := setup(t)
 	ctx := context.Background()
-	for _, m := range []string{"1.0", "1.1"} {
+	for _, m := range []string{"1.0", "1.1", "1.2"} {
 		id, err := runner.Run(ctx, calc.Request{Methodology: m})
 		if err != nil {
 			t.Fatal(err)
@@ -60,12 +60,15 @@ func TestScenario(t *testing.T) {
 		if rising == 0 || rising == len(res.Regions) {
 			t.Errorf("%s: T+ hududlar soni %d — tekshiruv ma'nosiz", m, rising)
 		}
+		if _, err := pool.Exec(ctx, `UPDATE obs.observation SET value = value / 2 WHERE indicator = 'AS-029' AND year = 2024`); err != nil {
+			t.Fatal(err)
+		}
 		var runs, hithi int
 		if err := pool.QueryRow(ctx, `SELECT (SELECT count(*) FROM calc.run), (SELECT count(*) FROM calc.hithi WHERE run_id = $1)`,
 			id).Scan(&runs, &hithi); err != nil {
 			t.Fatal(err)
 		}
-		if want := map[string]int{"1.0": 1, "1.1": 2}[m]; runs != want || hithi != 14*15 {
+		if want := map[string]int{"1.0": 1, "1.1": 2, "1.2": 3}[m]; runs != want || hithi != 14*15 {
 			t.Errorf("ssenariy bazaga yozdi: %d sikl, %d qator", runs, hithi)
 		}
 	}

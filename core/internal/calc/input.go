@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/jackc/pgx/v5"
 
@@ -18,6 +19,7 @@ type methodology struct {
 	Epsilon           float64
 	MaxImputedShare   float64
 	ApprovedGoalposts bool
+	PerCapita         bool
 }
 
 // loadInput hisob kirishini bitta REPEATABLE READ tranzaksiyasida o'qiydi — sikl davomida
@@ -25,9 +27,9 @@ type methodology struct {
 func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersion string) (*engine.Input, error) {
 	var m methodology
 	err := tx.QueryRow(ctx, `
-		SELECT version, panel_scope::text, first_year, last_year, epsilon, max_imputed_share, use_approved_goalposts
+		SELECT version, panel_scope::text, first_year, last_year, epsilon, max_imputed_share, use_approved_goalposts, per_capita
 		FROM ref.methodology_version WHERE version = $1`, methodologyVersion).
-		Scan(&m.Version, &m.Scope, &m.FirstYear, &m.LastYear, &m.Epsilon, &m.MaxImputedShare, &m.ApprovedGoalposts)
+		Scan(&m.Version, &m.Scope, &m.FirstYear, &m.LastYear, &m.Epsilon, &m.MaxImputedShare, &m.ApprovedGoalposts, &m.PerCapita)
 	if err != nil {
 		return nil, fmt.Errorf("metodologiya %s: %w", methodologyVersion, err)
 	}
@@ -129,6 +131,12 @@ func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersio
 		return nil, err
 	}
 
+	if m.PerCapita {
+		if err := scalePerCapita(ctx, tx, in, m); err != nil {
+			return nil, err
+		}
+	}
+
 	if m.ApprovedGoalposts {
 		in.Goalposts = map[string]engine.Goalpost{}
 		rows, err = tx.Query(ctx, `
@@ -151,6 +159,49 @@ func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersio
 
 	in.Compass, err = loadCompass(ctx, tx, compassVersion)
 	return in, err
+}
+
+// populationIndicator — yillik doimiy aholi soni, ming kishi.
+const populationIndicator = "UJ-002"
+
+// scalePerCapita mutlaq sonlarni shu yilgi aholining har 10 000 kishisiga keltiradi. Bu vinzorizatsiya
+// va P5/P95 dan oldin bajariladi. Aholi soni noma'lum katak bo'sh qoladi va umumiy qoida bilan to'ldiriladi.
+func scalePerCapita(ctx context.Context, tx pgx.Tx, in *engine.Input, m methodology) error {
+	rows, err := tx.Query(ctx, `SELECT code FROM ref.indicator WHERE absolute`)
+	if err != nil {
+		return err
+	}
+	codes, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return err
+	}
+	var population [][]float64
+	for _, ind := range in.Indicators {
+		if ind.Code == populationIndicator {
+			population = make([][]float64, len(ind.Values))
+			for r := range ind.Values {
+				population[r] = slices.Clone(ind.Values[r]) // UJ-002 ning o'zi ham bo'linadi
+			}
+		}
+	}
+	if population == nil {
+		return fmt.Errorf("metodologiya %s: %s indikatori faol emas, aholi soni olinmadi", m.Version, populationIndicator)
+	}
+	for _, ind := range in.Indicators {
+		if !slices.Contains(codes, ind.Code) {
+			continue
+		}
+		for r, row := range ind.Values {
+			for y := range row {
+				if p := population[r][y]; p > 0 {
+					row[y] = row[y] / p * 10
+				} else {
+					row[y] = math.NaN()
+				}
+			}
+		}
+	}
+	return nil
 }
 
 func loadCompass(ctx context.Context, tx pgx.Tx, version string) (engine.Compass, error) {

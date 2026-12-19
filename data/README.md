@@ -13,6 +13,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |
 | `supplementary_indicators.csv`, `supplementary_observations.csv` | Indeksga kirmaydigan 22 ta qo'shimcha hududiy qator (tahlil va qiyos uchun) |
+| `absolute_indicators.csv` | 96 ta mutlaq sonli indikator: 1.2 metodologiyasida 10 000 aholiga keltiriladi |
 | `districts.csv`, `district_metrics.csv`, `district_context.csv`, `district_observations.csv` | 206 tuman va shahar, 15 ko'rsatkich, 2010–2025; indeksga kirmaydi. Hamma tumanda nol turgan yillar (kiritilmagan ma'lumot) olib tashlangan |
 | `sources.csv` | Tashqi ma'lumot manbalari va ularning ulanish rejimi |
 

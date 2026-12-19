@@ -70,7 +70,8 @@ Asosiy HITHI 2024 reytingi bilan Spearman korrelyatsiyasi:
 Reyting vazn va agregatsiya usuliga chidamli, lekin **hududning kattaligiga kuchli bog'liq**: 1.0 dagi
 164 indikatordan 51 tasi (o'qituvchilar, muassasalar, bandlar soni va h.k.) mutlaq sonda va aholi soniga
 deyarli mutanosib. Ular aholi soniga bo'linsa, reyting sezilarli o'zgaradi. Rasmiy hisob metodologiya
-bo'yicha qoladi; qaror metodologniki.
+bo'yicha qoladi; qaror metodologniki. Jon boshiga hisoblaydigan loyiha versiyasi — 1.2
+([`metodologiya.md`](metodologiya.md)).
 
 Hududlar kesimida rasmiy ko'p o'lchovli kambag'allik indeksi e'lon qilinmagan. Uning o'rnida salomatlik,
 ta'lim va turmush sharoitining olti ochiq ko'rsatkichidan tiklangan yaqinlashma ishlatiladi.
@@ -85,7 +86,8 @@ qarorni almashtirmaydi» izohi bilan qaytadi.
 ## Ssenariy
 
 `POST /api/v1/scenario` siklni xotirada qayta hisoblaydi: indikator qiymati, bazaviy D-B-N-I ulushlari,
-κ, τ, klaster va trend chegaralarini o'zgartirish mumkin. P5/P95 siklniki bo'lib qoladi, shuning uchun
+κ, τ, klaster va trend chegaralarini o'zgartirish mumkin. 1.2 da mutlaq sonli indikatorning `value` qiymati
+10 000 aholiga beriladi; `percent` barcha versiyalarda bir xil ishlaydi. P5/P95 siklniki bo'lib qoladi, shuning uchun
 farq faqat kiritilgan o'zgarishdan kelib chiqadi. Bazaga hech narsa yozilmaydi; javob va eksport
 faylining har bir qatori «SSENARIY — RASMIY NATIJA EMAS» deb belgilanadi.
 
