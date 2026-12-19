@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import type { Name } from "./i18n.ts";
 
-const BASE = process.env.INDEX_API_URL ?? "http://localhost:8080";
+export const BASE = process.env.INDEX_API_URL ?? "http://localhost:8080";
 
 export class ApiError extends Error {
   constructor(readonly status: number, path: string) {
@@ -11,8 +11,10 @@ export class ApiError extends Error {
 }
 
 // Faqat rasmiy (e'lon qilingan) natijalar so'raladi. Javob 5 daqiqa saqlanadi.
+/** Ochiq ma'lumot keshi belgisi: rasmiy natija almashsa, hammasi birdan yangilanadi. */
+export const PUBLIC = "public";
 const get = cache(async <T,>(path: string): Promise<T> => {
-  const res = await fetch(`${BASE}/api/v1${path}`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(10_000) });
+  const res = await fetch(`${BASE}/api/v1${path}`, { next: { revalidate: 300, tags: [PUBLIC] }, signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new ApiError(res.status, path);
   return res.json() as Promise<T>;
 });

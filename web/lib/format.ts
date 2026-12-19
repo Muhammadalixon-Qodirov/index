@@ -23,3 +23,11 @@ export function signed(v: number | null | undefined, lang: Lang, digits = 1): st
   if (Number(Math.abs(v).toFixed(digits)) === 0) return s;
   return (v > 0 ? "+" : "−") + s;
 }
+
+/** Sana va vaqt Toshkent vaqti bo'yicha: 19.12.2026, 16:44. */
+export function when(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tashkent" }).format(new Date(iso));
+}
+
+export const percent = (v: number | null | undefined, lang: Lang, digits = 0) => (v == null ? "—" : `${num(v * 100, lang, digits)}%`);

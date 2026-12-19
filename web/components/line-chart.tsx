@@ -6,12 +6,14 @@ import { translator, type Lang } from "@/lib/i18n";
 import { decimals, spread, ticks } from "@/lib/scale";
 
 export interface Series { name: string; values: (number | null)[]; slot: 1 | 2 | 3 | 4 | "mute" }
+type Edge = (number | null)[];
+export interface Interval { name: string; lo: Edge; hi: Edge }
 export interface Band { from: number; to: number; label: string }
 
-interface Props { lang: Lang; title: string; years: number[]; series: Series[]; bands?: Band[]; digits?: number; height?: number; mark?: number; range?: [number, number] }
+interface Props { lang: Lang; title: string; years: number[]; series: Series[]; bands?: Band[]; digits?: number; height?: number; mark?: number; range?: [number, number]; intervals?: Interval[] }
 
 /** Vaqt qatori: kursor yaqin yilni topadi va barcha qatorlar qiymatini birdan ko'rsatadi. */
-export function LineChart({ lang, title, years, series, bands, digits = 1, height = 280, mark, range }: Props) {
+export function LineChart({ lang, title, years, series, bands, digits = 1, height = 280, mark, range, intervals = [] }: Props) {
   const t = translator(lang);
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
@@ -24,7 +26,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
     return () => seen.disconnect();
   }, []);
 
-  const all = series.flatMap((s) => s.values).filter((v): v is number => v != null);
+  const all = [...series.map((s) => s.values), ...intervals.flatMap((v) => [v.lo, v.hi])].flat().filter((v): v is number => v != null);
   if (!all.length) return <p className="empty">{t("noData")}</p>;
   const scale = ticks(Math.min(...all, ...(range ?? [])), Math.max(...all, ...(range ?? [])));
   const [lo, hi] = [scale[0]!, scale.at(-1)!];
@@ -36,6 +38,11 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
   const tickDigits = decimals(scale);
   const path = (v: (number | null)[]) => v.reduce((d, p, i) =>
     p == null ? d : `${d}${i > 0 && v[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)} ${y(p).toFixed(1)}`, "");
+  const ribbon = (v: Interval) => {
+    const known = years.map((_, i) => i).filter((i) => v.lo[i] != null && v.hi[i] != null);
+    const pts = [...known.map((i) => [i, v.hi[i]!]), ...known.reverse().map((i) => [i, v.lo[i]!])];
+    return pts.map(([i, p]) => `${x(i!).toFixed(1)},${y(p!).toFixed(1)}`).join(" ");
+  };
   const ends = series.map((s) => s.values.findLastIndex((v) => v != null));
   const labels = spread(series.map((s, i) => (ends[i]! >= 0 ? y(s.values[ends[i]!]!) : height)), 18, pad.t, height - pad.b);
   const marked = mark == null ? -1 : years.indexOf(mark);
@@ -44,7 +51,8 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
   return (
     <figure className="chart">
       {series.length > 1 && (
-        <ul className="legend">{series.map((s) => <li key={s.name} data-slot={s.slot}><i />{s.name}</li>)}</ul>
+        <ul className="legend">{series.map((s) => <li key={s.name} data-slot={s.slot}><i />{s.name}</li>)}
+          {intervals.map((v, i) => <li key={v.name} className="ribbon-key" data-slot="2"><i data-depth={i} />{v.name}</li>)}</ul>
       )}
       <div ref={box} className="plot">
         <svg width={width} height={height} role="img" aria-label={title} tabIndex={0}
@@ -69,6 +77,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
               </g>
             );
           })}
+          {intervals.map((v, i) => <polygon key={v.name} points={ribbon(v)} className="ribbon" data-slot="2" data-depth={i} />)}
           {scale.map((v) => (
             <g key={v}>
               <line x1={pad.l} x2={width - pad.r} y1={y(v)} y2={y(v)} className="grid" />
@@ -98,6 +107,7 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
           <div className="tip" role="status" style={x(at) > width / 2 ? { right: width - x(at) + 12 } : { left: x(at) + 12 }}>
             <span>{years[at]}</span>
             {series.map((s) => <div key={s.name} data-slot={s.slot}><i /><b>{num(s.values[at], lang, digits)}</b> {series.length > 1 && s.name}</div>)}
+            {intervals.map((v) => v.lo[at] != null && <div key={v.name}>{v.name}: {num(v.lo[at], lang, digits)}–{num(v.hi[at], lang, digits)}</div>)}
           </div>
         )}
       </div>
@@ -106,9 +116,10 @@ export function LineChart({ lang, title, years, series, bands, digits = 1, heigh
         <div className="scroll">
           <table>
             <caption className="sr">{title}</caption>
-            <thead><tr><th scope="col">{t("year")}</th>{series.map((s) => <th key={s.name} scope="col" className="n">{s.name}</th>)}</tr></thead>
+            <thead><tr><th scope="col">{t("year")}</th>{series.map((s) => <th key={s.name} scope="col" className="n">{s.name}</th>)}{intervals.map((v) => <th key={v.name} scope="col" className="n">{v.name}</th>)}</tr></thead>
             <tbody>{years.map((yr, i) => (
-              <tr key={yr}><th scope="row">{yr}</th>{series.map((s) => <td key={s.name} className="n">{num(s.values[i], lang, digits)}</td>)}</tr>
+              <tr key={yr}><th scope="row">{yr}</th>{series.map((s) => <td key={s.name} className="n">{num(s.values[i], lang, digits)}</td>)}
+                {intervals.map((v) => <td key={v.name} className="n">{v.lo[i] == null ? "—" : `${num(v.lo[i], lang, digits)}–${num(v.hi[i], lang, digits)}`}</td>)}</tr>
             ))}</tbody>
           </table>
         </div>

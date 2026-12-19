@@ -36,11 +36,25 @@ export function Nav({ lang }: { lang: Lang }) {
   );
 }
 
+/** Kabinet menyusi: joriy bo'lim belgilanadi, kichik ekranda yotiq suriladi. */
+export function SideNav({ label, groups }: { label: string; groups: { title: string; items: { href: string; name: string }[] }[] }) {
+  const path = usePathname();
+  return (
+    <nav className="side" aria-label={label}>
+      {groups.map((g) => g.items.length > 0 && (
+        <div key={g.title || "_"}>{g.title && <h2>{g.title}</h2>}
+          <ul>{g.items.map((i) => <li key={i.href}><Link href={i.href} aria-current={path === i.href ? "page" : undefined}>{i.name}</Link></li>)}</ul></div>
+      ))}
+    </nav>
+  );
+}
+
 export function YearSelect({ lang, first, last }: { lang: Lang; first: number; last: number }) {
   const router = useRouter();
   const path = usePathname();
   const search = useSearchParams();
   const [busy, start] = useTransition();
+  if (/^\/[a-z]{2}\/(cabinet|login)/.test(path)) return null;
   const asked = Number(search.get("year"));
   const value = asked >= first && asked <= last ? asked : last;
   return (

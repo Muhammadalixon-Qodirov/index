@@ -1,10 +1,12 @@
 import "@fontsource-variable/golos-text";
 import "../globals.css";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { L, LangSwitch, Nav, YearSelect } from "@/components/nav";
 import { api } from "@/lib/api";
+import { cabinetText } from "@/lib/cabinet-text";
 import { isLang, LANGS, translator } from "@/lib/i18n";
 
 interface Props { children: ReactNode; params: Promise<{ lang: string }> }
@@ -44,6 +46,7 @@ export default async function Layout({ children, params }: Props) {
               </form>
               {run && <YearSelect lang={lang} first={run.first_year} last={run.last_year} />}
               <LangSwitch lang={lang} />
+              <Link className="cabinet-link" href={`/${lang}/cabinet`} prefetch={false}>{cabinetText(lang)("cabinet")}</Link>
             </div>
             <div className="wrap"><Nav lang={lang} /></div>
           </Suspense>
