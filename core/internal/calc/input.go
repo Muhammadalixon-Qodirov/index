@@ -104,8 +104,10 @@ func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersio
 	}
 
 	rows, err = tx.Query(ctx, `
-		SELECT indicator, region, year, value FROM obs.observation
-		WHERE year BETWEEN $1 AND $2 AND ($3 = 'full' OR in_baseline OR origin = 'manual')`,
+		SELECT indicator, region, year,
+		       CASE WHEN $3 = 'baseline' THEN coalesce(baseline_value, value) ELSE value END
+		FROM obs.observation
+		WHERE year BETWEEN $1 AND $2 AND ($3 = 'full' OR in_baseline)`,
 		m.FirstYear, m.LastYear, m.Scope)
 	if err != nil {
 		return nil, err

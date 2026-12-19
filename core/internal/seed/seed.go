@@ -2,7 +2,7 @@
 //
 // Yuklash bitta tranzaksiyada bajariladi va qayta ishga tushirilsa natija o'zgarmaydi:
 // reyestrlar yangilanadi (upsert), manbadan kelgan kuzatuvlar to'liq almashtiriladi,
-// operator qo'lda kiritgan qiymatlar (origin = 'manual') saqlanib qoladi.
+// operator qo'lda kiritgan (origin = 'manual') va SIAT dan yangilangan qiymatlar saqlanib qoladi.
 package seed
 
 import (
@@ -14,6 +14,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -174,6 +175,8 @@ const MaxImputedShareFull = 0.10
 // Tadqiqot panelidagi barcha indikatorlar SIAT varaqlaridan olingan.
 const panelSource = "siat"
 
+var sdmxSheet = regexp.MustCompile(`_sdmx_(\d+)$`)
+
 func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
 	rows, err := readCSV(filepath.Join(dir, "indicators.csv"))
 	if err != nil {
@@ -193,6 +196,13 @@ func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error
 			r["orientation"], nullFloat(r["optimum"]), r["status"], nullable(r["exclusion_reason"]),
 			panelSource, nullable(r["source_sheet"])); err != nil {
 			return fmt.Errorf("%s: %w", r["code"], err)
+		}
+		// SIAT raqami varaq nomidan olinadi va faqat taklif sifatida yoziladi: tasdiqni operator beradi.
+		if m := sdmxSheet.FindStringSubmatch(r["source_sheet"]); m != nil {
+			if _, err := tx.Exec(ctx, `INSERT INTO ref.siat_binding (indicator, dataset) VALUES ($1, $2)
+				ON CONFLICT (indicator) DO NOTHING`, r["code"], atoi(m[1])); err != nil {
+				return err
+			}
 		}
 		st.Indicators++
 	}
@@ -254,11 +264,14 @@ func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) err
 		RETURNING id`, panelSource).Scan(&ingestID); err != nil {
 		return err
 	}
-	if _, err := tx.Exec(ctx, `DELETE FROM obs.observation WHERE origin = 'source'`); err != nil {
+	// SIAT dan keyin yuklangan (kind = 'api') qiymatlar paketdagidan yangiroq — ular saqlanadi.
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM obs.observation o WHERE o.origin = 'source' AND NOT EXISTS (
+			SELECT 1 FROM obs.ingest g WHERE g.id = o.ingest_id AND g.kind <> 'seed')`); err != nil {
 		return err
 	}
-	// Qo'lda kiritilgan qiymat mavjud bo'lgan kataklar manba qiymati bilan almashtirilmaydi.
-	manual := map[[3]string]bool{}
+	// Qo'lda kiritilgan yoki SIAT dan yangilangan kataklar paket qiymati bilan almashtirilmaydi.
+	kept := map[[3]string]bool{}
 	mrows, err := tx.Query(ctx, `SELECT indicator, region::text, year::text FROM obs.observation`)
 	if err != nil {
 		return err
@@ -268,7 +281,7 @@ func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) err
 		if err := mrows.Scan(&k[0], &k[1], &k[2]); err != nil {
 			return err
 		}
-		manual[k] = true
+		kept[k] = true
 	}
 	if err := mrows.Err(); err != nil {
 		return err
@@ -285,7 +298,7 @@ func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) err
 			return err
 		}
 		read++
-		if manual[[3]string{rec[0], rec[1], rec[2]}] {
+		if kept[[3]string{rec[0], rec[1], rec[2]}] {
 			continue
 		}
 		val, err := strconv.ParseFloat(rec[3], 64)
