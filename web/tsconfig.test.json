@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["dom", "esnext"], "module": "nodenext", "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true, "types": ["node"], "rootDir": "lib", "outDir": ".test"
+  },
+  "files": ["lib/lib.test.ts"]
+}
