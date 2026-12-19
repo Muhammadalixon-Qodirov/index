@@ -7,14 +7,24 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"testing"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/testdb"
 )
 
 func newServer(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv, _ := newServerWithDB(t)
+	return srv
+}
+
+func newServerWithDB(t *testing.T) (*httptest.Server, *pgxpool.Pool) {
 	t.Helper()
 	pool := testdb.New(t)
 	if _, err := seed.Load(context.Background(), pool, testdb.DataDir()); err != nil {
@@ -28,7 +38,35 @@ func newServer(t *testing.T) *httptest.Server {
 	})
 	srv := httptest.NewServer(api.Handler())
 	t.Cleanup(srv.Close)
-	return srv
+	return srv, pool
+}
+
+func TestRunEndpoints(t *testing.T) {
+	srv, pool := newServerWithDB(t)
+	runner := calc.NewRunner(pool, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	id, err := runner.Run(context.Background(), calc.Request{Methodology: "1.0"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var list []map[string]any
+	res := get(t, srv, "/api/v1/runs?methodology=1.0", &list)
+	if len(list) != 1 || list[0]["status"] != "succeeded" {
+		t.Fatalf("runs: %v", list)
+	}
+	if cc := res.Header.Get("Cache-Control"); cc != "no-store" {
+		t.Errorf("runs Cache-Control: %q", cc)
+	}
+	var run struct {
+		ID     int64            `json:"id"`
+		Stages []map[string]any `json:"stages"`
+	}
+	get(t, srv, "/api/v1/runs/"+strconv.FormatInt(id, 10), &run)
+	if run.ID != id || len(run.Stages) != 10 {
+		t.Fatalf("run: %+v", run)
+	}
+	if r := get(t, srv, "/api/v1/runs/999999", nil); r.StatusCode != 404 {
+		t.Errorf("mavjud bo'lmagan sikl: %d", r.StatusCode)
+	}
 }
 
 func get(t *testing.T, srv *httptest.Server, path string, out any) *http.Response {

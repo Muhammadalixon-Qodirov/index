@@ -36,7 +36,9 @@ func (s *Server) sendJSON(w http.ResponseWriter, r *http.Request, missing string
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Cache-Control", "public, max-age=60")
+	if w.Header().Get("Cache-Control") == "" {
+		w.Header().Set("Cache-Control", "public, max-age=60")
+	}
 	_, _ = w.Write(body)
 }
 

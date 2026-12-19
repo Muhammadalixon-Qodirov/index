@@ -50,6 +50,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/methodology/versions", s.listMethodology)
 	mux.HandleFunc("GET /api/v1/sources", s.listSources)
 	mux.HandleFunc("GET /api/v1/geo/regions", s.regionsGeoJSON)
+	mux.HandleFunc("GET /api/v1/runs", s.listRuns)
+	mux.HandleFunc("GET /api/v1/runs/{id}", s.getRun)
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		notFound(w, r, "Bunday manzil mavjud emas")
