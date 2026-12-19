@@ -1,0 +1,170 @@
+// indexd — INDEX axborot tizimining asosiy xizmati.
+//
+//	indexd migrate          sxema migratsiyalarini qo'llash
+//	indexd seed [-data DIR] boshlang'ich ma'lumot paketini yuklash
+//	indexd serve            HTTP API ni ishga tushirish
+//	indexd version
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/store"
+	"github.com/Muhammadalixon-Qodirov/index/db"
+)
+
+// version build paytida -ldflags "-X main.version=..." bilan beriladi.
+var version = "dev"
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, "indexd:", err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string) error {
+	if len(args) == 0 {
+		usage()
+		return errors.New("buyruq ko'rsatilmagan")
+	}
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	log := newLogger(cfg.LogLevel)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	switch args[0] {
+	case "version":
+		fmt.Println(version)
+		return nil
+	case "migrate":
+		return cmdMigrate(ctx, cfg, log)
+	case "seed":
+		fs := flag.NewFlagSet("seed", flag.ContinueOnError)
+		dir := fs.String("data", cfg.DataDir, "ma'lumot paketi katalogi")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return cmdSeed(ctx, cfg, log, *dir)
+	case "serve":
+		fs := flag.NewFlagSet("serve", flag.ContinueOnError)
+		migrate := fs.Bool("migrate", false, "ishga tushishdan oldin migratsiyalarni qo'llash")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		if *migrate {
+			if err := cmdMigrate(ctx, cfg, log); err != nil {
+				return err
+			}
+		}
+		return cmdServe(ctx, cfg, log)
+	default:
+		usage()
+		return fmt.Errorf("noma'lum buyruq %q", args[0])
+	}
+}
+
+func cmdMigrate(ctx context.Context, cfg config.Config, log *slog.Logger) error {
+	pool, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	res, err := store.Migrate(ctx, pool, db.Migrations)
+	if err != nil {
+		return err
+	}
+	for _, name := range res.Applied {
+		log.Info("migratsiya qo'llandi", "file", name)
+	}
+	log.Info("sxema dolzarb", "version", res.Current, "applied", len(res.Applied))
+	return nil
+}
+
+func cmdSeed(ctx context.Context, cfg config.Config, log *slog.Logger, dir string) error {
+	pool, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	start := time.Now()
+	st, err := seed.Load(ctx, pool, dir)
+	if err != nil {
+		return err
+	}
+	log.Info("ma'lumot paketi yuklandi",
+		"regions", st.Regions, "directions", st.Directions, "indicators", st.Indicators,
+		"sources", st.Sources, "observations", st.Observations, "goalposts", st.Goalposts,
+		"compass_cells", st.CompassCells, "took", time.Since(start).Round(time.Millisecond))
+	return nil
+}
+
+func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
+	pool, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+
+	api := httpapi.New(httpapi.Options{DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version})
+	srv := &http.Server{
+		Addr:              cfg.HTTPAddr,
+		Handler:           api.Handler(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      60 * time.Second,
+		IdleTimeout:       120 * time.Second,
+		MaxHeaderBytes:    1 << 16,
+	}
+	errc := make(chan error, 1)
+	go func() {
+		log.Info("HTTP tinglanmoqda", "addr", cfg.HTTPAddr, "version", version)
+		errc <- srv.ListenAndServe()
+	}()
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+	}
+	log.Info("to'xtatilmoqda")
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.ShutdownTimeout)
+	defer cancel()
+	return srv.Shutdown(shutdownCtx)
+}
+
+func newLogger(level string) *slog.Logger {
+	var lv slog.Level
+	if err := lv.UnmarshalText([]byte(level)); err != nil {
+		lv = slog.LevelInfo
+	}
+	return slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: lv}))
+}
+
+func usage() {
+	fmt.Fprint(os.Stderr, `foydalanish: indexd <buyruq> [parametrlar]
+
+buyruqlar:
+  migrate              sxema migratsiyalarini qo'llash
+  seed [-data DIR]     boshlang'ich ma'lumot paketini yuklash
+  serve [-migrate]     HTTP API ni ishga tushirish
+  version              versiyani chiqarish
+
+muhit o'zgaruvchilari: INDEX_DATABASE_URL, INDEX_HTTP_ADDR, INDEX_DATA_DIR,
+  INDEX_ALLOWED_ORIGINS, INDEX_LOG_LEVEL, INDEX_SHUTDOWN_TIMEOUT_SEC
+`)
+}
