@@ -34,6 +34,11 @@ type Config struct {
 	LexSyncEvery time.Duration
 	// SMTPAddr bo'sh bo'lsa, xabarnomalar faqat tizim ichida ko'rinadi.
 	SMTPAddr, SMTPFrom, SMTPUser, SMTPPassword string
+
+	// LLMURL — o'z serverimizdagi til modeli manzili (OpenAI formati, masalan http://127.0.0.1:8081/v1).
+	// Bo'sh bo'lsa yordamchi savolni faqat qoidalar bilan tushunadi.
+	LLMURL, LLMModel, LLMKey string
+	LLMTimeout               time.Duration
 }
 
 func Load() (Config, error) {
@@ -53,6 +58,9 @@ func Load() (Config, error) {
 		SMTPFrom:        env("INDEX_SMTP_FROM", ""),
 		SMTPUser:        env("INDEX_SMTP_USER", ""),
 		SMTPPassword:    env("INDEX_SMTP_PASSWORD", ""),
+		LLMURL:          env("INDEX_LLM_URL", ""),
+		LLMModel:        env("INDEX_LLM_MODEL", ""),
+		LLMKey:          env("INDEX_LLM_KEY", ""),
 	}
 	var err error
 	if c.AnonymousHourlyLimit, err = positiveInt("INDEX_ANON_HOURLY_LIMIT", 3600); err != nil {
@@ -76,6 +84,15 @@ func Load() (Config, error) {
 			return c, err
 		}
 		c.LexSyncEvery = time.Duration(h) * time.Hour
+	}
+	seconds, err := positiveInt("INDEX_LLM_TIMEOUT_SEC", 20)
+	if err != nil {
+		return c, err
+	}
+	// API javobi 60 soniyada uziladi, model undan oldin to'xtashi kerak.
+	c.LLMTimeout = time.Duration(min(seconds, 40)) * time.Second
+	if c.LLMURL != "" && c.LLMModel == "" {
+		return c, fmt.Errorf("INDEX_LLM_MODEL: model nomi ko'rsatilmagan")
 	}
 	if c.SMTPAddr != "" && c.SMTPFrom == "" {
 		return c, fmt.Errorf("INDEX_SMTP_FROM: jo'natuvchi manzili ko'rsatilmagan")

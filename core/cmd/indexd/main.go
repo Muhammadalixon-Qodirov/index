@@ -20,6 +20,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/ask"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/config"
@@ -191,6 +192,11 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		log.Info("lex.uz avtomatik tekshiruvi yoqilgan", "every", cfg.LexSyncEvery)
 	}
 	go docs.Schedule(ctx, cfg.LexSyncEvery)
+	var model *ask.Model
+	if cfg.LLMURL != "" {
+		log.Info("yordamchi til modeli bilan ishlaydi", "model", cfg.LLMModel)
+		model = ask.NewModel(cfg.LLMURL, cfg.LLMModel, cfg.LLMKey, cfg.LLMTimeout)
+	}
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: cfg.AllowedOrigins, Version: version,
 		Auth:                 auth.NewService(pool, cfg.SessionTTL),
@@ -198,6 +204,7 @@ func cmdServe(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		Runner:               calc.NewRunner(pool, log),
 		Ingest:               ing,
 		Legal:                docs,
+		Ask:                  ask.NewService(pool, log, model),
 		AnonymousHourlyLimit: cfg.AnonymousHourlyLimit,
 		CookieSecure:         cfg.CookieSecure,
 		TrustProxy:           cfg.TrustProxy,
@@ -261,6 +268,7 @@ buyruqlar:
 
 muhit o'zgaruvchilari: INDEX_DATABASE_URL, INDEX_HTTP_ADDR, INDEX_DATA_DIR,
   INDEX_ALLOWED_ORIGINS, INDEX_LOG_LEVEL, INDEX_SHUTDOWN_TIMEOUT_SEC,
-  INDEX_LEX_BASE_URL, INDEX_LEX_SYNC_HOURS, INDEX_SMTP_ADDR, INDEX_SMTP_FROM
+  INDEX_LEX_BASE_URL, INDEX_LEX_SYNC_HOURS, INDEX_SMTP_ADDR, INDEX_SMTP_FROM,
+  INDEX_LLM_URL, INDEX_LLM_MODEL
 `)
 }

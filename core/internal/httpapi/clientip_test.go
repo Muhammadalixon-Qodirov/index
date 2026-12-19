@@ -27,3 +27,25 @@ func TestClientIP(t *testing.T) {
 		}
 	}
 }
+
+func TestFromOwnWeb(t *testing.T) {
+	for _, c := range []struct {
+		name, remote, xff string
+		trust, want       bool
+	}{
+		{"shu serverdagi sayt", "127.0.0.1:5000", "", true, true},
+		{"nginx orqali kelgan mijoz", "127.0.0.1:5000", "198.51.100.7", true, false},
+		{"soxta loopback manzil", "127.0.0.1:5000", "127.0.0.1", true, false},
+		{"tashqi manzil", "198.51.100.7:5000", "", true, false},
+		{"proksi rejimi o'chiq", "127.0.0.1:5000", "", false, false},
+	} {
+		r := httptest.NewRequest("GET", "/", nil)
+		r.RemoteAddr = c.remote
+		if c.xff != "" {
+			r.Header.Set("X-Forwarded-For", c.xff)
+		}
+		if got := (&Server{trustProxy: c.trust}).fromOwnWeb(r); got != c.want {
+			t.Errorf("%s: %v, kutilgan %v", c.name, got, c.want)
+		}
+	}
+}

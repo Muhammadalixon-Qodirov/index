@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"math"
+	"net"
 	"net/http"
 	"strconv"
 	"sync"
@@ -65,7 +66,7 @@ const sessionHourlyLimit = 20000
 
 func (s *Server) rateLimit(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if s.limiter == nil || r.URL.Path == "/healthz" || r.URL.Path == "/readyz" {
+		if s.limiter == nil || r.URL.Path == "/healthz" || r.URL.Path == "/readyz" || s.fromOwnWeb(r) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -87,4 +88,14 @@ func (s *Server) rateLimit(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// fromOwnWeb — shu serverdagi sayt sahifa yig'ish uchun yuborgan anonim so'rov: nginx orqali kelgan har bir
+// so'rovda X-Forwarded-For bor, bunda esa yo'q. Aks holda barcha tashrif buyuruvchilar bitta chegarani bo'lishardi.
+func (s *Server) fromOwnWeb(r *http.Request) bool {
+	if !s.trustProxy || principal(r.Context()) != nil || r.Header.Get("X-Forwarded-For") != "" {
+		return false
+	}
+	ip := net.ParseIP(s.clientIP(r))
+	return ip != nil && ip.IsLoopback()
 }
