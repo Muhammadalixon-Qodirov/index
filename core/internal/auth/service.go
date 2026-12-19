@@ -255,6 +255,8 @@ func (s *Service) CreateUser(ctx context.Context, u NewUser, actor *Principal, i
 		switch {
 		case pg.Code == "23505":
 			return 0, ErrLoginTaken
+		case pg.ConstraintName == "app_user_login_check":
+			return 0, errors.New("login 3–64 belgi bo'lishi va faqat a-z, 0-9, nuqta, chiziqcha va pastki chiziqdan iborat bo'lishi kerak")
 		case pg.Code == "23514" || pg.Code == "23503":
 			return 0, fmt.Errorf("foydalanuvchi ma'lumotlari noto'g'ri (%s): hududiy nazoratchiga hudud, "+
 				"idoraviy foydalanuvchiga tashkilot biriktirilishi shart", pg.ConstraintName)

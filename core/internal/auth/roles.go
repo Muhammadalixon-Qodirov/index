@@ -34,7 +34,8 @@ const (
 	PermRunsPublish      Permission = "runs.publish"       // natijani rasmiy e'lon qilish (E-IMZO)
 	PermUsersManage      Permission = "users.manage"       // foydalanuvchilarni boshqarish
 	PermAuditRead        Permission = "audit.read"         // audit jurnalini ko'rish
-	PermDataEnter        Permission = "data.enter"         // ma'lumot kiritish va yuklash
+	PermDataEnter        Permission = "data.enter"         // ma'lumot kiritish, yuklash va muammolarni yopish
+	PermQualityRead      Permission = "quality.read"       // sifat paneli va yuklash jurnali
 	PermGoalpostPropose  Permission = "goalposts.propose"  // chegara qiymatini taklif qilish
 	PermGoalpostApprove  Permission = "goalposts.approve"  // chegara qiymatini tasdiqlash
 	PermAssignmentsAck   Permission = "assignments.ack"    // topshiriq bilan tanishish
@@ -47,10 +48,10 @@ var rolePerms = map[Role][]Permission{
 	Researcher: {PermAPIKeys},
 	Agency:     {PermAPIKeys, PermAssignmentsAck},
 	Regional:   {PermAPIKeys, PermAssignmentsAck},
-	Operator:   {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermDataEnter, PermAssignmentsAdmin},
+	Operator:   {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermDataEnter, PermQualityRead, PermAssignmentsAdmin},
 	Methodologist: {PermAPIKeys, PermRunsInternal, PermRunsCreate, PermRunsPublish,
-		PermGoalpostPropose, PermGoalpostApprove},
-	Admin: {PermAPIKeys, PermRunsInternal, PermUsersManage, PermAuditRead, PermAssignmentsAdmin},
+		PermQualityRead, PermGoalpostPropose, PermGoalpostApprove},
+	Admin: {PermAPIKeys, PermRunsInternal, PermUsersManage, PermAuditRead, PermQualityRead, PermAssignmentsAdmin},
 }
 
 // Can rol ruxsatini tekshiradi.
