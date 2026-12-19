@@ -34,12 +34,19 @@ python3 -m venv /opt/index/venv
 bin/indexd migrate && bin/indexd seed && bin/indexd demo
 cp deploy/*.service deploy/*.timer /etc/systemd/system/ && systemctl daemon-reload
 systemctl enable --now index-api index-web index-analytics.timer
+bin/indexd siat check              # 171 ta SIAT to'plamini solishtirish
+# operator saytda dalillarni ko'rib tasdiqlaydi: Kabinet → Ma'lumot sifati
+bin/indexd siat sync
+bin/indexd compute -methodology 1.1 && bin/indexd compute -methodology 1.2
 systemctl start index-analytics
 cp deploy/nginx.conf /etc/nginx/sites-available/index
 ln -s /etc/nginx/sites-available/index /etc/nginx/sites-enabled/index
 nginx -t && systemctl reload nginx
 certbot --nginx -d index.xous.uz   # DNS yozuvi serverga qaragandan keyin
 ```
+
+SIAT to'plamlari yuklanmaguncha 1.1 va 1.2 da daromad va kambag'allik yo'nalishlari bo'sh turadi.
+1.0 (rasmiy natija) bunga bog'liq emas.
 
 ## Yangilash
 
