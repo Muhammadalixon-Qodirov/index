@@ -10,6 +10,7 @@ import (
 	"errors"
 	"log/slog"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -168,6 +169,9 @@ func (s *Service) Ask(ctx context.Context, question, lang string, prev *Query, w
 	a, err := w.answer(ctx, q)
 	if err != nil {
 		return nil, err
+	}
+	for i, t := range a.Text {
+		a.Text[i] = strings.ReplaceAll(t, "..", ".") // «тыс. чел.» gap oxirida
 	}
 	a.Query, a.By, a.Run = q, by, &f.run
 	if a.Status != Answered {

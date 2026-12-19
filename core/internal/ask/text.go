@@ -71,7 +71,7 @@ func (v voice) raw(x float64) string {
 var units = map[string][2]string{
 	"kishi": {"чел.", "people"}, "ming kishi": {"тыс. чел.", "thousand people"}, "birlik": {"ед.", "units"},
 	"ming birlik": {"тыс. ед.", "thousand units"}, "promille": {"промилле", "per mille"}, "yil": {"лет", "years"},
-	"foiz": {"%", "%"}, "%": {"%", "%"}, "foizda": {"%", "%"}, "soni": {"ед.", "units"}, "yil oxiriga, birlik": {"ед. на конец года", "units at year end"},
+	"foiz": {"%", "%"}, "%": {"%", "%"}, "foizda": {"%", "%"}, "yil oxiriga, foizda": {"%", "%"}, "yil oxiriga, foiz": {"%", "%"}, "soni": {"ед.", "units"}, "yil oxiriga, birlik": {"ед. на конец года", "units at year end"},
 	"yil oxiriga, jami kvartira (uy)larga nisbatan, % da": {"% квартир (домов) на конец года", "% of dwellings at year end"},
 	"o'tgan yilga nisbatan, %":                            {"% к прошлому году", "% of previous year"}, "ming so'm": {"тыс. сумов", "thousand soums"},
 	"so'm": {"сумов", "soums"}, "joriy narxlarda, ming so'm": {"тыс. сумов в текущих ценах", "thousand soums, current prices"},
@@ -100,14 +100,14 @@ func (v voice) unit(u string) string {
 		return units[plain][v-1]
 	}
 	switch plain {
-	case "foiz", "foizda":
+	case "foiz", "foizda", "yil oxiriga, foizda", "yil oxiriga, foiz", "yil oxiriga, jami kvartira (uy)larga nisbatan, % da":
 		return "%"
 	case "soni":
 		return "ta"
 	case "birlik":
 		return "ta"
 	}
-	return quote(strings.NewReplacer("10k ", "10 000 ", "100k ", "100 000 ", "10000 ", "10 000 ").Replace(plain))
+	return quote(strings.NewReplacer("10k ", "10 000 ", "100k ", "100 000 ", "10000 ", "10 000 ", " aholiga nisbatan", " aholiga").Replace(plain))
 }
 
 // with qiymatni birligi bilan yozadi.
@@ -116,6 +116,8 @@ func (v voice) with(x float64, unit string) string {
 	switch {
 	case u == "":
 		return v.raw(x)
+	case v == 0 && u[0] >= '0' && u[0] <= '9':
+		return v.raw(x) + " (" + u + ")" // «18,4 (10 000 aholiga)»: ikki son yopishib qolmasin
 	case strings.HasPrefix(u, "%"):
 		return v.raw(x) + u
 	}

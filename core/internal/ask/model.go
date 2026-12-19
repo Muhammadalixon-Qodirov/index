@@ -37,7 +37,7 @@ change: change over the years (regions optional; order high for growth, low for 
 forecast: the future
 risk: risk zones
 documents: laws, decrees, resolutions, assignments (words: Uzbek Latin keywords)
-about: what a term means (term: hithi, iti, clusters, goalposts, method, sources, compass, directions)
+about: what a term means, or who you are (term: assistant, hithi, iti, clusters, goalposts, method, sources, compass, directions)
 none: anything the system has no data on, such as weather, people, prices, other countries, or an indicator that is not in the list
 If you are not sure, choose none. Use only codes from the lists.
 Regions:

@@ -36,12 +36,12 @@ bermasa yoki band bo'lsa, qoidalar natijasi ishlatiladi.
 
 ## Aniqlik
 
-`core/internal/ask/testdata/questions.csv` da 80 ta savol bor, yarmi sozlash, yarmi sinov uchun.
+`core/internal/ask/testdata/questions.csv` da 97 ta savol bor: 57 tasi sozlash, 40 tasi sinov uchun.
 
 | To'plam | Birinchi urinish | Hozir |
 |---|---|---|
-| Sozlash (40) | 39 | 40 |
 | Sinov (40) | 39 | 39 |
+| Keyin tuzilgan og'zaki savollar (27) | 22 | xatolari tuzatilib, sozlash to'plamiga qo'shildi |
 
 Savollarni qoidalarni yozgan muallif tuzgan. Haqiqiy foydalanuvchilar savollarida natija pastroq
 bo'lishi mumkin.

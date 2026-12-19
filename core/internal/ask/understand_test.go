@@ -86,7 +86,7 @@ func same(q Query, r map[string]string) bool {
 // TestQuestions qoidalarning o'zi (modelsiz) nechta savolni to'g'ri tushunishini o'lchaydi.
 func TestQuestions(t *testing.T) {
 	reader := testReader(t)
-	least := map[string]int{"dev": 40, "test": 36}
+	least := map[string]int{"dev": 57, "test": 36}
 	right, total := map[string]int{}, map[string]int{}
 	for _, r := range table(t, "testdata/questions.csv") {
 		if only := os.Getenv("ASK_SPLIT"); only != "" && only != r["split"] {

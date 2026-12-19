@@ -248,6 +248,7 @@ type series struct {
 	unit    string
 	orient  string
 	dataset int
+	total   bool // mutlaq son: aholisi ko'p hudud tabiiy ravishda yuqori turadi
 	values  map[int]map[int]float64
 }
 
@@ -279,9 +280,9 @@ func loadSeries(ctx context.Context, db *pgxpool.Pool, code string) (*series, er
 	s := &series{code: code, values: map[int]map[int]float64{}}
 	err := db.QueryRow(ctx, `
 		SELECT i.name_uz, coalesce(i.name_ru, i.name_uz), coalesce(i.name_en, i.name_uz),
-			coalesce(nullif(b.evidence->>'unit', ''), i.unit_uz, ''), i.orientation::text, coalesce(b.dataset, 0)
+			coalesce(nullif(b.evidence->>'unit', ''), i.unit_uz, ''), i.orientation::text, coalesce(b.dataset, 0), i.absolute
 		FROM ref.indicator i LEFT JOIN ref.siat_binding b ON b.indicator = i.code WHERE i.code = $1`, code).
-		Scan(&s.name[0], &s.name[1], &s.name[2], &s.unit, &s.orient, &s.dataset)
+		Scan(&s.name[0], &s.name[1], &s.name[2], &s.unit, &s.orient, &s.dataset, &s.total)
 	if err != nil {
 		return nil, err
 	}

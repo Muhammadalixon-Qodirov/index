@@ -24,8 +24,8 @@ const (
 var directionStems = []entry{
 	{"RI", "raqamli infratuz|raqamli|raqamlash|цифров|digital|internet|интернет"},
 	{"TI", "talim|inson kapital|образован|человеческ капитал|educat|human capital|maorif"},
-	{"DM", "daromad|boylik|доход|имуществ|income|wealth"},
-	{"AS", "salomat|sogliq|sihat|tibbiyot|здоров|медицин|health"},
+	{"DM", "daromad|boylik|=boy|=boyroq|=rich|=richest|wealthiest|богат|доход|имуществ|income|wealth"},
+	{"AS", "salomat|sogliq|sihat|tibbiyot|здоров|здравоох|медицин|health"},
 	{"MB", "mehnat bozor|bandlik|bandligi|ish orin|рынок труда|рынк труда|занятост|labour market|labor market|employment|jobs"},
 	{"UJ", "uy joy|turmush sharoit|жиль|жилищ|housing|living condition"},
 	{"HI", "infratuzilma|инфраструктур|infrastructure"},
@@ -42,7 +42,7 @@ var indicatorStems = []entry{
 	{"DM-001", "yalpi ichki mahsulot|yalpi hududiy mahsulot|=yaim|=yahm|=ввп|=врп|=gdp|=grp|валов"},
 	{"DM-003", "jon boshiga umumiy daromad|jon boshiga daromad|доход на душу|income per capita"},
 	{"DM-008", "sanoat|промышлен|industr"},
-	{"KM-001", "kambagallik daraja|kambagallik foiz|уров бедност|уровен бедност|poverty rate|poverty level"},
+	{"KM-001", "kambagal|бедн|=poor|=poorest|poverty|kambagallik daraja|kambagallik foiz|уров бедност|уровен бедност|poverty rate|poverty level"},
 	{"KM-002", "kam taminlangan|малообеспечен"},
 	{"KM-005", "pensiya miqdor|ortacha pensiya|oylik pensiya|размер пенси|средн пенси|average pension"},
 	{"MB-006", "ishsiz|безработ|unemploy"},
@@ -106,9 +106,13 @@ const (
 	askPlace    = "viloyat|hudud|mintaqa|област|регион|region|province"
 	askDistrict = "tuman|район|district"
 	askWhy      = "nega|=nima uchun|nima sabab|sabab|почему|причин|=why|reason"
+	askAdvice   = "nima qil|qanday yordam|yordam ber|tavsiya|maslahat|что делать|что нужно|как помоч|рекоменд|what should|how to help|how can we help|recommend|advice"
+	askSelf     = "chatgpt|=bot|=botmisan|robot|sen kim|siz kim|=kimsan|=kimsiz|nima qila ol|ismi|=кто =ты|=кто =вы|что ты уме|что вы уме|что ты може|who are you|what can you|how do you work"
+	greetings   = "salom|assalom|=alaykum|=rahmat|здравств|привет|добрый|спасибо|=hello|=hi|=thanks|thank you"
+	valley      = "vodiy|долин|valley"
 	askMine     = "mening|=menga|hududim|viloyatim|=мо|мой|моя|мне|=my|=mine|=me"
 
-	askMethod  = "qanday hisobla|hisoblan|hisoblash|formula|metodolog|nechta indikator|indikatorlar son|nechta korsatkich|как счита|рассчит|расчет|вычисл|методолог|формул|сколько индикатор|calculat|comput|methodolog|how many indicator"
+	askMethod  = "qanday hisobla|ishon|togrimi|доверя|достоверн|trust|reliab|accura|hisoblan|hisoblash|formula|metodolog|nechta indikator|indikatorlar son|nechta korsatkich|как счита|рассчит|расчет|вычисл|методолог|формул|сколько индикатор|calculat|comput|methodolog|how many indicator"
 	askSources = "qayerdan|manba|откуда|источник|where does the data|where do the data|source"
 	askMeaning = "nima|nimani anglat|=degani|tushuntir|что|означа|объясни|=what|mean|explain|definition"
 )
@@ -124,7 +128,7 @@ var terms = []entry{
 }
 
 // fillers — ma'no qo'shmaydigan so'zlar; qolgan tushunilmagan so'z savol mavzudan tashqariligini bildirishi mumkin.
-const fillers = "qanday|qanaqa|qancha|qanch|necha|nima|qaysi|qayer|qachon|=va|=bilan|=ham|=u|=bu|shu|=ushbu|=bor|bormi|=yoq|=edi|=ekan|ekanlig|=eng|=uchun|haqida|haqda|togrisida|boyicha|=oid|tegishli|kesim|holat|vaziyat|ahvol|malumot|korsat|ayt|=ber|bering|bersang|berish|iltimos|=men|=biz|bizga|=siz|olgan|=ol|turibdi|turadi|=tur|=edi|bolgan|boldi|=bol|sodir|viloyat|hudud|mintaqa|respublik|ozbekiston|=yil|yilda|yili|yildan|yillar|yilgacha|=oy|hozir|bugun|=kun|ball|bali|foiz|=soni|=son|sonini|ortacha|umumiy|jami|daraja|korsatkich|indikator|yonalish|soha|=ishlat|ishlatil|foydalan|tizim|=index|chiq|yangi|=asosiy|royxat|=barcha|hamma|natija|=dan|=ga|=da|=mi|=ning|=ni|=chi|korish|qol|qolgan|=esa|nisbat|=aholi|=kishi|=odam|=кто|=что|=как|какая|какой|каком|какие|каков|=в|=во|=на|=по|=и|=а|=у|=о|=об|=для|=из|=с|=со|=за|=к|=ли|=есть|=это|=где|сколько|=год|году|года|годы|лет|област|регион|республик|узбекистан|ситуац|положен|состоян|дел|данн|покаж|расскаж|скаж|=мне|пожалуйст|показател|индикатор|направлен|средн|=уровень|=самый|=самая|=самые|=самой|=самое|=наиболее|балл|город|процент|стран|стои|занима|обстоят|=его|=ее|=их|=the|=is|=are|=of|=in|=a|=an|=for|=to|=on|=at|=by|=with|=and|=does|=do|=did|=was|=were|=be|=how|=what|=which|=where|=who|=when|=there|=it|=its|=has|=have|=much|=many|region|province|uzbekistan|republic|city|year|data|show|tell|about|give|please|situation|status|doing|score|average|level|indicator|direction|number|percent|points|current|now|latest|=index|=all|=me|=us"
+const fillers = "nechchi|qanday|qanaqa|qancha|qanch|necha|nima|qaysi|qayer|qachon|=va|=bilan|=ham|=u|=bu|shu|=ushbu|=bor|bormi|=yoq|=edi|=ekan|ekanlig|=eng|=uchun|haqida|haqda|togrisida|boyicha|=oid|tegishli|kesim|holat|vaziyat|ahvol|malumot|korsat|ayt|=ber|bering|bersang|berish|iltimos|=men|=biz|bizga|=siz|olgan|=ol|turibdi|turadi|=tur|=edi|bolgan|boldi|=bol|sodir|viloyat|hudud|mintaqa|respublik|ozbekiston|=yil|yilda|yili|yildan|yillar|yilgacha|=oy|hozir|bugun|=kun|ball|bali|foiz|=soni|=son|sonini|ortacha|umumiy|jami|daraja|korsatkich|indikator|yonalish|soha|=ishlat|ishlatil|foydalan|tizim|=index|chiq|yangi|=asosiy|royxat|=barcha|hamma|natija|=dan|=ga|=da|=mi|=ning|=ni|=chi|korish|qol|qolgan|=esa|nisbat|yetarli|хватает|достаточно|enough|=aholi|=kishi|=odam|=кто|=что|=как|какая|какой|каком|какие|каков|=в|=во|=на|=по|=и|=а|=у|=о|=об|=для|=из|=с|=со|=за|=к|=ли|=есть|=это|=где|сколько|=год|году|года|годы|лет|област|регион|республик|узбекистан|ситуац|положен|состоян|дел|данн|покаж|расскаж|скаж|=мне|пожалуйст|показател|индикатор|направлен|средн|=уровень|=самый|=самая|=самые|=самой|=самое|=наиболее|балл|город|процент|стран|стои|занима|обстоят|=его|=ее|=их|=the|=is|=are|=of|=in|=a|=an|=for|=to|=on|=at|=by|=with|=and|=does|=do|=did|=was|=were|=be|=how|=what|=which|=where|=who|=when|=there|=it|=its|=has|=have|=much|=many|region|province|uzbekistan|republic|city|year|data|show|tell|about|give|please|situation|status|doing|score|average|level|indicator|direction|number|percent|points|current|now|latest|=index|=all|=me|=us"
 
 // outside — tizimda yo'qligi aniq bo'lgan mavzular: bunday savolga hudud nomi uchrasa ham javob berilmaydi.
-const outside = "ob havo|погод|weather|retsept|рецепт|recipe|=osh|prezident kim|president|президент|bitkoin|биткоин|bitcoin|dollar|доллар|valyuta|валют|=kurs|kursi|futbol|футбол|football|chempion|чемпион|champion|film|кино|movie|qoshiq|музык|=song|=songs|hazil|latifa|анекдот|шутк|joke|=mer|=мэр|mayor|hokim kim|qozog|казах|kazakh|qirgiz|кыргыз|киргиз|kyrgyz|tojik|таджик|tajik|turkman|туркмен|turkmen|afgon|афган|afghan|rossiya|росси|russia|xitoy|кита|china|amerika|америк|america|turkiya|турци|turkey|germani|герман|germany|london|лондон|moskva|москв|moscow"
+const outside = "uyimga|uyimizga|ob havo|погод|weather|retsept|рецепт|recipe|=osh|prezident kim|president|президент|bitkoin|биткоин|bitcoin|dollar|доллар|valyuta|валют|=kurs|kursi|futbol|футбол|football|chempion|чемпион|champion|film|кино|movie|qoshiq|музык|=song|=songs|hazil|latifa|анекдот|шутк|joke|=mer|=мэр|mayor|hokim kim|qozog|казах|kazakh|qirgiz|кыргыз|киргиз|kyrgyz|tojik|таджик|tajik|turkman|туркмен|turkmen|afgon|афган|afghan|rossiya|росси|russia|xitoy|кита|china|amerika|америк|america|turkiya|турци|turkey|germani|герман|germany|london|лондон|moskva|москв|moscow"

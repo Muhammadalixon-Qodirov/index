@@ -32,6 +32,10 @@ var about = map[string]names{
 		"Strategik kompas hududning toifasi va tendensiyasiga qarab qaysi choralar muhimroq ekanini hisoblaydi. Bu tavsiya, siyosiy qarorni almashtirmaydi.",
 		"Стратегический компас по группе и тенденции региона определяет, какие меры важнее. Это рекомендация, она не заменяет политическое решение.",
 		"The strategic compass uses a region’s tier and trend to show which measures matter most. It is guidance and does not replace a policy decision."},
+	"assistant": {
+		"Men INDEX yordamchisiman. Hududlar reytingi, ko‘rsatkichlar, yillar bo‘yicha o‘zgarish, tumanlar hamda qaror va topshiriqlar haqidagi savolga javob beraman. Raqamlar rasmiy ma’lumotdan olinadi, manbasi javob ostida turadi.",
+		"Я помощник INDEX. Отвечаю на вопросы о рейтинге регионов, показателях, изменениях по годам, районах, решениях и поручениях. Числа беру из официальных данных, источник указан под ответом.",
+		"I am the INDEX assistant. I answer questions about regional rankings, indicators, changes over the years, districts, decisions and assignments. The numbers come from official data, with the source shown below the answer."},
 	"directions": {"12 yo‘nalish bor: {directions}.", "Направлений 12: {directions}.", "There are 12 directions: {directions}."},
 }
 
@@ -50,5 +54,8 @@ func (w *writer) about(q Query) *Answer {
 		page = "/directions"
 	}
 	a.Sources = append(a.Sources, Source{"method", w.say("Metodologiya ", "Методология ", "Methodology ") + w.f.run.Methodology, page})
+	if q.Term == "assistant" {
+		a.Suggest = w.examples()
+	}
 	return a
 }

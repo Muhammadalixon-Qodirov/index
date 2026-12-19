@@ -44,6 +44,7 @@ type Query struct {
 	Term      string `json:"term,omitempty"`
 	Words     string `json:"words,omitempty"` // hujjat qidirish so'zlari
 	Why       bool   `json:"why,omitempty"`
+	Advice    bool   `json:"advice,omitempty"` // «nima qilish kerak?»
 }
 
 // Understanding — qoidalar natijasi. Sure bo'lmasa, savolni model ko'rib chiqadi (u sozlangan bo'lsa).
@@ -102,15 +103,24 @@ func stem(s string) string {
 
 // Read savolni tahlil qiladi. home — foydalanuvchining o'z hududi (0 — yo'q).
 func (r *Reader) Read(question string, prev *Query, home int) Understanding {
-	ws := split(question)
+	ws, span := period(conditional(split(question)))
+	if hello := take(ws, greetings); take(ws, askSelf) || hello && len(leftover(ws)) == 0 {
+		return Understanding{Query: Query{Topic: TopicAbout, Term: "assistant"}, Sure: true}
+	}
 	if len(ws) == 0 || take(ws, outside) {
 		return Understanding{Query: Query{Topic: TopicNone}, Sure: true}
 	}
-	q := Query{Why: take(ws, askWhy)}
+	q := Query{Why: take(ws, askWhy), Advice: take(ws, askAdvice)}
 	years(ws, &q)
+	if span > 0 && q.Year == 0 && q.From == 0 {
+		q.From = r.lastOf - span
+	}
 	q.District = r.district(ws)
 	if q.District == 0 {
 		q.Regions = regions(ws)
+		if take(ws, valley) {
+			q.Regions = []int{1730, 1703, 1714}
+		}
 	}
 	if take(ws, askMine) && home != 0 && len(q.Regions) == 0 {
 		q.Regions = []int{home}
@@ -149,7 +159,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	rank, compare, between := take(ws, askRank), take(ws, askCompare), take(ws, askBetween)
 	risk, future, which := take(ws, askRisk), take(ws, askForecast), take(ws, askWhich)
 	place := take(ws, askPlace)
-	take(ws, askDistrict)
+	inDistricts := take(ws, askDistrict)
 
 	named := len(q.Regions) > 0
 	switch {
@@ -166,8 +176,22 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		}
 	}
 
+	// «Qaysi tumanda ishsizlik yuqori?» — viloyatlar emas, tumanlar ro'yxati kerak.
+	if metric := first(ws, metricStems); inDistricts && (superlative || which) {
+		q.Topic, q.Metric, q.Indicator, q.Direction = TopicDistrict, metric, "", ""
+		if q.Order == "" {
+			q.Order = "high"
+		}
+		return Understanding{Query: q, Sure: true}
+	}
+
 	sure := true
 	switch {
+	case span > 0 && q.From != 0 && !gap && !future:
+		q.Topic = TopicChange
+		if !named && q.Order == "" {
+			q.Order = "high"
+		}
 	case q.Year > r.lastOf || future && q.Year == 0:
 		q.Topic = TopicForecast
 	case risk:
@@ -196,7 +220,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		q.Topic = TopicValue
 	case named && q.Direction == "" && (strong || best):
 		q.Topic = TopicStrong
-	case named && q.Direction == "" && (weak || worst || low || q.Why):
+	case named && q.Direction == "" && (weak || worst || low || q.Why || q.Advice):
 		q.Topic = TopicWeak
 	case named && q.Direction == "" && high:
 		q.Topic = TopicStrong
@@ -235,6 +259,28 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		sure = true
 	}
 	return Understanding{Query: q, Sure: sure}
+}
+
+// conditional «ishonsa bo'ladimi» kabi iborani ajratadi: undagi «bo'ladi» kelajak haqida emas.
+func conditional(ws []word) []word {
+	for i := len(ws) - 1; i > 0; i-- {
+		if ws[i].has("boladi") && strings.HasSuffix(ws[i-1].latin, "sa") {
+			ws = slices.Delete(ws, i, i+1)
+		}
+	}
+	return ws
+}
+
+// period «oxirgi 5 yilda» iborasini ajratadi va yillar sonini qaytaradi.
+func period(ws []word) ([]word, int) {
+	for i := 0; i+2 < len(ws); i++ {
+		n, err := strconv.Atoi(ws[i+1].raw)
+		if err != nil || n < 1 || n > 30 || !take(ws[i:i+1], "oxirgi|songgi|последн|=last|=past") || !take(ws[i+2:i+3], "=yil|yild|=лет|=год|=года|year") {
+			continue
+		}
+		return slices.Delete(ws, i, i+3), n
+	}
+	return ws, 0
 }
 
 // follow qisqa davomiy savolni («Buxoroda-chi?», «2015-yilda-chi?») oldingi savol bilan birlashtiradi.

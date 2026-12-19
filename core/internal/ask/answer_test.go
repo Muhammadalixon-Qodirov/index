@@ -70,6 +70,11 @@ func TestAnswers(t *testing.T) {
 		{"uz", "Xorazm 2027 yilda qanday bo'ladi?", Forbidden, "yopiq bo‘limda"},
 		{"ru", "Где зоны риска?", Forbidden, "закрытом разделе"},
 		{"uz", "HITHI nima?", Answered, "0 dan 100 gacha"},
+		{"en", "Which region has the highest poverty?", Answered, "Poverty rate"},
+		{"uz", "Qaysi tumanda ishsizlik eng yuqori?", Answered, "tumanlar va shaharlar: eng yuqori"},
+		{"uz", "Eng kambag'al tuman qaysi?", NoData, "tumanlar kesimida tizimda yo‘q"},
+		{"uz", "Oxirgi 5 yilda Namangan qanday o'zgardi?", Answered, "2019-yilda"},
+		{"uz", "Salom", Answered, "INDEX yordamchisiman"},
 		{"uz", "Urgut tumanida shifokorlar soni qancha?", Answered, "Urgut tumani, Samarqand viloyati"},
 	} {
 		a := ask(t, c.question, c.lang, nil, Asker{})

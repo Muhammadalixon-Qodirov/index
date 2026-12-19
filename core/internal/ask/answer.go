@@ -248,6 +248,12 @@ func (w *writer) sides(ctx context.Context, q Query, year int) (*Answer, error) 
 				fmt.Sprintf("Indicators that lower “%s” the most: %s.", w.direction(list[0].dir), low)))
 		}
 	}
+	if q.Advice {
+		a.Text = append(a.Text, w.say(
+			"Avval shu yo‘nalishlarga e’tibor berish kerak. Qaysi chora muhimroq ekanini kabinetdagi strategik kompas ko‘rsatadi, qaror esa mas’ul organda.",
+			"В первую очередь внимание нужно этим направлениям. Какие меры важнее, показывает стратегический компас в кабинете, а решение принимает ответственный орган.",
+			"These directions need attention first. The strategic compass in the closed section shows which measures matter most; the decision rests with the responsible body."))
+	}
 	if q.Why {
 		a.Text = append(a.Text, w.say(
 			"Tizim qaysi ko‘rsatkich ballni pasaytirganini ko‘rsatadi, lekin uning hayotdagi sababini isbotlamaydi.",
@@ -374,6 +380,12 @@ func (w *writer) value(ctx context.Context, q Query) (*Answer, error) {
 				a.Text = append(a.Text, w.say(fmt.Sprintf("%d-yilda %s edi.", year-1, show(b)), fmt.Sprintf("В %d году было %s.", year-1, show(b)), fmt.Sprintf("In %d it was %s.", year-1, show(b))))
 			}
 		}
+	}
+	if s.total {
+		a.Text = append(a.Text, w.say(
+			"Bu umumiy son: aholisi ko‘p hudud odatda yuqori turadi. Aholi soniga nisbatan o‘rin boshqacha bo‘lishi mumkin.",
+			"Это общее количество: регион с большим населением обычно стоит выше. В расчёте на жителя порядок может быть другим.",
+			"This is a total: regions with more people usually rank higher. The order per resident may differ."))
 	}
 	a.Sources = append(a.Sources, src)
 	return a, nil
@@ -572,7 +584,56 @@ func (w *writer) change(ctx context.Context, q Query, year int) (*Answer, error)
 	return a, nil
 }
 
+// districtRanking — bitta ko'rsatkich bo'yicha eng yuqori yoki eng past tumanlar.
+func (w *writer) districtRanking(ctx context.Context, q Query) (*Answer, error) {
+	if q.Metric == "" {
+		return w.none(w.say(
+			"Bu ko‘rsatkich tumanlar kesimida tizimda yo‘q. Tumanlar bo‘yicha ish haqi, ishsizlik, shifokorlar, investitsiya, ichimlik suvi va boshqa 10 ta ko‘rsatkich bor.",
+			"По районам такого показателя в системе нет. Есть зарплата, безработица, врачи, инвестиции, питьевая вода и ещё 10 показателей.",
+			"The system has no such measure by district. It has wages, unemployment, doctors, investment, drinking water and 10 more.")), nil
+	}
+	region := 0
+	if len(q.Regions) > 0 {
+		region = q.Regions[0]
+	}
+	rows, err := w.db.Query(ctx, `
+		WITH y AS (SELECT max(year) AS year FROM obs.district_observation WHERE metric = $1 AND ($2 = 0 OR year = $2))
+		SELECT m.name_uz, m.name_ru, m.name_en, m.unit_uz, y.year, d.name_uz, d.name_ru, d.name_en, d.region, o.value
+		FROM y JOIN obs.district_observation o ON o.metric = $1 AND o.year = y.year
+		JOIN ref.district d ON d.code = o.district JOIN ref.district_metric m ON m.code = $1
+		WHERE $3 = 0 OR d.region = $3
+		ORDER BY CASE WHEN $4 = 'low' THEN o.value ELSE -o.value END, d.code LIMIT 5`, q.Metric, q.Year, region, q.Order)
+	if err != nil {
+		return nil, err
+	}
+	t := &Table{Columns: []string{w.say("Tuman", "Район", "District"), w.say("Hudud", "Регион", "Region"), w.say("Qiymat", "Значение", "Value")}}
+	var m, n names
+	var unit string
+	var year, in int
+	var v float64
+	if _, err := pgx.ForEachRow(rows, []any{&m[0], &m[1], &m[2], &unit, &year, &n[0], &n[1], &n[2], &in, &v}, func() error {
+		t.Rows = append(t.Rows, []string{w.name(n), w.regionName(in), w.with(v, unit)})
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+	if len(t.Rows) == 0 {
+		return w.none(w.say("Bu yil uchun tumanlar bo‘yicha ma’lumot yo‘q.", "За этот год данных по районам нет.", "There is no district data for this year.")), nil
+	}
+	x := t.Rows[0]
+	a := w.reply(w.say(
+		fmt.Sprintf("%s, %d-yil, tumanlar va shaharlar: %s — %s (%s), %s.", w.name(m), year, map[bool]string{true: "eng past", false: "eng yuqori"}[q.Order == "low"], x[0], x[1], x[2]),
+		fmt.Sprintf("%s, %d год, районы и города: %s %s (%s), %s.", w.name(m), year, map[bool]string{true: "ниже всех", false: "выше всех"}[q.Order == "low"], x[0], x[1], x[2]),
+		fmt.Sprintf("%s, %d, districts and cities: %s is %s (%s), %s.", w.name(m), year, map[bool]string{true: "lowest", false: "highest"}[q.Order == "low"], x[0], x[1], x[2])))
+	a.Table = t
+	a.Sources = append(a.Sources, Source{"district", w.say("Tumanlar bazasi, SIAT", "База районов, SIAT", "District database, SIAT"), "/districts?metric=" + q.Metric})
+	return a, nil
+}
+
 func (w *writer) district(ctx context.Context, q Query) (*Answer, error) {
+	if q.District == 0 {
+		return w.districtRanking(ctx, q)
+	}
 	var n names
 	var region int
 	if err := w.db.QueryRow(ctx, `SELECT region, name_uz, name_ru, name_en FROM ref.district WHERE code = $1`, q.District).Scan(&region, &n[0], &n[1], &n[2]); err != nil {

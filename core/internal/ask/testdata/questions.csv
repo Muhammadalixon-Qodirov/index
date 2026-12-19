@@ -39,6 +39,23 @@ dev|How is Khorezm doing in education?|region|1733|TI||||
 dev|Compare Bukhara and Navoi|compare|1706,1712|||||
 dev|Where is unemployment highest?|ranking|||MB-006||high|
 dev|Tell me a joke|none||||||
+dev|Nega Sirdaryo eng oxirida turibdi?|weak|1724|||||
+dev|Which region has the highest poverty?|ranking|||KM-001||high|
+dev|Eng kambag'al viloyat qaysi?|ranking|||KM-001||high|
+dev|Eng boy viloyat qaysi?|ranking||DM|||high|
+dev|Farg'ona vodiysi viloyatlarini solishtir|compare|1730,1703,1714|||||
+dev|Xorazmga yordam berish uchun nima qilish kerak?|weak|1733|||||
+dev|Oxirgi 5 yilda Namangan qanday o'zgardi?|change|1714|||||
+dev|Hisob to'g'rimi, ishonsa bo'ladimi?|about||||||method
+dev|Салом, Хоразмда аҳвол қандай?|region|1733|||||
+dev|Salom|about||||||assistant
+dev|Sen kimsan?|about||||||assistant
+dev|Qaysi tumanda ishsizlik eng yuqori?|district|||||high|
+dev|Uyimga qachon gaz keladi?|none||||||
+dev|Eng kambag'al tuman qaysi?|district|||||high|
+dev|Sen ChatGPTmisan?|about||||||assistant
+dev|Xorazmning 2023 yildagi balli nechchi edi?|region|1733|||2023||
+dev|Сравни Наманган и Андижан по здравоохранению|compare|1714,1703|AS||||
 test|Jizzax haqida ma'lumot bering|region|1708|||||
 test|Navoiyning reytingi qanday, nechanchi o'rin?|region|1712|||||
 test|Qoraqalpog'istonda ekologiya ahvoli qanday?|region|1735|EK||||

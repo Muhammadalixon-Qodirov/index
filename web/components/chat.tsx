@@ -87,7 +87,7 @@ function Reply({ a, lang, t, put }: { a: Answer; lang: Lang; t: T; put: (q: stri
         })}</p>
       )}
       {a.by === "model" && <p className="note">{t("askByModel")}</p>}
-      {a.suggest && a.status !== "answered" && <><p className="note">{t("askTry")}</p><Examples list={a.suggest} put={put} /></>}
+      {a.suggest && <><p className="note">{t("askTry")}</p><Examples list={a.suggest} put={put} /></>}
     </div>
   );
 }
