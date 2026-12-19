@@ -1,0 +1,15 @@
+code,name_uz,url,provides,access,mode,in_index,note
+siat,SIAT — Milliy statistika qo'mitasi,https://siat.stat.uz,"12 yo'nalish bo'yicha hududiy ko'rsatkichlar, aholi soni",open,api,true,
+hudud_stat,Hududiy statistika portali,https://hudud.stat.uz,"Viloyat va tuman kesimidagi ko'rsatkichlar, indikatorlar katalogi",open,api,true,REST API: /api/v1
+stat_calendar,Rasmiy statistika taqvimi,https://stat.uz/uz/rasmiy-statistika/rasmiy-statistika-kalendari,Ko'rsatkichlarni e'lon qilish jadvali,open,scrape,false,Yangilash rejasini tuzish uchun
+data_egov,Ochiq ma'lumotlar portali,https://data.egov.uz,"Vazirliklarning ochiq to'plamlari: ta'lim, sog'liq, infratuzilma",open,api,true,
+lex_new,Lex.uz — yangi hujjatlar,https://lex.uz/uz/search/official,Kunlik/haftalik qabul qilingan normativ hujjatlar,open,manual,false,API yo'q; reCAPTCHA — hujjatlar oldindan yuklanadi
+lex_doc,Lex.uz — hujjat matni,https://lex.uz/docs/,Hujjat matni va rekvizitlari (topshiriqlarni ajratish),open,manual,false,reCAPTCHA
+regulation,Hujjat loyihalari portali,https://regulation.gov.uz,Muhokamadagi qaror va qonun loyihalari,open,scrape,false,
+mehnat,Yagona milliy mehnat tizimi,https://my.mehnat.uz,Rasmiy bandlik va ish o'rinlari (hududlar bo'yicha jami),agreement,mock,true,Demoda sinov ma'lumoti
+social_registry,Ijtimoiy reyestr,,Kambag'al oilalar soni va ulushi (hududlar bo'yicha jami),agreement,mock,true,Demoda sinov ma'lumoti
+oneid,OneID,https://id.egov.uz,Davlat xodimlarini autentifikatsiya qilish,permission,mock,false,Demoda OIDC mock
+eimzo,E-IMZO,https://e-imzo.uz,Muhim amallarni elektron imzo bilan tasdiqlash,permission,mock,false,Demoda imzo mock
+undp_hdr,UNDP Human Development Report,https://hdr.undp.org,Mamlakat HDI — qiyos uchun,open,manual,false,Indeks hisobiga kirmaydi
+gdl_shdi,Global Data Lab — Subnational HDI,https://globaldatalab.org/shdi,Viloyatlar bo'yicha HDI — qiyos uchun,open,manual,false,Indeks hisobiga kirmaydi
+wb_pip,Jahon banki PIP,https://pip.worldbank.org,"Gini, qashshoqlik — qiyos uchun",open,manual,false,Indeks hisobiga kirmaydi

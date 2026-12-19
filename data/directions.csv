@@ -1,0 +1,13 @@
+code,sort,name_uz,name_ru,name_en,pillar,color
+TI,1,Ta'lim va inson kapitali,Образование и человеческий капитал,Education and human capital,human,#2563eb
+DM,2,Daromad va mulk,Доходы и имущество,Income and wealth,economic,#0f766e
+AS,3,Aholi salomatligi,Здоровье населения,Public health,human,#dc2626
+MB,4,Mehnat bozori va bandlik,Рынок труда и занятость,Labour market and employment,economic,#7c3aed
+UJ,5,Uy-joy va turmush sharoiti,Жильё и условия жизни,Housing and living conditions,infrastructure,#b45309
+HI,6,Hududiy infratuzilma,Региональная инфраструктура,Regional infrastructure,infrastructure,#475569
+KM,7,Kambag'allik va ijtimoiy mahrumlik,Бедность и социальная депривация,Poverty and social deprivation,economic,#be185d
+IS,8,Institutsional sifat va boshqaruv,Институциональное качество и управление,Institutional quality and governance,institutional,#4338ca
+EK,9,Atrof-muhit va ekologiya,Окружающая среда и экология,Environment and ecology,infrastructure,#15803d
+AM,10,Avlodlararo ijtimoiy mobillik,Межпоколенческая социальная мобильность,Intergenerational social mobility,institutional,#c2410c
+XJ,11,Xavfsizlik va jinoyatchilik,Безопасность и преступность,Safety and crime,institutional,#334155
+RI,12,Raqamli infratuzilma,Цифровая инфраструктура,Digital infrastructure,infrastructure,#0891b2

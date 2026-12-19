@@ -1,0 +1,182 @@
+code,direction,ordinal,name_uz,unit_uz,orientation,optimum,status,exclusion_reason,regional_coverage,first_year,last_year,source_sheet
+TI-001,TI,1,MTT pedagog xodimlari soni,kishi,P,,active,,14,2010,2024,01_sdmx_691
+TI-002,TI,2,3-6 yoshli bolalarning maktabgacha taʼlim bilan qamrovi,%,P,,active,,14,2012,2024,02_sdmx_767
+TI-003,TI,3,Maktabgacha taʼlim tashkilotlari soni,birlik,P,,active,,14,2000,2024,03_sdmx_1409
+TI-004,TI,4,MTT oʻrinlar soni,birlik,P,,active,,14,2010,2024,04_sdmx_1420
+TI-005,TI,5,Umumtaʼlim muassasalarining oʻqituvchilari soni,kishi,P,,active,,14,2010,2024,05_sdmx_724
+TI-006,TI,6,Umumtaʼlim muassasalari soni,birlik,P,,active,,14,2000,2024,06_sdmx_829
+TI-007,TI,7,Umumtaʼlim oʻquvchilari soni (jami),kishi,P,,active,,14,2010,2024,07_sdmx_1440
+TI-008,TI,8,Oʻquvchilar — oʻgʻil bolalar,kishi,P,,active,,14,2010,2024,08_sdmx_2726
+TI-009,TI,9,Oʻquvchilar — qizlar,kishi,P,,active,,14,2010,2024,09_sdmx_2727
+TI-010,TI,10,I–IV sinf (boshlangʻich) oʻquvchilari,kishi,P,,active,,14,2003,2024,10_sdmx_3464
+TI-011,TI,11,V–IX sinf oʻquvchilari,kishi,P,,active,,14,2003,2024,11_sdmx_3465
+TI-012,TI,12,X–XI sinf oʻquvchilari,kishi,P,,active,,14,2003,2024,12_sdmx_3466
+TI-013,TI,13,9-sinf bitiruvchilari soni,kishi,P,,active,,14,2000,2024,13_sdmx_3494
+TI-014,TI,14,Kollej oʻqituvchilari soni,kishi,P,,active,,14,2010,2024,14_sdmx_1401
+TI-015,TI,15,Akademik litsey oʻquvchilari soni,kishi,P,,active,,14,2010,2024,15_sdmx_1445
+TI-016,TI,16,Akademik litseylar soni,birlik,P,,active,,14,2010,2024,16_sdmx_2733
+TI-017,TI,17,Kollejlar soni,birlik,P,,active,,14,2010,2024,17_sdmx_2734
+TI-018,TI,18,OTT bitiruvchi talabalari (jami),kishi,P,,active,,14,2000,2024,18_sdmx_694
+TI-019,TI,19,OTT bitiruvchi ayol talabalari,kishi,P,,active,,14,2003,2024,19_sdmx_695
+TI-020,TI,20,OTT bitiruvchi erkak talabalari,kishi,P,,active,,14,2003,2024,20_sdmx_696
+TI-021,TI,21,OTT shtatdagi oʻqituvchilari,kishi,P,,active,,14,2000,2024,21_sdmx_1356
+TI-022,TI,22,OTT talabalari soni (jami),kishi,P,,active,,14,2000,2024,22_sdmx_1357
+TI-023,TI,23,OTT soni,birlik,P,,active,,14,2000,2024,23_sdmx_2732
+DM-001,DM,1,DM 1-indikator (aniqlanmagan),,P,,active,,14,2015,2025,1-ilova
+DM-002,DM,2,DM 2-indikator (aniqlanmagan),,P,,active,,14,2015,2025,2-ilova
+DM-003,DM,3,DM 3-indikator (aniqlanmagan),,P,,active,,14,2015,2025,3-ilova
+DM-004,DM,4,DM 4-indikator (aniqlanmagan),,P,,active,,14,2015,2025,4-ilova
+DM-005,DM,5,DM 5-indikator (aniqlanmagan),,P,,active,,14,2015,2025,5-ilova
+DM-006,DM,6,DM 6-indikator (aniqlanmagan),,P,,active,,14,2015,2025,6-ilova
+DM-007,DM,7,DM 7-indikator (aniqlanmagan),,P,,active,,14,2017,2024,7-ilova
+DM-008,DM,8,DM 8-indikator (aniqlanmagan),,P,,active,,14,2015,2024,8-ilova
+DM-009,DM,9,DM 9-indikator (aniqlanmagan),,P,,active,,14,2015,2024,9-ilova
+DM-010,DM,10,DM 10-indikator (aniqlanmagan),,P,,active,,14,2015,2025,10-ilova
+DM-011,DM,11,DM 11-indikator (aniqlanmagan),,N,,active,,14,2015,2025,11-ilova
+DM-012,DM,12,DM 12-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,12-ilova
+DM-013,DM,13,DM 13-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,13-ilova
+AS-001,AS,1,Tug'ilganlar soni (qiz bolalar),kishi,P,,active,,14,2010,2025,01_sdmx_224
+AS-002,AS,2,Tug'ilganlar soni (o'g'il bolalar),kishi,P,,active,,14,2010,2025,02_sdmx_225
+AS-003,AS,3,Tug'ilish koeffitsienti (jami),Promille,U,23.2,active,,14,2010,2025,03_sdmx_241
+AS-004,AS,4,Tug'ilish koeffitsienti (qishloq),Promille,U,24.5,active,,14,2010,2025,04_sdmx_302
+AS-005,AS,5,Tug'ilish koeffitsienti (shahar),Promille,U,21.5,active,,14,2010,2025,05_sdmx_305
+AS-006,AS,6,O'lim koeffitsienti (jami),Promille,N,,active,,14,2010,2025,06_sdmx_229
+AS-007,AS,7,O'lim koeffitsienti (qishloq),Promille,N,,active,,14,2010,2025,07_sdmx_270
+AS-008,AS,8,O'lim koeffitsienti (shahar),Promille,N,,active,,14,2010,2025,08_sdmx_273
+AS-009,AS,9,Tug'ilishda kutilayotgan umr davomiyligi (jami),yil,P,,active,,14,2010,2024,09_sdmx_295
+AS-010,AS,10,Tug'ilishda kutilayotgan umr davomiyligi (qishloq),yil,P,,active,,14,2010,2024,10_sdmx_297
+AS-011,AS,11,Tug'ilishda kutilayotgan umr davomiyligi (shahar),yil,P,,active,,14,2010,2024,11_sdmx_300
+AS-012,AS,12,5 yoshgacha o'lgan bolalar soni (jami),kishi,P,,active,,14,2010,2024,12_sdmx_503
+AS-013,AS,13,5 yoshgacha o'lgan bolalar soni (qishloq),kishi,P,,active,,14,2010,2024,13_sdmx_513
+AS-014,AS,14,5 yoshgacha o'lgan bolalar soni (shahar),kishi,P,,active,,14,2010,2024,14_sdmx_527
+AS-015,AS,15,5 yoshgacha bolalar o'limi koeffitsienti (jami),Promille,N,,active,,14,2010,2024,15_sdmx_535
+AS-016,AS,16,5 yoshgacha bolalar o'limi koeffitsienti (qishloq),Promille,N,,active,,14,2010,2024,16_sdmx_553
+AS-017,AS,17,5 yoshgacha bolalar o'limi koeffitsienti (shahar),Promille,N,,active,,14,2010,2024,17_sdmx_557
+AS-018,AS,18,Go'daklar o'limi koeffitsienti (jami),Promille,N,,active,,14,2010,2024,18_sdmx_586
+AS-019,AS,19,Go'daklar o'limi koeffitsienti (qishloq),Promille,N,,active,,14,2010,2024,19_sdmx_605
+AS-020,AS,20,Go'daklar o'limi koeffitsienti (shahar),Promille,N,,active,,14,2010,2024,20_sdmx_610
+AS-021,AS,21,Go'daklar o'limi soni (jami),kishi,N,,active,,14,2010,2024,21_sdmx_616
+AS-022,AS,22,Go'daklar o'limi soni (qishloq),kishi,N,,active,,14,2010,2024,22_sdmx_628
+AS-023,AS,23,Go'daklar o'limi soni (shahar),kishi,N,,active,,14,2010,2024,23_sdmx_659
+AS-024,AS,24,Onalar o'limi koeffitsienti,100K tirik tug'ilganga,N,,active,,14,2010,2024,24_sdmx_662
+AS-025,AS,25,Ambulator-poliklinikalar soni (tumanlar kesimida),birlik,P,,active,,14,2010,2024,25_sdmx_1362
+AS-026,AS,26,Shifoxona muassasalari soni (tumanlar kesimida),birlik,P,,active,,14,2010,2024,26_sdmx_1418
+AS-027,AS,27,Shifoxona muassasalarining o'rinlari soni,ming birlik,P,,active,,14,2010,2024,27_sdmx_1432
+AS-028,AS,28,Shifokorlar soni,kishi,P,,active,,14,2010,2024,28_sdmx_2846
+AS-029,AS,29,Shifokorlar soni 10 000 aholiga nisbatan,10K aholiga,P,,active,,14,2010,2024,29_sdmx_3193
+AS-030,AS,30,Shifoxona o'rinlari soni 10 000 aholiga,10K aholiga,P,,active,,14,2010,2024,30_sdmx_3194
+AS-031,AS,31,Statsionarlarda davolangan bemorlarning jami soni,ming kishi,P,,active,,14,2010,2024,31_sdmx_3195
+AS-032,AS,32,1 yoshgacha bolalarni difteriyaga qarshi emlash,%,P,,active,,14,2018,2024,32_sdmx_2853
+AS-033,AS,33,1 yoshgacha bolalarni poliomiyelitga qarshi emlash,%,P,,active,,14,2018,2024,33_sdmx_2855
+AS-034,AS,34,1 yoshgacha bolalarni qizamiqqa qarshi emlash,%,P,,active,,14,2018,2024,34_sdmx_2856
+AS-035,AS,35,Yengil vaznli o'g'il bolalarning nisbati,%,N,,active,,14,2010,2024,35_sdmx_2850
+AS-036,AS,36,Yengil vaznli qiz bolalarning nisbati,%,N,,active,,14,2010,2024,36_sdmx_2851
+MB-001,MB,1,Mehnat resurslari soni,,P,,active,,14,2010,2025,01-ilova
+MB-002,MB,2,Iqtisodiy faol aholi soni,,P,,active,,14,2010,2025,02-ilova
+MB-003,MB,3,Aholining iqtisodiy faollik darajasi,,P,,active,,14,2010,2025,03-ilova
+MB-004,MB,4,Iqtisodiy nofaol aholi soni,,P,,active,,14,2010,2025,04-ilova
+MB-005,MB,5,Iqtisodiyotda bandlar soni,,P,,active,,14,2010,2025,05-ilova
+MB-006,MB,6,Ishsizlar soni,,N,,active,,14,2010,2025,06-ilova
+MB-007,MB,7,Bandlarning iqtisodiy faoliyat turlari bo'yicha taqsimlanishi,,P,,excluded,Hududlar bo'yicha qiymatlar mavjud emas,0,2010,2025,07-ilova
+MB-008,MB,8,Iqtisodiyotning davlat sektorlarida band bo'lganlar soni,,P,,active,,14,2010,2025,08-ilova
+MB-009,MB,9,Iqtisodiyotning nodavlat sektorida bandlar soni,,P,,active,,14,2010,2025,09-ilova
+MB-010,MB,10,Kichik tadbirkorlik subyektlarida band bo'lganlar soni,,P,,active,,14,2010,2024,10-ilova
+MB-011,MB,11,Kichik tadbirkorlik subyektlarining jami bandlikdagi ulushi,,P,,active,,14,2010,2024,11-ilova
+MB-012,MB,12,Kichik tadbirkorlik subyektlarining jami YaIMdagi ulushi,,P,,active,,14,2010,2024,12-ilova
+MB-013,MB,13,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni,,P,,active,,14,2015,2024,13-ilova
+MB-014,MB,14,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2026,14-ilova
+MB-015,MB,15,Yangi tashkil etilgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2025,15-ilova
+MB-016,MB,16,Tugatilgan korxona va tashkilotlar soni,yillik,N,,active,,14,2010,2025,16-ilova
+UJ-001,UJ,1,Aholi zichligi,,U,7044.6,active,,14,2010,2025,01_Aholi zichligi
+UJ-002,UJ,2,Doimiy aholi soni (jami),,P,,active,,14,2010,2026,02_Doimiy aholi soni jam
+UJ-003,UJ,3,Doimiy aholi soni (shahar),,P,,active,,14,2010,2025,03_Doimiy aholi soni sha
+UJ-004,UJ,4,Doimiy aholi soni (qishloq),,P,,active,,14,2010,2025,04_Doimiy aholi soni qis
+UJ-005,UJ,5,Qishloq aholi punktlari,,P,,active,,14,2010,2025,05_Qishloq aholi punktlar
+UJ-006,UJ,6,Shaharchalar,,P,,active,,14,2010,2025,06_Shaharchalar
+UJ-007,UJ,7,Shaharlar,,P,,active,,14,2010,2025,07_Shaharlar
+UJ-008,UJ,8,Yer maydoni,,P,,excluded,To'liqlik mezoni bajarilmagan,14,2012,2025,08_Yer maydoni
+UJ-009,UJ,9,Uy xo'jaliklarning o'rtacha kattaligi,,P,,active,,14,2010,2025,09_Uy xojaliklarning or
+UJ-010,UJ,10,Yakka tartibdagi uylar soni,,P,,active,,14,2010,2024,10_Yakka tartibdagi uylar
+UJ-011,UJ,11,Kvartira (uy)lar soni,,P,,active,,14,2010,2024,11_Kvartira uylar soni
+UJ-012,UJ,12,Uy-joy fondining umumiy maydoni,,P,,active,,14,2010,2024,12_Uy-joy fondining umumi
+UJ-013,UJ,13,Aholini o'rtacha uy-joy bilan ta'minlash darajasi,,P,,active,,14,2010,2024,13_Aholini ortacha uy-jo
+UJ-014,UJ,14,Uy-joy fondi,ommaviy mulk,P,,excluded,To'liqlik mezoni bajarilmagan,14,2014,2024,14_Uy-joy fondi ommaviy 
+UJ-015,UJ,15,Uy-joy fondi,xususiy mulk,P,,excluded,To'liqlik mezoni bajarilmagan,14,2014,2024,15_Uy-joy fondi xususiy 
+UJ-016,UJ,16,Ishga tushirilgan uy-joylar umumiy maydoni,,P,,active,,14,2010,2024,16_Ishga tushirilgan uy-j
+UJ-017,UJ,17,1000 kishiga ishga tushirilgan uy-joy maydoni,,P,,active,,14,2000,2024,17_1000 kishiga ishga tus
+UJ-018,UJ,18,Kvartiralarning ichimlik suvi bilan ta'minlanganligi,,P,,active,,14,2010,2024,18_Kvartiralarning ichiml
+UJ-019,UJ,19,Kvartiralarning issiq suv bilan ta'minlanganligi,,P,,excluded,To'liqlik mezoni bajarilmagan,14,2016,2024,19_Kvartiralarning issiq 
+UJ-020,UJ,20,Kvartiralarning kanalizatsiya bilan ta'minlanganligi,,P,,active,,14,2010,2024,20_Kvartiralarning kanali
+UJ-021,UJ,21,Kvartiralarning issiqlik bilan ta'minlanganligi,,P,,excluded,To'liqlik mezoni bajarilmagan,14,2016,2024,21_Kvartiralarning issiql
+UJ-022,UJ,22,Kvartiralarning tabiiy gaz bilan ta'minlanganligi,,P,,active,,14,2010,2024,22_Kvartiralarning tabiiy
+UJ-023,UJ,23,Tabiiy gaz iste'molchilariga berish,,P,,active,,14,2010,2024,23_Tabiiy gaz istemolchi
+UJ-024,UJ,24,Shahar hududlarida yoritish tarmog'i,,P,,active,,14,2010,2024,24_Shahar hududlarida yor
+UJ-025,UJ,25,Asosiy kapitalga investitsiyalar hajmi,yillik,P,,active,,14,2010,2024,25_Asosiy kapitalga inves
+UJ-026,UJ,26,Aholi jon boshiga asosiy kapitalga investitsiyalar,,P,,active,,14,2010,2024,26_Aholi jon boshiga asos
+UJ-027,UJ,27,Ishga tushirilgan kasalxona yotoqlari,,P,,active,,14,2010,2024,27_Ishga tushirilgan kasa
+UJ-028,UJ,28,Ishga tushirilgan poliklinika qatnovlari,,P,,active,,14,2010,2024,28_Ishga tushirilgan poli
+HI-001,HI,1,Aholi zichligi,,U,7044.6,active,,14,2010,2025,01_Aholi zichligi
+HI-002,HI,2,Qishloq aholi punktlari,,P,,active,,14,2010,2025,02_Qishloq aholi punktlari
+HI-003,HI,3,Shaharchalar,,P,,active,,14,2010,2025,03_Shaharchalar
+HI-004,HI,4,Shaharlar,,P,,active,,14,2010,2025,04_Shaharlar
+HI-005,HI,5,Kvartiralarning ichimlik suvi bilan ta'minlanganligi,,P,,active,,14,2010,2024,05_Markazlashtirilgan suv
+HI-006,HI,6,Kvartiralarning issiq suv bilan ta'minlanganligi,,P,,excluded,To'liqlik mezoni bajarilmagan,14,2016,2024,06_Issiq suv
+HI-007,HI,7,Kvartiralarning kanalizatsiya bilan ta'minlanganligi,,P,,active,,14,2010,2024,07_Kanalizatsiya
+HI-008,HI,8,Kvartiralarning issiqlik bilan ta'minlanganligi,,P,,excluded,To'liqlik mezoni bajarilmagan,14,2016,2024,08_Issiqlik
+HI-009,HI,9,Kvartiralarning tabiiy gaz bilan ta'minlanganligi,,P,,active,,14,2010,2024,09_Tabiiy gaz
+HI-010,HI,10,Tabiiy gaz iste'molchilariga berish,,P,,active,,14,2010,2024,10_Gaz iste'molchilari
+HI-011,HI,11,Shahar hududlarida yoritish tarmog'i,,P,,active,,14,2010,2024,11_Yoritish
+HI-012,HI,12,Ishga tushirilgan uy-joylar umumiy maydoni,,P,,active,,14,2010,2024,12_Ishga tushirilgan uy-joy
+HI-013,HI,13,1000 kishiga ishga tushirilgan uy-joy maydoni,,P,,active,,14,2000,2024,13_1000 kishiga uy-joy
+HI-014,HI,14,Asosiy kapitalga investitsiyalar hajmi,yillik,P,,active,,14,2010,2024,14_Asosiy kapital
+HI-015,HI,15,Aholi jon boshiga asosiy kapitalga investitsiyalar,,P,,active,,14,2010,2024,15_Aholi jon boshi kapital
+HI-016,HI,16,Ishga tushirilgan kasalxona yotoqlari,,P,,active,,14,2010,2024,16_Ishga tushirilgan kasalxona
+HI-017,HI,17,Ishga tushirilgan poliklinika qatnovlari,,P,,active,,14,2010,2024,17_Ishga tushirilgan poliklinik
+HI-018,HI,18,Doimiy aholi soni (jami),,P,,active,,14,2010,2026,18_Doimiy aholi
+KM-001,KM,1,KM 1-indikator (aniqlanmagan),,N,,active,,14,2021,2025,01-ilova
+KM-002,KM,2,KM 2-indikator (aniqlanmagan),,N,,active,,14,2015,2020,02-ilova
+KM-003,KM,3,KM 3-indikator (aniqlanmagan),,N,,active,,14,2015,2024,03-ilova
+KM-004,KM,4,KM 4-indikator (aniqlanmagan),,P,,active,,14,2015,2024,04-ilova
+KM-005,KM,5,KM 5-indikator (aniqlanmagan),,N,,active,,14,2015,2024,05-ilova
+KM-006,KM,6,KM 6-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,06-ilova
+KM-007,KM,7,KM 7-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,07-ilova
+KM-008,KM,8,KM 8-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,08-ilova
+IS-001,IS,1,Faoliyat ko'rsatayotgan korxonalar soni,,P,,active,,14,2010,2026,01_Korxonalar soni
+IS-002,IS,2,Asosiy kapitalda davlat budjeti ulushi,,P,,active,,14,2000,2024,02_Davlat budjeti ulushi
+IS-003,IS,3,Asosiy kapitalda chet el investitsiyalari ulushi,,P,,active,,14,2000,2024,03_Chet el investitsiyalari
+IS-004,IS,4,Norasmiy iqtisodiyot hajmi,,N,,active,,14,2010,2025,04_Norasmiy iqtisodiyot
+IS-005,IS,5,Yashirin iqtisodiyot hajmi,,N,,active,,14,2010,2025,05_Yashirin iqtisodiyot
+IS-006,IS,6,Jami norasmiy va yashirin iqtisodiyot hajmi,,N,,active,,14,2010,2025,06_Soya iqtisodiyot hajmi
+IS-007,IS,7,Jami norasmiy va yashirin iqtisodiyot YaHMdagi ulushi,,N,,active,,14,2010,2025,07_Soya iqtisodiyot ulushi
+EK-001,EK,1,Atmosferaga chiqarilgan ifloslantiruvchi moddalar,,N,,active,,14,2010,2024,01_Atmosfera ifloslanish
+EK-002,EK,2,Muxofaza qilinadigan tabiiy hududlar maydoni,,P,,active,,14,2010,2024,02_Muxofaza qilinadigan
+EK-003,EK,3,Energo-samaradorlik,📍 NUQTALI,P,,excluded,Faqat respublika darajasidagi qiymat — hududlar kesimi yo'q,0,,,03_Energo-samaradorlik
+EK-004,EK,4,YaIMga nisbatan yoqilg'i harajatlari ulushi,📍 NUQTALI,P,,excluded,Faqat respublika darajasidagi qiymat — hududlar kesimi yo'q,0,,,04_Yoqilgi harajatlari
+EK-005,EK,5,YaIMga nisbatan elektr energiyasi harajatlari ulushi,📍 NUQTALI,P,,excluded,Faqat respublika darajasidagi qiymat — hududlar kesimi yo'q,0,,,05_Elektr harajatlari
+EK-006,EK,6,YaIMga nisbatan issiqlik energiyasi harajatlari ulushi,📍 NUQTALI,P,,excluded,Faqat respublika darajasidagi qiymat — hududlar kesimi yo'q,0,,,06_Issiqlik harajatlari
+AM-001,AM,1,Nikohdan ajralishlar soni (jami),birlik,N,,active,,14,2010,2025,01_sdmx_230
+AM-002,AM,2,Tuzilgan nikohlar soni (jami),birlik,P,,active,,14,2010,2025,02_sdmx_243
+AM-003,AM,3,Erta nikohlar soni,birlik,N,,active,,14,2010,2024,03_sdmx_564
+AM-004,AM,4,Erta tug'ruqlar soni,kishi,N,,active,,14,2010,2024,04_sdmx_576
+AM-005,AM,5,Ko'chib kelganlar soni (jami),kishi,P,,active,,14,2010,2025,05_sdmx_238
+AM-006,AM,6,Ko'chib ketganlar soni (jami),kishi,N,,active,,14,2010,2025,06_sdmx_239
+AM-007,AM,7,16-17 yoshli doimiy aholi soni,kishi,P,,active,,14,2013,2025,07_sdmx_607
+AM-008,AM,8,18-19 yoshli doimiy aholi soni,kishi,P,,active,,14,2013,2025,08_sdmx_617
+AM-009,AM,9,20-24 yoshli doimiy aholi soni,kishi,P,,active,,14,2013,2025,09_sdmx_626
+AM-010,AM,10,25-29 yoshli doimiy aholi soni,kishi,P,,active,,14,2013,2025,10_sdmx_632
+AM-011,AM,11,O'smir (15-17 yosh) yoshdagi tug'ish darajasi,tug'ruqlarga,P,,active,,14,2010,2024,11_sdmx_664
+AM-012,AM,12,11-sinf bitiruvchilari,kishi,P,,active,,14,2010,2024,12_sdmx_777
+AM-013,AM,13,Kollejlarda bitiruvchi qizlar soni,kishi,P,,active,,14,2010,2024,13_sdmx_792
+AM-014,AM,14,Kollejlarda bitiruvchi o'g'il bolalar soni,kishi,P,,active,,14,2010,2024,14_sdmx_1399
+AM-015,AM,15,OTT bakalavriatiga qabul qilingan talabalar,kishi,P,,active,,14,2011,2024,15_sdmx_1358
+AM-016,AM,16,OTT magistraturasiga qabul qilingan talabalar,kishi,P,,active,,14,2011,2024,16_sdmx_1368
+AM-017,AM,17,Akademik litseylar soni (jami),birlik,P,,active,,14,2010,2024,17_sdmx_2733
+AM-018,AM,18,Mehnatga layoqatli yoshdagi aholi nisbati,foiz,P,,active,,14,2000,2025,18_sdmx_3130
+XJ-001,XJ,1,Ro'yxatga olingan jinoyatlar (jami),,N,,active,,14,2010,2025,01_Jami jinoyatlar
+XJ-002,XJ,2,Qasddan odam o'ldirish jinoyatlari,,N,,active,,14,2010,2025,02_Qasddan oldirish
+XJ-003,XJ,3,Ro'yxatga olingan o'g'riliklar (jami),,N,,active,,14,2010,2025,03_Ogriliklar
+XJ-004,XJ,4,Talonchilik aniqlangan shaxslar (jami),,N,,active,,14,2010,2025,04_Talonchilik
+RI-001,RI,1,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodimlar soni,,P,,active,,14,2015,2024,01_AKT xodimlar
+RI-002,RI,2,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2026,02_Faoliyatdagi korxonalar
+RI-003,RI,3,Yangi tashkil etilgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2025,03_Yangi korxonalar
+RI-004,RI,4,Tugatilgan korxona va tashkilotlar soni,yillik,N,,active,,14,2010,2025,04_Tugatilgan korxonalar
