@@ -120,6 +120,7 @@ func (s *Server) Handler() http.Handler {
 	// Tumanlar: qiymatlar ochiq, yetishmovchilik bahosi — yopiq qism.
 	handle("GET /api/v1/districts", s.listDistricts)
 	handle("GET /api/v1/districts/metrics", s.listDistrictMetrics)
+	handle("GET /api/v1/districts/values", s.districtValues)
 	handle("GET /api/v1/districts/compare", s.compareDistricts)
 	handle("GET /api/v1/districts/gaps", requirePerm(auth.PermAnalyticsRead, s.districtGaps))
 	handle("GET /api/v1/districts/{code}", s.getDistrict)

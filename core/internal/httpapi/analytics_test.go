@@ -123,6 +123,14 @@ func TestAnalyticsResponses(t *testing.T) {
 	if len(list) != 12 || len(pair) != 2 || pair[0]["code"] != 1703203.0 || pair[0]["metrics"] == nil {
 		t.Errorf("tumanlar: %d ta, solishtiruv %d ta", len(list), len(pair))
 	}
+	var vals struct {
+		Year   int
+		Values []map[string]any
+	}
+	c.do("GET", "/api/v1/districts/values?metric=DOCTORS&region=1726", nil, &vals)
+	if vals.Year != 2025 || len(vals.Values) != 12 {
+		t.Errorf("tuman qiymatlari: %d-yil, %d ta", vals.Year, len(vals.Values))
+	}
 	// Tahlil qilinmagan sikl uchun bo'sh natija emas, tushunarli xato.
 	id, err := e.runner.Run(context.Background(), calc.Request{Methodology: "1.1"})
 	if err != nil {
@@ -136,6 +144,8 @@ func TestAnalyticsResponses(t *testing.T) {
 		"/api/v1/districts/gaps?metric=DOCTORS&status=x":     400,
 		"/api/v1/districts/compare?codes=1703202":            400,
 		"/api/v1/districts/compare?codes=1703202,1":          404,
+		"/api/v1/districts/values":                           400,
+		"/api/v1/districts/values?metric=NOPE":               404,
 		"/api/v1/districts/abc":                              400,
 		"/api/v1/districts/1":                                404,
 		"/api/v1/districts/1/gaps":                           404,

@@ -223,6 +223,30 @@ func (s *Server) listDistrictMetrics(w http.ResponseWriter, r *http.Request) {
 		FROM ref.district_metric m`)
 }
 
+// districtValues bitta ko'rsatkichning barcha tumanlardagi qiymati; standart — oxirgi yil.
+func (s *Server) districtValues(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	var fields []FieldError
+	region := intParam(q.Get("region"), "region", &fields)
+	year := intParam(q.Get("year"), "year", &fields)
+	if !districtMetric.MatchString(q.Get("metric")) {
+		fields = append(fields, FieldError{"metric", "masalan DOCTORS"})
+	}
+	if len(fields) > 0 {
+		badRequest(w, r, "So'rov parametrlari noto'g'ri", fields...)
+		return
+	}
+	s.sendJSON(w, r, "Bunday ko'rsatkich yoki yil yo'q", `
+		WITH y AS (SELECT coalesce($3::int, max(year)) AS year FROM obs.district_observation WHERE metric = $1)
+		SELECT CASE WHEN count(*) > 0 THEN json_build_object('metric', $1::text, 'year', (SELECT year FROM y),
+			'values', json_agg(json_build_object('code', d.code, 'region', d.region, 'is_city', d.is_city,
+				'name', json_build_object('uz', d.name_uz, 'ru', d.name_ru, 'en', d.name_en), 'value', o.value)
+				ORDER BY o.value DESC, d.code)) END
+		FROM obs.district_observation o JOIN ref.district d ON d.code = o.district
+		WHERE o.metric = $1 AND o.year = (SELECT year FROM y) AND ($2::int IS NULL OR d.region = $2)`,
+		q.Get("metric"), region, year)
+}
+
 // districtSeries — bitta tumanning barcha ko'rsatkichlari; d — ref.district satri.
 const districtSeries = `
 	json_build_object('code', d.code, 'region', d.region, 'is_city', d.is_city,
