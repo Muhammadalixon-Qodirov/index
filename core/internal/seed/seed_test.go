@@ -18,7 +18,8 @@ func TestLoadPackage(t *testing.T) {
 	}
 	want := seed.Stats{Regions: 14, Directions: 12, Indicators: 181, Sources: 15,
 		Observations: 36456, Goalposts: 164, CompassCells: 48, Bindings: 171,
-		Districts: 206, DistrictValues: 43279, Absolute: 96}
+		Districts: 206, DistrictValues: 43279, Absolute: 96,
+		Executors: 69, Documents: 31}
 	if first != want {
 		t.Fatalf("yuklandi %+v, kutilgan %+v", first, want)
 	}

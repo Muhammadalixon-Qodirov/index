@@ -30,6 +30,7 @@ type Stats struct {
 	Bindings                                 int // SIAT to'plami ma'lum indikatorlar
 	Districts, DistrictValues                int
 	Absolute                                 int // mutlaq sonli indikatorlar
+	Executors, Documents                     int // qaror va topshiriqlar moduli
 }
 
 // Load dir katalogidan paketni o'qiydi va bazaga yozadi.
@@ -51,6 +52,8 @@ func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
 			{"kuzatuvlar", loadObservations},
 			{"chegara qiymatlari", loadGoalposts},
 			{"strategik kompas", loadCompass},
+			{"ijrochilar reyestri", loadExecutors},
+			{"hujjatlar", loadDocuments},
 		}
 		for _, s := range steps {
 			if err := s.fn(ctx, tx, dir, &st); err != nil {
