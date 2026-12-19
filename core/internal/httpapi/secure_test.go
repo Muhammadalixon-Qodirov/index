@@ -21,6 +21,7 @@ import (
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/httpapi"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/seed"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/testdb"
@@ -50,7 +51,8 @@ func newEnv(t *testing.T) *env {
 	e := &env{pool: pool, auth: auth.NewService(pool, time.Hour), runner: calc.NewRunner(pool, log)}
 	api := httpapi.New(httpapi.Options{
 		DB: pool, Logger: log, AllowedOrigins: []string{"http://localhost:3000"}, Version: "test",
-		Auth: e.auth, Signer: signer, Runner: e.runner, SessionTTL: time.Hour, Background: ctx,
+		Auth: e.auth, Signer: signer, Runner: e.runner,
+		Ingest: ingest.NewService(pool, log, ingest.NewSIAT("http://127.0.0.1:1")), SessionTTL: time.Hour, Background: ctx,
 	})
 	e.srv = httptest.NewServer(api.Handler())
 	t.Cleanup(e.srv.Close)
@@ -445,5 +447,80 @@ func TestAgencyUserNeedsOrg(t *testing.T) {
 	agency.login("idora")
 	if res := agency.do("GET", "/api/v1/admin/orgs", nil, nil); res.StatusCode != 403 {
 		t.Errorf("idora ma'muriy qismga kirdi: %d", res.StatusCode)
+	}
+}
+
+func TestQualityEndpoints(t *testing.T) {
+	e := newEnv(t)
+	anon, op, met := e.client(t), e.client(t), e.client(t)
+	op.login("operator")
+	met.login("metodolog")
+
+	if res := anon.do("GET", "/api/v1/quality/summary", nil, nil); res.StatusCode != 401 {
+		t.Errorf("anonim sifat paneli: %d", res.StatusCode)
+	}
+	if res := met.do("POST", "/api/v1/quality/scan", map[string]any{}, nil); res.StatusCode != 403 {
+		t.Errorf("metodolog skanerladi: %d", res.StatusCode)
+	}
+	var rules []map[string]any
+	anon.do("GET", "/api/v1/quality/rules", nil, &rules)
+	if len(rules) < 12 {
+		t.Errorf("TT kamida 12 qoida talab qiladi: %d", len(rules))
+	}
+	if res := op.do("POST", "/api/v1/quality/scan", map[string]any{}, nil); res.StatusCode != 200 {
+		t.Fatalf("skanerlash: %d", res.StatusCode)
+	}
+
+	var form struct{ Rows []struct{ Region int } }
+	op.do("GET", "/api/v1/ingest/manual/TI-001/2025", nil, &form)
+	if len(form.Rows) != 14 {
+		t.Fatalf("jadval: %d hudud", len(form.Rows))
+	}
+	values := []map[string]any{}
+	for _, r := range form.Rows {
+		values = append(values, map[string]any{"region": r.Region, "value": -1})
+	}
+	body := map[string]any{"indicator": "TI-001", "year": 2025, "source": "mehnat", "values": values,
+		"document": map[string]any{"title": "Xat", "number": "1", "date": "2026-01-01"}}
+	if res := op.do("POST", "/api/v1/ingest/manual", body, nil); res.StatusCode != 422 {
+		t.Errorf("manfiy jadval: %d", res.StatusCode)
+	}
+	body["quarantine"] = true
+	if res := op.do("POST", "/api/v1/ingest/manual", body, nil); res.StatusCode != 201 {
+		t.Fatalf("karantin: %d", res.StatusCode)
+	}
+	var sum struct {
+		Blocked    bool
+		Open       map[string]int
+		Directions []any
+	}
+	met.do("GET", "/api/v1/quality/summary", nil, &sum)
+	if !sum.Blocked || sum.Open["critical"] != 14 || len(sum.Directions) != 12 {
+		t.Errorf("panel: %+v", sum)
+	}
+	var issues struct {
+		Total int
+		Items []struct{ ID int64 }
+	}
+	met.do("GET", "/api/v1/quality/issues?severity=critical&limit=5", nil, &issues)
+	if issues.Total != 14 || len(issues.Items) != 5 {
+		t.Fatalf("muammolar: %d/%d", len(issues.Items), issues.Total)
+	}
+	path := "/api/v1/quality/issues/" + strconv.FormatInt(issues.Items[0].ID, 10) + "/resolve"
+	act := map[string]any{"action": "reject", "comment": "noto'g'ri kiritilgan"}
+	if res := met.do("POST", path, act, nil); res.StatusCode != 403 {
+		t.Errorf("metodolog yopdi: %d", res.StatusCode)
+	}
+	if res := op.do("POST", path, act, nil); res.StatusCode != 204 {
+		t.Errorf("operator yopishi: %d", res.StatusCode)
+	}
+	if res := op.do("POST", path, act, nil); res.StatusCode != 409 {
+		t.Errorf("ikkinchi marta yopish: %d", res.StatusCode)
+	}
+	var log, bindings []map[string]any
+	met.do("GET", "/api/v1/ingest?indicator=TI-001", nil, &log)
+	met.do("GET", "/api/v1/ingest/siat/bindings", nil, &bindings)
+	if len(log) != 1 || log[0]["user"] != "Operator" || len(bindings) != 181 {
+		t.Errorf("jurnal %v, bog'lanishlar %d", log, len(bindings))
 	}
 }

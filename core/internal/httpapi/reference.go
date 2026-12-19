@@ -152,8 +152,10 @@ func (s *Server) indicatorObservations(w http.ResponseWriter, r *http.Request) {
 	}
 	s.sendJSON(w, r, "", `
 		SELECT json_agg(json_build_object(
-			'region', o.region, 'year', o.year, 'value', o.value,
-			'origin', o.origin, 'in_baseline', o.in_baseline) ORDER BY o.region, o.year)
+			'region', o.region, 'year', o.year,
+			'value', CASE WHEN $5 = 'baseline' THEN coalesce(o.baseline_value, o.value) ELSE o.value END,
+			'origin', o.origin, 'in_baseline', o.in_baseline,
+			'revised', coalesce(o.baseline_value <> o.value, false)) ORDER BY o.region, o.year)
 		FROM obs.observation o
 		WHERE o.indicator = $1
 		  AND ($2::int IS NULL OR o.region = $2)

@@ -16,6 +16,7 @@ import (
 
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/ingest"
 	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 )
 
@@ -27,6 +28,7 @@ type Server struct {
 	auth         *auth.Service
 	signer       sign.Signer
 	runner       *calc.Runner
+	ingest       *ingest.Service
 	limiter      *limiter
 	anonLimit    int
 	cookieSecure bool
@@ -46,6 +48,7 @@ type Options struct {
 	Auth   *auth.Service
 	Signer sign.Signer
 	Runner *calc.Runner
+	Ingest *ingest.Service
 
 	// AnonymousHourlyLimit 0 bo'lsa so'rovlar chegarasi o'chiriladi.
 	AnonymousHourlyLimit int
@@ -58,7 +61,7 @@ type Options struct {
 func New(o Options) *Server {
 	s := &Server{
 		db: o.DB, log: o.Logger, origins: o.AllowedOrigins, version: o.Version,
-		auth: o.Auth, signer: o.Signer, runner: o.Runner,
+		auth: o.Auth, signer: o.Signer, runner: o.Runner, ingest: o.Ingest,
 		anonLimit: o.AnonymousHourlyLimit, cookieSecure: o.CookieSecure, trustProxy: o.TrustProxy,
 		sessionTTL: o.SessionTTL, background: o.Background,
 	}
@@ -113,6 +116,21 @@ func (s *Server) Handler() http.Handler {
 	handle("POST /api/v1/runs", requirePerm(auth.PermRunsCreate, s.createRun))
 	handle("POST /api/v1/runs/{id}/publish", requirePerm(auth.PermRunsPublish, s.publishRun))
 	handle("POST /api/v1/runs/{id}/withdraw", requirePerm(auth.PermRunsPublish, s.withdrawRun))
+
+	// Ma'lumot yig'ish va sifat nazorati.
+	handle("GET /api/v1/quality/rules", s.listRules)
+	handle("GET /api/v1/quality/summary", requirePerm(auth.PermQualityRead, s.qualitySummary))
+	handle("GET /api/v1/quality/issues", requirePerm(auth.PermQualityRead, s.listIssues))
+	handle("POST /api/v1/quality/issues/{id}/resolve", requirePerm(auth.PermDataEnter, s.resolveIssue))
+	handle("POST /api/v1/quality/scan", requirePerm(auth.PermDataEnter, s.scanQuality))
+	handle("GET /api/v1/ingest", requirePerm(auth.PermQualityRead, s.listIngests))
+	handle("GET /api/v1/ingest/manual/{indicator}/{year}", requirePerm(auth.PermDataEnter, s.manualForm))
+	handle("POST /api/v1/ingest/manual", requirePerm(auth.PermDataEnter, s.manualEntry))
+	handle("GET /api/v1/ingest/siat", requirePerm(auth.PermQualityRead, s.syncState))
+	handle("POST /api/v1/ingest/siat", requirePerm(auth.PermDataEnter, s.startSync))
+	handle("GET /api/v1/ingest/siat/bindings", requirePerm(auth.PermQualityRead, s.listBindings))
+	handle("PUT /api/v1/ingest/siat/bindings/{indicator}", requirePerm(auth.PermDataEnter, s.checkBinding))
+	handle("POST /api/v1/ingest/siat/bindings/{indicator}/confirm", requirePerm(auth.PermDataEnter, s.confirmBinding))
 
 	// Autentifikatsiya va shaxsiy kabinet.
 	handle("POST /api/v1/auth/login", s.login)

@@ -36,6 +36,7 @@ var problemTitles = map[int]string{
 	http.StatusLocked:               "Vaqtincha bloklangan",
 	http.StatusTooManyRequests:      "So'rovlar chegarasi oshdi",
 	http.StatusInternalServerError:  "Ichki xato",
+	http.StatusBadGateway:           "Tashqi manba javob bermadi",
 	http.StatusServiceUnavailable:   "Xizmat vaqtincha mavjud emas",
 }
 
