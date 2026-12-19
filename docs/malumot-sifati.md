@@ -47,8 +47,8 @@ Shu sababli qo'lda kiritilgan qiymat faqat 1.1 natijasiga ta'sir qiladi.
 
 ## SIAT yuklovchisi
 
-1. **Taklif.** Indikatorga SIAT to'plami raqami ko'rsatiladi. 77 ta indikator uchun raqamlar
-   boshlang'ich paketda bor; qolganlarini operator kiritadi.
+1. **Taklif.** Indikatorga SIAT to'plami raqami ko'rsatiladi. Qiymati bor 171 indikatorning
+   hammasi uchun taklif boshlang'ich paketda bor (`data/siat_bindings.csv`); operator uni almashtira oladi.
 2. **Solishtirish.** To'plam bazadagi qiymatlar bilan taqqoslanadi: nechta qiymat mos, nechtasi
    yangi, o'rtacha farq qancha.
 3. **Tasdiq.** Operator dalilni ko'rib bog'lanishni tasdiqlaydi. Tasdiqlanmagan to'plam yuklanmaydi.

@@ -140,7 +140,7 @@ func cmdSeed(ctx context.Context, cfg config.Config, log *slog.Logger, dir strin
 	log.Info("ma'lumot paketi yuklandi",
 		"regions", st.Regions, "directions", st.Directions, "indicators", st.Indicators,
 		"sources", st.Sources, "observations", st.Observations, "goalposts", st.Goalposts,
-		"compass_cells", st.CompassCells, "took", time.Since(start).Round(time.Millisecond))
+		"compass_cells", st.CompassCells, "siat_bindings", st.Bindings, "took", time.Since(start).Round(time.Millisecond))
 	return nil
 }
 

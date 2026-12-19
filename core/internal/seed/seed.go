@@ -14,7 +14,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strconv"
 	"strings"
 
@@ -28,6 +27,7 @@ import (
 type Stats struct {
 	Regions, Directions, Indicators, Sources int
 	Observations, Goalposts, CompassCells    int
+	Bindings                                 int // SIAT to'plami ma'lum indikatorlar
 }
 
 // Load dir katalogidan paketni o'qiydi va bazaga yozadi.
@@ -42,6 +42,7 @@ func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
 			{"yo'nalishlar", loadDirections},
 			{"manbalar", loadSources},
 			{"indikatorlar", loadIndicators},
+			{"SIAT bog'lanishlari", loadBindings},
 			{"metodologiya", loadMethodology},
 			{"kuzatuvlar", loadObservations},
 			{"chegara qiymatlari", loadGoalposts},
@@ -175,8 +176,6 @@ const MaxImputedShareFull = 0.10
 // Tadqiqot panelidagi barcha indikatorlar SIAT varaqlaridan olingan.
 const panelSource = "siat"
 
-var sdmxSheet = regexp.MustCompile(`_sdmx_(\d+)$`)
-
 func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
 	rows, err := readCSV(filepath.Join(dir, "indicators.csv"))
 	if err != nil {
@@ -197,14 +196,33 @@ func loadIndicators(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error
 			panelSource, nullable(r["source_sheet"])); err != nil {
 			return fmt.Errorf("%s: %w", r["code"], err)
 		}
-		// SIAT raqami varaq nomidan olinadi va faqat taklif sifatida yoziladi: tasdiqni operator beradi.
-		if m := sdmxSheet.FindStringSubmatch(r["source_sheet"]); m != nil {
-			if _, err := tx.Exec(ctx, `INSERT INTO ref.siat_binding (indicator, dataset) VALUES ($1, $2)
-				ON CONFLICT (indicator) DO NOTHING`, r["code"], atoi(m[1])); err != nil {
-				return err
-			}
-		}
 		st.Indicators++
+	}
+	return nil
+}
+
+// loadBindings indikatorlarning SIAT dagi rasmiy to'plamini va ruscha, inglizcha nomini yozadi
+// (tools/siat_bindings.py natijasi). Bog'lanish faqat taklif: tasdiqni operator beradi, shuning
+// uchun mavjud yozuvga tegilmaydi.
+func loadBindings(ctx context.Context, tx pgx.Tx, dir string, st *Stats) error {
+	rows, err := readCSV(filepath.Join(dir, "siat_bindings.csv"))
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		tag, err := tx.Exec(ctx, `UPDATE ref.indicator SET name_ru = $2, name_en = $3 WHERE code = $1`,
+			r["indicator"], nullable(r["name_ru"]), nullable(r["name_en"]))
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
+			return fmt.Errorf("siat_bindings.csv: noma'lum indikator %q", r["indicator"])
+		}
+		if _, err := tx.Exec(ctx, `INSERT INTO ref.siat_binding (indicator, dataset) VALUES ($1, $2)
+			ON CONFLICT (indicator) DO NOTHING`, r["indicator"], atoi(r["dataset"])); err != nil {
+			return fmt.Errorf("%s: %w", r["indicator"], err)
+		}
+		st.Bindings++
 	}
 	return nil
 }

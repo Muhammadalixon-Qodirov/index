@@ -17,7 +17,7 @@ func TestLoadPackage(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := seed.Stats{Regions: 14, Directions: 12, Indicators: 181, Sources: 14,
-		Observations: 36456, Goalposts: 164, CompassCells: 48}
+		Observations: 36456, Goalposts: 164, CompassCells: 48, Bindings: 171}
 	if first != want {
 		t.Fatalf("yuklandi %+v, kutilgan %+v", first, want)
 	}
@@ -55,6 +55,11 @@ func TestLoadPackage(t *testing.T) {
 		{"U-tipli indikatorlarda optimum", `SELECT count(*) FROM ref.indicator WHERE orientation = 'U' AND optimum IS NULL`, 0},
 		{"chegarasiz hudud", `SELECT count(*) FROM ref.region WHERE geometry IS NULL`, 0},
 		{"joriy metodologiya", `SELECT count(*) FROM ref.methodology_version WHERE is_current`, 1},
+		{"nomi noma'lum faol indikatorlar", `SELECT count(*) FROM ref.indicator WHERE status = 'active' AND name_uz LIKE '%aniqlanmagan%'`, 0},
+		{"tarjimasiz yoki SIAT to'plamisiz faol indikatorlar", `SELECT count(*) FROM ref.indicator i
+			LEFT JOIN ref.siat_binding b ON b.indicator = i.code
+			WHERE i.status = 'active' AND (i.name_ru IS NULL OR i.name_en IS NULL OR b.dataset IS NULL)`, 0},
+		{"operatorsiz tasdiqlangan bog'lanishlar", `SELECT count(*) FROM ref.siat_binding WHERE status = 'confirmed'`, 0},
 		{"tasdiqlangan chegaralar", `SELECT count(*) FROM cfg.goalpost WHERE status = 'approved'`, 164},
 	}
 	for _, c := range checks {
