@@ -25,16 +25,18 @@ type FieldError struct {
 const problemBase = "/problems/"
 
 var problemTitles = map[int]string{
-	http.StatusBadRequest:          "So'rov noto'g'ri",
-	http.StatusUnauthorized:        "Autentifikatsiya talab etiladi",
-	http.StatusForbidden:           "Ruxsat yo'q",
-	http.StatusNotFound:            "Topilmadi",
-	http.StatusMethodNotAllowed:    "Usul qo'llab-quvvatlanmaydi",
-	http.StatusConflict:            "Ziddiyat",
-	http.StatusUnprocessableEntity: "Ma'lumot tekshiruvdan o'tmadi",
-	http.StatusTooManyRequests:     "So'rovlar chegarasi oshdi",
-	http.StatusInternalServerError: "Ichki xato",
-	http.StatusServiceUnavailable:  "Xizmat vaqtincha mavjud emas",
+	http.StatusBadRequest:           "So'rov noto'g'ri",
+	http.StatusUnauthorized:         "Autentifikatsiya talab etiladi",
+	http.StatusForbidden:            "Ruxsat yo'q",
+	http.StatusNotFound:             "Topilmadi",
+	http.StatusMethodNotAllowed:     "Usul qo'llab-quvvatlanmaydi",
+	http.StatusConflict:             "Ziddiyat",
+	http.StatusUnsupportedMediaType: "Kontent turi qo'llab-quvvatlanmaydi",
+	http.StatusUnprocessableEntity:  "Ma'lumot tekshiruvdan o'tmadi",
+	http.StatusLocked:               "Vaqtincha bloklangan",
+	http.StatusTooManyRequests:      "So'rovlar chegarasi oshdi",
+	http.StatusInternalServerError:  "Ichki xato",
+	http.StatusServiceUnavailable:   "Xizmat vaqtincha mavjud emas",
 }
 
 func writeProblem(w http.ResponseWriter, r *http.Request, status int, kind, detail string, fields ...FieldError) {

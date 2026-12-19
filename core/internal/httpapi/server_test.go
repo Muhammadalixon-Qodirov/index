@@ -48,9 +48,21 @@ func TestRunEndpoints(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Anonim foydalanuvchi e'lon qilinmagan siklni ko'rmaydi.
 	var list []map[string]any
+	get(t, srv, "/api/v1/runs?methodology=1.0", &list)
+	if len(list) != 0 {
+		t.Fatalf("anonim e'lon qilinmagan siklni ko'rdi: %v", list)
+	}
+	if r := get(t, srv, "/api/v1/runs/"+strconv.FormatInt(id, 10), nil); r.StatusCode != 404 {
+		t.Fatalf("anonim e'lon qilinmagan sikl tafsiloti: %d", r.StatusCode)
+	}
+	if _, err := pool.Exec(context.Background(),
+		`UPDATE calc.run SET status = 'published', published_at = now() WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
 	res := get(t, srv, "/api/v1/runs?methodology=1.0", &list)
-	if len(list) != 1 || list[0]["status"] != "succeeded" {
+	if len(list) != 1 || list[0]["status"] != "published" {
 		t.Fatalf("runs: %v", list)
 	}
 	if cc := res.Header.Get("Cache-Control"); cc != "no-store" {

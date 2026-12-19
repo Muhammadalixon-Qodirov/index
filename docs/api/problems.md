@@ -18,7 +18,23 @@ Har bir javobda `X-Request-ID` sarlavhasi bor — murojaat qilishda shu identifi
 
 | `type` | Status | Ma'nosi |
 |---|---|---|
-| `/problems/invalid-request` | 400 | Parametr yoki so'rov tanasi noto'g'ri; tafsilot `errors` maydonida |
+| `/problems/invalid-request` | 400, 422 | Parametr yoki so'rov tanasi noto'g'ri; tafsilot `errors` maydonida |
+| `/problems/unauthenticated` | 401 | Sessiya yoki API kaliti yo'q, muddati o'tgan yoki bekor qilingan |
+| `/problems/invalid-credentials` | 401, 422 | Login yoki parol noto'g'ri; 422 — joriy parol yoki imzoni tasdiqlash paroli mos kelmadi |
+| `/problems/forbidden` | 403 | Rolda bu amal uchun huquq yo'q |
+| `/problems/csrf` | 403 | Cookie bilan kelgan o'zgartiruvchi so'rov ruxsat etilmagan manbadan |
 | `/problems/not-found` | 404 | Obyekt yoki manzil mavjud emas |
+| `/problems/results-not-published` | 404 | Rasmiy e'lon qilingan natija hali yo'q |
+| `/problems/conflict` | 409 | Bunday obyekt allaqachon mavjud |
+| `/problems/self-modification` | 409 | Administrator o'z roli yoki holatini o'zgartira olmaydi |
+| `/problems/wrong-status` | 409 | Siklning joriy holatida bu amal mumkin emas |
+| `/problems/unsupported-media-type` | 415 | So'rov tanasi `application/json` bo'lishi kerak |
+| `/problems/invalid-run` | 422 | Hisob siklini ishga tushirish parametrlari yaroqsiz |
+| `/problems/invalid-user` | 422 | Foydalanuvchi ma'lumotlari yaroqsiz |
+| `/problems/invalid-org` | 422 | Tashkilot ma'lumotlari yaroqsiz |
+| `/problems/weak-password` | 422 | Parol talablarga mos emas |
+| `/problems/signature-rejected` | 422 | Elektron imzo qabul qilinmadi |
+| `/problems/account-locked` | 423 | Ketma-ket noto'g'ri urinishlar sabab hisob vaqtincha bloklangan |
+| `/problems/rate-limited` | 429 | So'rovlar chegarasi oshdi; `Retry-After` ga qarang |
 | `/problems/database-unavailable` | 503 | Ma'lumotlar bazasi javob bermayapti (`/readyz`) |
 | `/problems/internal` | 500 | Kutilmagan xato; jurnalda `X-Request-ID` bo'yicha qidiriladi |

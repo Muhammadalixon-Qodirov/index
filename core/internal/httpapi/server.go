@@ -13,13 +13,28 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/auth"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/calc"
+	"github.com/Muhammadalixon-Qodirov/index/core/internal/sign"
 )
 
 type Server struct {
-	db      *pgxpool.Pool
-	log     *slog.Logger
-	origins []string
-	version string
+	db           *pgxpool.Pool
+	log          *slog.Logger
+	origins      []string
+	version      string
+	auth         *auth.Service
+	signer       sign.Signer
+	runner       *calc.Runner
+	limiter      *limiter
+	anonLimit    int
+	cookieSecure bool
+	trustProxy   bool
+	sessionTTL   time.Duration
+	// background — fon vazifalari (hisob sikli) konteksti: so'rov tugashi bilan bekor bo'lmaydi,
+	// server to'xtaganda bekor qilinadi.
+	background context.Context
 }
 
 type Options struct {
@@ -27,37 +42,103 @@ type Options struct {
 	Logger         *slog.Logger
 	AllowedOrigins []string
 	Version        string
+
+	Auth   *auth.Service
+	Signer sign.Signer
+	Runner *calc.Runner
+
+	// AnonymousHourlyLimit 0 bo'lsa so'rovlar chegarasi o'chiriladi.
+	AnonymousHourlyLimit int
+	CookieSecure         bool
+	TrustProxy           bool
+	SessionTTL           time.Duration
+	Background           context.Context
 }
 
 func New(o Options) *Server {
-	return &Server{db: o.DB, log: o.Logger, origins: o.AllowedOrigins, version: o.Version}
+	s := &Server{
+		db: o.DB, log: o.Logger, origins: o.AllowedOrigins, version: o.Version,
+		auth: o.Auth, signer: o.Signer, runner: o.Runner,
+		anonLimit: o.AnonymousHourlyLimit, cookieSecure: o.CookieSecure, trustProxy: o.TrustProxy,
+		sessionTTL: o.SessionTTL, background: o.Background,
+	}
+	if s.anonLimit > 0 {
+		s.limiter = newLimiter()
+	}
+	if s.sessionTTL == 0 {
+		s.sessionTTL = 12 * time.Hour
+	}
+	if s.background == nil {
+		s.background = context.Background()
+	}
+	return s
 }
 
 // Handler barcha marshrutlarni middleware zanjiri bilan qaytaradi.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
+	handle := mux.HandleFunc
 
-	mux.HandleFunc("GET /healthz", s.healthz)
-	mux.HandleFunc("GET /readyz", s.readyz)
+	handle("GET /healthz", s.healthz)
+	handle("GET /readyz", s.readyz)
 
-	mux.HandleFunc("GET /api/v1/meta", s.meta)
-	mux.HandleFunc("GET /api/v1/regions", s.listRegions)
-	mux.HandleFunc("GET /api/v1/regions/{soato}", s.getRegion)
-	mux.HandleFunc("GET /api/v1/directions", s.listDirections)
-	mux.HandleFunc("GET /api/v1/indicators", s.listIndicators)
-	mux.HandleFunc("GET /api/v1/indicators/{code}", s.getIndicator)
-	mux.HandleFunc("GET /api/v1/indicators/{code}/observations", s.indicatorObservations)
-	mux.HandleFunc("GET /api/v1/methodology/versions", s.listMethodology)
-	mux.HandleFunc("GET /api/v1/sources", s.listSources)
-	mux.HandleFunc("GET /api/v1/geo/regions", s.regionsGeoJSON)
-	mux.HandleFunc("GET /api/v1/runs", s.listRuns)
-	mux.HandleFunc("GET /api/v1/runs/{id}", s.getRun)
+	// Reyestrlar (ochiq).
+	handle("GET /api/v1/meta", s.meta)
+	handle("GET /api/v1/regions", s.listRegions)
+	handle("GET /api/v1/regions/{soato}", s.getRegion)
+	handle("GET /api/v1/directions", s.listDirections)
+	handle("GET /api/v1/indicators", s.listIndicators)
+	handle("GET /api/v1/indicators/{code}", s.getIndicator)
+	handle("GET /api/v1/indicators/{code}/observations", s.indicatorObservations)
+	handle("GET /api/v1/methodology/versions", s.listMethodology)
+	handle("GET /api/v1/sources", s.listSources)
+	handle("GET /api/v1/geo/regions", s.regionsGeoJSON)
 
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	// Natijalar (ochiq qismda — faqat rasmiy e'lon qilingan sikl).
+	handle("GET /api/v1/results/overview", s.resultsOverview)
+	handle("GET /api/v1/results/hithi", s.resultsHITHI)
+	handle("GET /api/v1/results/directions", s.resultsDirections)
+	handle("GET /api/v1/results/regions/{soato}", s.resultsRegion)
+	handle("GET /api/v1/results/iti", s.resultsITI)
+	handle("GET /api/v1/results/convergence", s.resultsConvergence)
+	handle("GET /api/v1/results/strategy", s.resultsStrategy)
+	handle("GET /api/v1/results/indicators/{code}", s.resultsIndicator)
+	handle("GET /api/v1/geo/hithi", s.geoHITHI)
+	handle("GET /api/v1/export/{dataset}", s.export)
+
+	// Hisob sikllari.
+	handle("GET /api/v1/runs", s.listRuns)
+	handle("GET /api/v1/runs/{id}", s.getRun)
+	handle("GET /api/v1/runs/{id}/signature", s.runSignature)
+	handle("POST /api/v1/runs", requirePerm(auth.PermRunsCreate, s.createRun))
+	handle("POST /api/v1/runs/{id}/publish", requirePerm(auth.PermRunsPublish, s.publishRun))
+	handle("POST /api/v1/runs/{id}/withdraw", requirePerm(auth.PermRunsPublish, s.withdrawRun))
+
+	// Autentifikatsiya va shaxsiy kabinet.
+	handle("POST /api/v1/auth/login", s.login)
+	handle("POST /api/v1/auth/logout", s.logout)
+	handle("GET /api/v1/auth/me", requireAuth(s.me))
+	handle("POST /api/v1/auth/password", requireAuth(s.changePassword))
+	handle("GET /api/v1/me/api-keys", requirePerm(auth.PermAPIKeys, s.listAPIKeys))
+	handle("POST /api/v1/me/api-keys", requirePerm(auth.PermAPIKeys, s.createAPIKey))
+	handle("DELETE /api/v1/me/api-keys/{id}", requirePerm(auth.PermAPIKeys, s.revokeAPIKey))
+
+	// Ma'muriy qism.
+	handle("GET /api/v1/admin/users", requirePerm(auth.PermUsersManage, s.listUsers))
+	handle("POST /api/v1/admin/users", requirePerm(auth.PermUsersManage, s.createUser))
+	handle("PATCH /api/v1/admin/users/{id}", requirePerm(auth.PermUsersManage, s.updateUser))
+	handle("GET /api/v1/admin/orgs", requirePerm(auth.PermUsersManage, s.listOrgs))
+	handle("POST /api/v1/admin/orgs", requirePerm(auth.PermUsersManage, s.createOrg))
+	handle("GET /api/v1/admin/audit", requirePerm(auth.PermAuditRead, s.listAudit))
+	handle("GET /api/v1/admin/audit/verify", requirePerm(auth.PermAuditRead, s.verifyAudit))
+
+	handle("/", func(w http.ResponseWriter, r *http.Request) {
 		notFound(w, r, "Bunday manzil mavjud emas")
 	})
 
 	var h http.Handler = mux
+	h = s.rateLimit(h)
+	h = s.authenticate(h)
 	h = s.cors(h)
 	h = securityHeaders(h)
 	h = s.recoverer(h)
@@ -182,6 +263,7 @@ func (s *Server) cors(next http.Handler) http.Handler {
 			h.Set("Access-Control-Allow-Origin", origin)
 			h.Set("Access-Control-Allow-Credentials", "true")
 			h.Add("Vary", "Origin")
+			h.Set("Access-Control-Expose-Headers", "X-Request-ID, RateLimit-Limit, RateLimit-Remaining, Retry-After, Content-Disposition")
 			if r.Method == http.MethodOptions {
 				h.Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE")
 				h.Set("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Request-ID, X-API-Key")

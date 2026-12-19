@@ -16,6 +16,14 @@ type Config struct {
 	AllowedOrigins  []string
 	ShutdownTimeout time.Duration
 	LogLevel        string
+
+	// CookieSecure — sessiya cookie si faqat HTTPS orqali yuboriladi (production da true).
+	CookieSecure bool
+	// TrustProxy — mijoz IP manzili X-Forwarded-For dan olinadi (faqat ishonchli proksi ortida).
+	TrustProxy bool
+	SessionTTL time.Duration
+	// AnonymousHourlyLimit — autentifikatsiyasiz mijoz (IP) uchun soatlik so'rovlar chegarasi.
+	AnonymousHourlyLimit int
 }
 
 func Load() (Config, error) {
@@ -26,7 +34,19 @@ func Load() (Config, error) {
 		AllowedOrigins:  splitList(env("INDEX_ALLOWED_ORIGINS", "http://localhost:3000")),
 		ShutdownTimeout: 15 * time.Second,
 		LogLevel:        env("INDEX_LOG_LEVEL", "info"),
+		CookieSecure:    env("INDEX_COOKIE_SECURE", "false") == "true",
+		TrustProxy:      env("INDEX_TRUST_PROXY", "false") == "true",
+		SessionTTL:      12 * time.Hour,
 	}
+	var err error
+	if c.AnonymousHourlyLimit, err = positiveInt("INDEX_ANON_HOURLY_LIMIT", 3600); err != nil {
+		return c, err
+	}
+	hours, err := positiveInt("INDEX_SESSION_TTL_HOURS", 12)
+	if err != nil {
+		return c, err
+	}
+	c.SessionTTL = time.Duration(hours) * time.Hour
 	if v := os.Getenv("INDEX_SHUTDOWN_TIMEOUT_SEC"); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil || n <= 0 {
@@ -35,6 +55,18 @@ func Load() (Config, error) {
 		c.ShutdownTimeout = time.Duration(n) * time.Second
 	}
 	return c, nil
+}
+
+func positiveInt(key string, def int) (int, error) {
+	v := os.Getenv(key)
+	if v == "" {
+		return def, nil
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n <= 0 {
+		return 0, fmt.Errorf("%s: musbat butun son kutilgan, %q berildi", key, v)
+	}
+	return n, nil
 }
 
 func env(key, def string) string {
