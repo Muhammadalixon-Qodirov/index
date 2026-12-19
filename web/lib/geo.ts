@@ -1,9 +1,10 @@
 import type { Feature } from "./api.ts";
 
-export interface Shape { id: number; d: string }
+/** x, y — eng katta qismining o'rtasi: yorliq shu yerga qo'yiladi. */
+export interface Shape { id: number; d: string; x: number; y: number }
 
 /** Chegaralarni tekis proyeksiyada (o'rta kenglik bo'yicha) SVG yo'llariga aylantiradi. */
-export function shapes(features: Feature[], width = 800): { shapes: Shape[]; width: number; height: number } {
+export function shapes(features: Feature[], width = 800, step = 0): { shapes: Shape[]; width: number; height: number } {
   const polys = features.map((f) => ({
     id: f.id,
     rings: (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat() as number[][][],
@@ -18,10 +19,39 @@ export function shapes(features: Feature[], width = 800): { shapes: Shape[]; wid
   return {
     width,
     height: Math.ceil((y1 - y0) * scale + 2 * pad),
-    shapes: polys.map((p) => ({
-      id: p.id,
-      d: p.rings.map((ring) => "M" + ring.map(([x, y]) =>
-        `${(pad + (x! - x0) * k * scale).toFixed(1)} ${(pad + (y1 - y!) * scale).toFixed(1)}`).join("L") + "Z").join(""),
-    })),
+    shapes: polys.map((p) => {
+      const rings = p.rings.map((ring) => thin(ring.map(([x, y]): Point => [pad + (x! - x0) * k * scale, pad + (y1 - y!) * scale]), step));
+      const [x, y] = centre(rings);
+      return { id: p.id, x, y, d: rings.map((ring) => "M" + ring.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L") + "Z").join("") };
+    }),
   };
+}
+
+type Point = [number, number];
+
+/** Oldingi nuqtaga step dan yaqin nuqtalarni tashlaydi; juda kichik halqa o'zgarmaydi. */
+function thin(ring: Point[], step: number): Point[] {
+  if (!step) return ring;
+  let last = ring[0]!;
+  const kept = ring.filter((p, i) => {
+    if (i && i < ring.length - 1 && Math.hypot(p[0] - last[0], p[1] - last[1]) < step) return false;
+    last = p;
+    return true;
+  });
+  return kept.length < 4 ? ring : kept;
+}
+
+/** Yuzasi eng katta halqaning og'irlik markazi. */
+function centre(rings: Point[][]): Point {
+  let best: { area: number; at: Point } = { area: 0, at: rings[0]?.[0] ?? [0, 0] };
+  for (const ring of rings) {
+    let [area, x, y] = [0, 0, 0];
+    ring.forEach(([ax, ay], i) => {
+      const [bx, by] = ring[(i + 1) % ring.length]!;
+      const cross = ax * by - bx * ay;
+      area += cross / 2; x += (ax + bx) * cross; y += (ay + by) * cross;
+    });
+    if (Math.abs(area) > best.area) best = { area: Math.abs(area), at: [Math.round(x / (6 * area)), Math.round(y / (6 * area))] };
+  }
+  return best.at;
 }
