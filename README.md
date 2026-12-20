@@ -7,7 +7,14 @@
 
 **Hududlarning ijtimoiy tabaqalashuvini monitoring qilish va strategik tartibga solish axborot tizimi.**
 
-Ishlab turgan sayt: **<https://index.xous.uz>** (o'zbek, rus va ingliz tillarida, ro'yxatdan o'tish shart emas)
+## 🌐 Jonli sayt: [index.xous.uz](https://index.xous.uz)
+
+O'zbek, rus va ingliz tillarida, ro'yxatdan o'tish shart emas.
+[Xarita](https://index.xous.uz/uz/map) ·
+[Tumanlar](https://index.xous.uz/uz/districts) ·
+[Solishtirish](https://index.xous.uz/uz/compare) ·
+[Yordamchi](https://index.xous.uz/uz/ask) ·
+[Metodologiya](https://index.xous.uz/uz/methodology)
 
 [![Bosh sahifa](docs/rasmlar/bosh-sahifa.webp)](https://index.xous.uz)
 
@@ -21,6 +28,26 @@ yetkazib, ular bilan tanishilganini nazorat qiladi.
 | ![Hududlar xaritasi](docs/rasmlar/xarita.webp) Xarita: istalgan ko‘rsatkich, yil va hudud kartasi | ![Hudud sahifasi](docs/rasmlar/hudud-xorazm.webp) Hudud sahifasi |
 | ![Tumanlar xaritasi](docs/rasmlar/tumanlar.webp) 206 tuman va shahar xaritasi: 15 ko‘rsatkich, 2010–2025 | ![Tengsizlik](docs/rasmlar/tengsizlik.webp) Hududlar orasidagi tengsizlik |
 | ![Yordamchi](docs/rasmlar/yordamchi.webp) Savolga javob beruvchi yordamchi |
+
+## Nimani aniqladik
+
+- **Viloyat o'rtachasi muammoni yashiradi.** Qarshi shahrida 10 000 aholiga 99,5 shifokor, shu viloyatdagi
+  Ko'kdala tumanida 5,6 (2025). O'xshash tumanlar darajasiga yetish uchun Ko'kdalaga taxminan 175 shifokor kerak
+  (yuqori chegara: aholi qo'shni shaharda ham davolanadi).
+- **Amaldagi reyting aholi soniga bog'liq** (Spearman 0,90): ko'p ko'rsatkich umumiy sonda. Aholi boshiga
+  hisoblansa, Navoiy 13-o'rindan 2-o'ringa chiqadi, Samarqand 4-o'rindan 14-o'ringa tushadi. Tuzatilgan 1.2
+  loyihasi tayyor, qaror metodologniki.
+
+## Qanday tekshirdik
+
+| Savol | Natija |
+|---|---|
+| Hisob to'g'rimi? | Metodologiya hisoboti qayta hosil qilindi: ITI farqi ko'pi bilan 0,066 ball (`make verify`) |
+| Vaznlar o'zgarsa-chi? | Tasodifiy vaznlarda o'rinlar ko'pi bilan 1 taga siljiydi |
+| Prognoz xatosi qancha? | 2021–2025-yillarda 1 yil oldinga o'rtacha 1,5 ball; "o'zgarmaydi" degan oddiy taxmin bilan teng |
+| Xato ma'lumot topiladimi? | Ataylab kiritilgan 10 barobar xatoning 90 foizi topildi |
+
+Batafsil: [tahlil modellari](docs/tahlil.md), [metodologiya](docs/metodologiya.md).
 
 ## Tuzilishi
 
