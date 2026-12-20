@@ -94,6 +94,9 @@ func TestQuestions(t *testing.T) {
 		}
 		total[r["split"]]++
 		u := reader.Read(r["question"], nil, 0)
+		if u.Final && !same(u.Query, r) {
+			t.Logf("modelsiz noto'g'ri: %q", r["question"])
+		}
 		if same(u.Query, r) {
 			right[r["split"]]++
 			continue
@@ -104,6 +107,28 @@ func TestQuestions(t *testing.T) {
 		t.Logf("%s: %d/%d", split, right[split], n)
 		if right[split] < least[split] {
 			t.Errorf("%s: kamida %d kutilgan", split, least[split])
+		}
+	}
+}
+
+// TestCompound ko'p qismli savol modelga, sodda savol qoidalarga borishini tekshiradi.
+func TestCompound(t *testing.T) {
+	reader := testReader(t)
+	for q, simple := range map[string]bool{
+		"Xorazmning zaif tomonlari nima?":                           true,
+		"Samarqand va Buxoroni solishtir":                           true,
+		"Ichimlik suvi bo'yicha qanday topshiriqlar bor?":           true,
+		"Qaysi tumanda ishsizlik eng yuqori?":                       true,
+		"What are the weak points of Khorezm?":                      true,
+		"Eng kambag'al viloyatga qanday topshiriqlar berilgan?":     false,
+		"Eng kambag'al viloyatning zaif tomonlari nima?":            false,
+		"Buxoroda ishsizlik bilan internet qanday?":                 false,
+		"Qaysi tumanda ishsizlik yuqori va u yerda ish haqi qancha": false,
+		"Xorazm va Navoiyni solishtir, zaif tomonlarini ham ayt":    false,
+		"Toshkentda dollar kursi qancha va ishsizlik qanday?":       false,
+	} {
+		if u := reader.Read(q, nil, 0); u.Final != simple {
+			t.Errorf("%q: modelsiz=%v, kutilgan %v (%+v)", q, u.Final, simple, u.Query)
 		}
 	}
 }

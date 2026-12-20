@@ -178,7 +178,9 @@ func (r *Reader) read(question string, prev *Query, home int) Understanding {
 				q.Order = map[bool]string{true: "low", false: "high"}[low]
 			}
 		}
-		return Understanding{Query: q, Sure: true}
+		// «Eng kambag'al viloyatga qanday topshiriqlar bor?»: avval hududni topish kerak, buni model rejalaydi.
+		plain := !amount && !change && !low && !high && !take(ws, "=eng|=самый|=самого|=самом|=самой|=most|poorest|richest")
+		return Understanding{Query: q, Sure: true, clear: plain}
 	}
 	method, sources, meaning := take(ws, askMethod), take(ws, askSources), take(ws, askMeaning)
 	term := ""
@@ -189,7 +191,7 @@ func (r *Reader) read(question string, prev *Query, home int) Understanding {
 		}
 	}
 	if x := first(ws, nationalStems); x != "" {
-		return Understanding{Query: Query{Topic: TopicNational, Indicator: x, Year: q.Year}, Sure: true}
+		return Understanding{Query: Query{Topic: TopicNational, Indicator: x, Year: q.Year}, Sure: true, clear: true}
 	}
 	times := take(ws, askTimes)
 	gap := take(ws, askGap)
@@ -230,7 +232,7 @@ func (r *Reader) read(question string, prev *Query, home int) Understanding {
 		if q.Order == "" {
 			q.Order = "high"
 		}
-		return Understanding{Query: q, Sure: true}
+		return Understanding{Query: q, Sure: true, clear: metric != ""}
 	}
 
 	sure := true
@@ -300,6 +302,9 @@ func (r *Reader) read(question string, prev *Query, home int) Understanding {
 	}
 	// «Eng kambag'al viloyatning zaif tomonlari», «ishsizlik va internet»: bitta so'rovga sig'maydi.
 	mixed := !named && q.Indicator != "" && (weak || strong || q.Why || q.Advice) || high && low || best && weak || twice
+	if weak || strong {
+		take(ws, "tomon|сторон|=side|=sides|=point|=points")
+	}
 	take(ws, fillers)
 	clear := false
 	if rest := leftover(ws); len(rest) > 0 {
