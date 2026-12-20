@@ -131,7 +131,8 @@ func (s *Service) catalog(ctx context.Context) (Catalog, error) {
 	}
 	rows, err = s.db.Query(ctx, `
 		SELECT code, direction, orientation::text, ARRAY[name_uz, coalesce(name_ru, ''), coalesce(name_en, '')]
-		FROM ref.indicator WHERE status = 'active' ORDER BY direction, ordinal`)
+		FROM ref.indicator i WHERE status <> 'excluded' OR EXISTS (SELECT 1 FROM ref.headline h WHERE h.indicator = i.code)
+		ORDER BY direction, ordinal`)
 	if err != nil {
 		return c, err
 	}

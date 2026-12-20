@@ -64,7 +64,7 @@ func (w *writer) answer(ctx context.Context, q Query) (*Answer, error) {
 	case TopicDistrict:
 		return w.district(ctx, q)
 	case TopicDocuments:
-		return w.documents(ctx, q)
+		return w.documentsWithValue(ctx, q)
 	case TopicAbout:
 		return w.about(q), nil
 	}

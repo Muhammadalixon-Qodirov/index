@@ -45,7 +45,11 @@ var indicatorStems = []entry{
 	{"KM-001", "kambagal|бедн|=poor|=poorest|poverty|kambagallik daraja|kambagallik foiz|уров бедност|уровен бедност|poverty rate|poverty level"},
 	{"KM-002", "kam taminlangan|малообеспечен"},
 	{"KM-005", "pensiya miqdor|ortacha pensiya|oylik pensiya|размер пенси|средн пенси|average pension"},
-	{"MB-006", "ishsiz|безработ|unemploy"},
+	{"MB-006", "ishsizlar son|число безработ|численност безработ|количеств безработ|number of unemployed"},
+	{"MB-017", "ishsiz|безработ|unemploy"},
+	{"RI-006", "mobil aloqa|mobil abonent|мобильн связ|мобильн абонент|mobile"},
+	{"RI-005", "internet|интернет"},
+	{"DM-014", "inflyatsiya|narx osish|narxlar indeks|istemol narx|инфляц|рост цен|потребительск цен|inflation|consumer price"},
 	{"MB-003", "iqtisodiy faollik|экономическ активн"},
 	{"MB-014", "korxona|предприят|enterprise|compan"},
 	{"AS-029", "shifokor|vrach|врач|doctor|physician"},
@@ -91,6 +95,7 @@ const (
 	askForecast = "prognoz|bashorat|kelajak|kelgusi|keladi yil|kelas yil|boladi|kutilyap|kutilmoqda|прогноз|будущ|ожида|=будет|forecast|predict|future|=will|expect"
 	askRisk     = "xavf zona|xavfli hudud|xavf ostida|xatar|зон риск|зона риск|риск|risk"
 	askDocs     = "qaror|farmon|topshiriq|qonun|hujjat|постановлен|указ|поручен|закон|документ|решени|decree|resolution|assignment|law|=laws|document"
+	askAmount   = "qancha|nechchi|necha|сколько|каков|how much|how many|=what =is"
 	askWeak     = "zaif|kamchilik|muammo|orqada|oqsa|слаб|проблем|отста|weak|problem|lagging|behind"
 	askStrong   = "kuchli|yutuq|ustun|afzal|сильн|достижен|преимуществ|strong|strength|advantage"
 	askCompare  = "solishtir|taqqosla|qiyosla|=yoki|сравни|сопостав|сравнен|=или|compare|comparison|versus|=vs|=or"

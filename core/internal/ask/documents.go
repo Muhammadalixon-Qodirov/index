@@ -105,3 +105,27 @@ func cut(s string, limit int) string {
 	}
 	return t + " …"
 }
+
+// documentsWithValue hujjat bandlarini va savolda ko'rsatkich ham so'ralgan bo'lsa, uning qiymatini qaytaradi.
+func (w *writer) documentsWithValue(ctx context.Context, q Query) (*Answer, error) {
+	a, err := w.documents(ctx, q)
+	if err != nil {
+		return nil, err
+	}
+	if len(a.Quotes) > 0 {
+		a.Text = append(a.Text, w.say("Bu huquqiy maslahat emas.", "Это не юридическая консультация.", "This is not legal advice."))
+	}
+	if q.Indicator == "" {
+		return a, nil
+	}
+	v, err := w.value(ctx, q)
+	if err != nil {
+		return nil, err
+	}
+	a.Text = append(v.Text, a.Text...)
+	a.Sources = append(v.Sources, a.Sources...)
+	if v.Status == Answered {
+		a.Status = Answered
+	}
+	return a, nil
+}

@@ -138,6 +138,9 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	if docs {
 		q.Direction = first(ws, directionStems)
 		q.Topic, q.Words = TopicDocuments, searchWords(ws)
+		if len(q.Regions) > 0 && take(ws, askAmount) {
+			q.Indicator = first(ws, indicatorStems) // «qancha va qanday qarorlar bor?»: javobda qiymat ham bo'ladi
+		}
 		return Understanding{Query: q, Sure: true}
 	}
 	method, sources, meaning := take(ws, askMethod), take(ws, askSources), take(ws, askMeaning)

@@ -37,7 +37,7 @@ dev|Как изменилось неравенство между региона
 dev|Which region ranks first?|ranking|||||high|
 dev|How is Khorezm doing in education?|region|1733|TI||||
 dev|Compare Bukhara and Navoi|compare|1706,1712|||||
-dev|Where is unemployment highest?|ranking|||MB-006||high|
+dev|Where is unemployment highest?|ranking|||MB-017||high|
 dev|Tell me a joke|none||||||
 dev|Nega Sirdaryo eng oxirida turibdi?|weak|1724|||||
 dev|Which region has the highest poverty?|ranking|||KM-001||high|

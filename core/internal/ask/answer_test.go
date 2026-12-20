@@ -178,6 +178,12 @@ func TestDocuments(t *testing.T) {
 			t.Errorf("%+v", x)
 		}
 	}
+	// Bitta savolda ham qiymat, ham hujjat so'ralsa, ikkalasi ham manbasi bilan qaytadi.
+	a, err = s.Ask(ctx, "Sirdaryoda kambag'allik darajasi qancha va qanday qarorlar bor?", "uz", nil, Asker{})
+	if err != nil || a.Status != Answered || len(a.Quotes) == 0 || len(a.Sources) != len(a.Quotes)+1 ||
+		a.Sources[0].Kind != "indicator" || !strings.Contains(a.Text[0], "Sirdaryo viloyati") {
+		t.Errorf("%+v %v", a, err)
+	}
 }
 
 // TestModel model faqat savolni tushunishda ishlatilishini va uning javobi tekshirilishini sinaydi.
