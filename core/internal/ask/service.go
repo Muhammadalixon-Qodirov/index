@@ -82,6 +82,7 @@ type Answer struct {
 type Asker struct {
 	Analytics bool // prognoz va xavf zonalari
 	Region    int
+	Model     func() bool // til modeli uchun ruxsat qoldimi; nil — cheklanmagan
 }
 
 type Service struct {
@@ -174,7 +175,7 @@ func (s *Service) Ask(ctx context.Context, question, lang string, prev *Query, w
 	var answers []*Answer
 	var tools []string
 	by, lost := "model", false
-	if s.model != nil && !u.Final {
+	if s.model != nil && !u.Final && (who.Model == nil || who.Model()) {
 		if steps := s.plan(ctx, question, prev, u, f, reader); steps != nil {
 			if queries, answers, tools, lost, err = s.run(ctx, w, steps, u.Query, question); err != nil {
 				return nil, err

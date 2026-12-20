@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState, useTransition, type ComponentProps } from "react";
+import { useEffect, useRef, useState, useTransition, type ComponentProps } from "react";
 import { LANGS, translator, type Lang } from "@/lib/i18n";
 
 /** Ichki havola: tanlangan yil barcha bo'limlarda saqlanadi. */
@@ -12,25 +12,41 @@ export function L({ href, ...rest }: Omit<ComponentProps<typeof Link>, "href"> &
   return <Link href={to} {...rest} />;
 }
 
-const PAGES = [["home", ""], ["map", "/map"], ["matrix", "/matrix"], ["inequality", "/inequality"], ["directions", "/directions"],
-  ["indicators", "/indicators"], ["compare", "/compare"], ["districts", "/districts"], ["ask", "/ask"], ["methodology", "/methodology"],
-  ["sources", "/data"]] as const;
+const MAIN = [["home", ""], ["map", "/map"], ["compare", "/compare"], ["inequality", "/inequality"], ["districts", "/districts"]] as const;
+const MORE = [["directions", "/directions"], ["indicators", "/indicators"], ["matrix", "/matrix"], ["methodology", "/methodology"], ["sources", "/data"]] as const;
 
 export function Nav({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const more = useRef<HTMLDetailsElement>(null);
+  const on = (slug: string) => (slug ? path.startsWith(`/${lang}${slug}`) : path === `/${lang}`);
+  const close = () => { setOpen(false); if (more.current) more.current.open = false; };
+  const item = ([key, slug]: (typeof MAIN | typeof MORE)[number]) => (
+    <li key={key}><L href={`/${lang}${slug}`} aria-current={on(slug) ? "page" : undefined} onClick={close}>{t(key)}</L></li>
+  );
+  useEffect(() => {
+    const away = (e: Event) => {
+      const d = more.current;
+      if (d?.open && (e instanceof KeyboardEvent ? e.key === "Escape" : !d.contains(e.target as Node))) d.open = false;
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", away);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", away); };
+  }, []);
   return (
     <nav className="nav" aria-label={t("menu")}>
       <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-list" onClick={() => setOpen(!open)}>
         {t("menu")}
       </button>
       <ul id="nav-list" data-open={open}>
-        {PAGES.map(([key, slug]) => {
-          const href = `/${lang}${slug}`;
-          const on = slug ? path.startsWith(href) : path === href;
-          return <li key={key}><L href={href} aria-current={on ? "page" : undefined} onClick={() => setOpen(false)}>{t(key)}</L></li>;
-        })}
+        {MAIN.map(item)}
+        <li className="more">
+          <details ref={more}>
+            <summary data-on={MORE.some(([, slug]) => on(slug)) || undefined}>{t("navMore")}</summary>
+            <ul>{MORE.map(item)}</ul>
+          </details>
+        </li>
       </ul>
     </nav>
   );

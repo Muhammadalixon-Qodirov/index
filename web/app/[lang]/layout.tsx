@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { Assistant } from "@/components/assistant";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme";
 import { L, LangSwitch, Nav, YearSelect } from "@/components/nav";
@@ -42,11 +43,11 @@ export default async function Layout({ children, params }: Props) {
                 <Logo />
                 <b>INDEX</b><span>{t("full")}</span>
               </L>
-              <form className="quick" role="search" action={`/${lang}/search`}>
-                <input type="search" name="q" aria-label={t("searchHint")} placeholder={t("search")} />
-              </form>
               {run && <YearSelect lang={lang} first={run.first_year} last={run.last_year} />}
               <LangSwitch lang={lang} />
+              <Link className="icon" href={`/${lang}/search`} prefetch={false} aria-label={t("searchHint")} title={t("search")}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+              </Link>
               <ThemeToggle lang={lang} theme={theme} />
               <Link className="cabinet-link" href={`/${lang}/cabinet`} prefetch={false}>{cabinetText(lang)("cabinet")}</Link>
             </div>
@@ -58,6 +59,7 @@ export default async function Layout({ children, params }: Props) {
           {run && <p>{t("official")}: {t("methodologyV")} {run.methodology}, {t("run")} №{run.id}, <span className="mono">{run.input_hash.slice(0, 12)}</span></p>}
           <p>{t("license")} {t("boundaries")}</p>
         </footer>
+        {run && <Assistant lang={lang} years={[run.first_year, run.last_year]} />}
       </body>
     </html>
   );

@@ -2,58 +2,131 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { lastQuery, numeric, sourceHref, type Answer, type Part } from "@/lib/ask";
+import { fromStore, lastQuery, numeric, sourceHref, STORE, toStore, type Answer, type Part, type Turn } from "@/lib/ask";
 import { translator, type Lang, type T } from "@/lib/i18n";
 import { send } from "@/lib/send";
 
-interface Turn { id: number; question: string; answer?: Answer; error?: string }
-
 const LIMIT = 500;
+const FEW = 5;
 
-export function Chat({ lang, years }: { lang: Lang; years: [number, number] }) {
+const stamp = (at: number) => {
+  const d = new Date(at), two = (n: number) => String(n).padStart(2, "0");
+  return `${two(d.getDate())}.${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`;
+};
+
+/** Suhbat: alohida sahifada ham, suzuvchi oynada ham shu ishlaydi. Tarix ikkalasi uchun umumiy. */
+export function Chat({ lang, years, compact = false }: { lang: Lang; years: [number, number]; compact?: boolean }) {
   const t = translator(lang);
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [chat, setChat] = useState("");
+  const [past, setPast] = useState(false);
+  const [left, setLeft] = useState<number>();
   const [text, setText] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const seen = useRef<string>("");
   const busy = turns.some((x) => !x.answer && !x.error);
-  const last = useRef<HTMLLIElement>(null);
+  const here = turns.filter((x) => x.chat === chat);
+  const context = here.findLast((x) => x.answer && x.answer.query.topic !== "none");
+
+  // Saqlangan tarix faqat brauzerda bor, shuning uchun sahifa ochilgach o'qiladi.
+  useEffect(() => {
+    let old: Turn[] = [];
+    try { old = fromStore(localStorage.getItem(STORE)); } catch { /* saqlash o'chirilgan */ }
+    setTurns(old);
+    setChat(old.at(-1)?.chat ?? crypto.randomUUID());
+    if (compact) input.current?.focus();
+  }, [compact]);
 
   useEffect(() => {
-    if (turns.length) last.current?.scrollIntoView({ block: "nearest" });
-  }, [turns]);
+    const at = here.at(-1);
+    if (!at || past) return;
+    const mark = `${at.id}${at.answer ? 1 : 0}`;
+    if (seen.current === mark) return;
+    seen.current = mark;
+    document.getElementById(`turn-${at.id}`)?.scrollIntoView({ block: at.answer ? "start" : "nearest" });
+  });
+
+  function save(list: Turn[]) {
+    try { localStorage.setItem(STORE, JSON.stringify(toStore(list))); } catch { /* joy yo'q yoki o'chirilgan */ }
+  }
 
   async function put(raw: string) {
     const question = raw.trim();
-    if (!question || busy) return;
-    const id = turns.length;
+    if (!question || busy || !chat) return;
+    const turn: Turn = { id: crypto.randomUUID(), chat, at: Date.now(), question };
     setText("");
-    setTurns((all) => [...all, { id, question }]);
-    const previous = lastQuery(turns.map((x) => x.answer));
+    setPast(false);
+    setTurns((all) => [...all, turn]);
+    const previous = lastQuery(here.map((x) => x.answer));
     const res = await send(lang, "POST", "/ask", { question, lang, ...(previous ? { previous } : {}) });
-    setTurns((all) => all.map((x) => (x.id === id ? { ...x, ...(res.ok ? { answer: res.data as Answer } : { error: res.message }) } : x)));
+    if (res.ok) setLeft(res.left);
+    const done: Turn = { ...turn, ...(res.ok ? { answer: res.data as Answer } : { error: res.message }) };
+    setTurns((all) => {
+      const next = all.map((x) => (x.id === turn.id ? done : x));
+      save(next);
+      return next;
+    });
   }
 
-  const examples = [t("askExample1"), t("askExample2"), t("askExample3"), t("askExample4"), t("askExample5"), t("askExample6")];
+  function fresh() {
+    setChat(crypto.randomUUID());
+    setPast(false);
+    input.current?.focus();
+  }
+
+  function show(x: Turn) {
+    setChat(x.chat);
+    setPast(false);
+    seen.current = "";
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(`turn-${x.id}`)?.scrollIntoView({ block: "start" })));
+  }
+
+  const examples = [t("askExample1"), t("askExample2"), t("askExample7"), t("askExample3"), t("askExample5"), t("askExample6")];
+  const history = toStore(turns).reverse();
   return (
-    <section className="section chat">
-      {turns.length === 0 && (
-        <div><h2>{t("askExamples")}</h2><Examples list={examples} put={put} /></div>
-      )}
-      <ol className="turns" aria-live="polite" aria-busy={busy}>
-        {turns.map((x, i) => (
-          <li key={x.id} ref={i === turns.length - 1 ? last : undefined}>
-            <p className="question"><span className="sr">{t("yourQuestion")}: </span>{x.question}</p>
-            {x.answer ? <Reply a={x.answer} lang={lang} t={t} put={put} /> : x.error
-              ? <p className="warn" role="alert">{x.error}</p> : <p className="note thinking"><i /><i /><i />{t("askWait")}</p>}
-          </li>
-        ))}
-      </ol>
+    <section className="section chat" data-compact={compact || undefined}>
+      <div className="chat-tools">
+        <button type="button" aria-pressed={past} onClick={() => setPast(!past)}>{t("askHistory")}{history.length > 0 && ` (${history.length})`}</button>
+        <button type="button" onClick={fresh} disabled={busy || !here.length}>{t("askNew")}</button>
+      </div>
+      <div className="chat-body">
+        {past ? (
+          history.length === 0 ? <p className="note">{t("askNoHistory")}</p> : (
+            <>
+              <ul className="history">{history.map((x) => (
+                <li key={x.id}><button type="button" onClick={() => show(x)}>{x.question}<time dateTime={new Date(x.at).toISOString()}>{stamp(x.at)}</time></button></li>
+              ))}</ul>
+              <button type="button" className="clear" onClick={() => { setTurns([]); save([]); fresh(); }}>{t("askClear")}</button>
+            </>
+          )
+        ) : (
+          <>
+            {here.length === 0 && <div><h2>{t("askExamples")}</h2><Examples list={compact ? examples.slice(0, 4) : examples} put={put} /></div>}
+            <ol className="turns" aria-live="polite" aria-busy={busy}>
+              {here.map((x) => (
+                <li key={x.id} id={`turn-${x.id}`}>
+                  <p className="question"><span className="sr">{t("yourQuestion")}: </span>{x.question}</p>
+                  {x.answer ? <Reply a={x.answer} lang={lang} t={t} put={put} /> : x.error
+                    ? <p className="warn" role="alert">{x.error}</p> : <p className="note thinking"><i /><i /><i />{t("askWait")}</p>}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </div>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); void put(text); }}>
-        <label className="field">{t("askLabel")}
-          <input name="question" value={text} maxLength={LIMIT} autoComplete="off" onChange={(e) => setText(e.target.value)} placeholder={examples[1]} />
+        {context && !past && <p className="context"><span>{t("askContext")}: {context.question}</span>
+          <button type="button" onClick={fresh} aria-label={t("askNew")} title={t("askNew")}>×</button></p>}
+        <label className="field"><span className={compact ? "sr" : undefined}>{t("askLabel")}</span>
+          <input ref={input} name="question" value={text} maxLength={LIMIT} autoComplete="off" onChange={(e) => setText(e.target.value)} placeholder={context ? t("askMore") : examples[1]} />
         </label>
         <button className="button solid" disabled={busy || !text.trim()}>{t("askSend")}</button>
       </form>
-      <p className="note">{t("askScope").replace("{years}", years.join("–"))}</p>
+      <p className="note">
+        {left !== undefined && left <= FEW && <b>{t("askLeft").replace("{n}", String(left))} </b>}
+        {text.length > LIMIT - 100 && <b>{text.length}/{LIMIT} </b>}
+        {t(compact ? "askScopeShort" : "askScope").replace("{years}", years.join("–"))}
+      </p>
     </section>
   );
 }

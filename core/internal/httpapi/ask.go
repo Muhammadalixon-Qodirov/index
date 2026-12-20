@@ -16,7 +16,9 @@ import (
 const (
 	maxQuestion = 500
 	// askHourlyLimit — umumiy chegaradan tashqari, bitta mijozning savollari uchun.
-	askHourlyLimit = 600
+	askHourlyLimit = 200
+	// modelHourlyLimit — til modeli ishlatiladigan savollar. Tugasa, savolga qoidalar javob beradi.
+	modelHourlyLimit = 40
 )
 
 // askQuestion yordamchiga savol beradi. Ochiq: javob rasmiy natija va tekshirilgan hujjatlardan olinadi,
@@ -36,20 +38,26 @@ func (s *Server) askQuestion(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p := principal(r.Context())
+	who := ask.Asker{Analytics: p.Can(auth.PermAnalyticsRead)}
+	if p != nil && p.Region != nil {
+		who.Region = *p.Region
+	}
 	if s.limiter != nil {
-		key := "ask:" + s.clientIP(r)
+		key := s.clientIP(r)
 		if p != nil {
-			key = "ask:user:" + strconv.FormatInt(p.UserID, 10)
+			key = "user:" + strconv.FormatInt(p.UserID, 10)
 		}
-		if ok, _, wait := s.limiter.allow(key, askHourlyLimit); !ok {
+		who.Model = func() bool {
+			ok, _, _ := s.limiter.allow("model:"+key, modelHourlyLimit)
+			return ok
+		}
+		ok, left, wait := s.limiter.allow("ask:"+key, askHourlyLimit)
+		w.Header().Set("X-Questions-Remaining", strconv.Itoa(left))
+		if !ok {
 			w.Header().Set("Retry-After", strconv.Itoa(int(wait.Seconds())+1))
 			writeProblem(w, r, http.StatusTooManyRequests, "rate-limited", "Savollar juda ko'p. Biroz kutib, qayta urinib ko'ring")
 			return
 		}
-	}
-	who := ask.Asker{Analytics: p.Can(auth.PermAnalyticsRead)}
-	if p != nil && p.Region != nil {
-		who.Region = *p.Region
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 50*time.Second)
 	defer cancel()

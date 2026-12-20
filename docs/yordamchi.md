@@ -1,7 +1,7 @@
 # Yordamchi
 
 Yordamchi oddiy tilda berilgan savolga rasmiy natija va tekshirilgan hujjatlar asosida javob beradi.
-Sahifa: `/uz/ask`, API: `POST /api/v1/ask`. O'zbek (lotin va kirill), rus va ingliz tillarini tushunadi.
+Har bir sahifaning pastki burchagidagi bulut tugmadan ochiladi, to'liq sahifasi `/uz/ask`, API: `POST /api/v1/ask`. O'zbek (lotin va kirill), rus va ingliz tillarini tushunadi.
 
 ## Qanday ishlaydi
 
@@ -57,6 +57,15 @@ INDEX_LLM_MODEL=openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b make run
 INDEX_LLM_URL=http://127.0.0.1:8081/v1 INDEX_LLM_MODEL=<model> make run   # vLLM yoki llama.cpp
 ```
 
+## Suhbat, tarix va limitlar
+
+- **Kontekst.** Davomiy savol («Buxoroda-chi?») shu suhbatdagi oxirgi tushunilgan savolga bog'lanadi. Qaysi savol
+  davom etayotgani yozish maydoni ustida ko'rinadi, «Yangi suhbat» uni uzadi.
+- **Tarix.** Oxirgi 10 ta savol va javobi faqat foydalanuvchi brauzerida (`localStorage`) turadi, serverga yozilmaydi.
+  Prognoz va xavf zonalari haqidagi javob saqlanmaydi. Tarixni bir tugma bilan o'chirish mumkin.
+- **Limit.** Bitta mijozga soatiga 200 ta savol, ketma-ket ko'pi bilan 30 ta. Shundan 40 tasida til modeli ishlatiladi,
+  undan keyin qoidalar javob beradi. 5 ta va undan kam qolganda oynada yoziladi.
+
 ## Aniqlik
 
 `core/internal/ask/testdata/questions.csv` da 104 ta savol bor: 64 tasi sozlash, 40 tasi sinov uchun.
@@ -76,4 +85,4 @@ bo'lishi mumkin.
 - Xulosa tekshiruvi sonlarni solishtiradi, gapning ma'nosini emas. Aniq natija jadvalda turadi.
 - Bepul Groq hisobida har bir model uchun so'rovlar soni cheklangan. Limit tugasa, qoidalar ishlaydi.
 - Yordamchi ball tarkibini ko'rsatadi, lekin hayotdagi sababni isbotlamaydi.
-- Savol matni jurnalga yozilmaydi. Uzunligi 500 belgigacha, mijoz uchun soatiga 600 ta savol.
+- Savol matni jurnalga yozilmaydi. Uzunligi 500 belgigacha.
