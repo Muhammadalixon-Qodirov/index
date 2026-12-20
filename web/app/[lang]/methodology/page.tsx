@@ -48,7 +48,7 @@ export default async function Page(props: Props) {
         ))}</dl>
         {versions.filter((v) => v.changes.length > 0).map((v) => (
           <details key={v.version} className="more"><summary>{v.version}: {t("indicators").toLowerCase()} +{v.changes.filter((c) => c.change === "added").length}, −{v.changes.filter((c) => c.change === "removed").length}</summary>
-            <p>{t("changesNote")}</p>
+            <p>{t("changesNote")}</p>{v.changes.some((c) => c.indicator === "RI-005") && <p style={{ marginTop: ".5rem" }}>{t("tashkentNote")}</p>}
             {(["added", "removed"] as const).map((k) => (
               <div key={k} style={{ marginTop: "1rem" }}><h3 style={{ marginBottom: ".5rem" }}>{t(k)}</h3><ul className="brief">{v.changes.filter((c) => c.change === k).map((c) => (
                 <li key={c.indicator}><L href={`/${lang}/indicators/${c.indicator}`}>{c.indicator}</L> {nm(c.name, lang)}{c.other && <span className="quiet"> ({t(c.reason === "replaced" ? "replacedBy" : "sameAs")} {c.other})</span>}</li>

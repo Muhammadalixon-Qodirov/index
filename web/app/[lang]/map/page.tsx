@@ -16,7 +16,7 @@ export default async function Page(props: Props) {
         <L href={`/${lang}/map`} aria-current={districts ? undefined : "page"}>{t("regions")}</L>
         <L href={`/${lang}/map?level=districts`} aria-current={districts ? "page" : undefined}>{t("districts")}</L>
       </nav>
-      {districts ? <DistrictAtlas lang={lang} /> : <Atlas lang={lang} first={run.first_year} last={run.last_year} full />}
+      {districts ? <DistrictAtlas lang={lang} /> : <Atlas lang={lang} first={run.first_year} last={run.last_year} />}
     </>
   );
 }

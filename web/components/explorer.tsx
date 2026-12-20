@@ -20,8 +20,8 @@ interface Loaded { code: string; values: Grid; scores: Grid; imputed: boolean[][
 const key = (v: number | null) => v ?? -Infinity;
 
 /** Xarita, yil surgichi va yonida reyting yoki tanlangan hudud. Tanlov manzilda saqlanadi: havolani ulashsa bo'ladi. */
-export function Explorer({ lang, full, years, map, regions, clusters, directions, scores, indicators }: {
-  lang: Lang; full: boolean; years: number[]; map: { shapes: Shape[]; width: number; height: number };
+export function Explorer({ lang, years, map, regions, clusters, directions, scores, indicators }: {
+  lang: Lang; years: number[]; map: { shapes: Shape[]; width: number; height: number };
   regions: { id: number; name: string; label: string; slug: string }[]; clusters: (Cluster | null)[][];
   directions: { code: string; name: string }[]; scores: Record<string, Grid>; indicators: Item[];
 }) {
@@ -103,25 +103,21 @@ export function Explorer({ lang, full, years, map, regions, clusters, directions
             <option value="HITHI">{t("allDirections")}</option>
             {directions.map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
           </select></label>
-        {full && (
-          <label className="field grow">{t("what")}
-            <select value={item?.code ?? ""} onChange={(e) => set({ m: e.target.value || (code === "HITHI" ? null : code) })}>
-              <option value="">{code === "HITHI" ? t("hithi") : t("wholeDirection")}</option>
-              {directions.filter((d) => code === "HITHI" || d.code === code).map((d) => (
-                <optgroup key={d.code} label={d.name}>{indicators.filter((i) => i.direction === d.code).map((i) => <option key={i.code} value={i.code}>{i.name}</option>)}</optgroup>
-              ))}
-            </select></label>
-        )}
-        {full && (
-          <div className="years">
-            <button type="button" className="button" aria-pressed={playing} onClick={() => {
-              if (!playing && at === years.length - 1) set({ year: String(years[0]) });
-              setPlaying(!playing);
-            }}>{playing ? t("pause") : t("play")}</button>
-            <label className="field">{t("year")}: {year}
-              <input type="range" min={years[0]} max={years.at(-1)} value={year} onChange={(e) => { setPlaying(false); set({ year: e.target.value }); }} /></label>
-          </div>
-        )}
+        <label className="field grow">{t("what")}
+          <select value={item?.code ?? ""} onChange={(e) => set({ m: e.target.value || (code === "HITHI" ? null : code) })}>
+            <option value="">{code === "HITHI" ? t("hithi") : t("wholeDirection")}</option>
+            {directions.filter((d) => code === "HITHI" || d.code === code).map((d) => (
+              <optgroup key={d.code} label={d.name}>{indicators.filter((i) => i.direction === d.code).map((i) => <option key={i.code} value={i.code}>{i.name}</option>)}</optgroup>
+            ))}
+          </select></label>
+        <div className="years">
+          <button type="button" className="button" aria-pressed={playing} onClick={() => {
+            if (!playing && at === years.length - 1) set({ year: String(years[0]) });
+            setPlaying(!playing);
+          }}>{playing ? t("pause") : t("play")}</button>
+          <label className="field">{t("year")}: {year}
+            <input type="range" min={years[0]} max={years.at(-1)} value={year} onChange={(e) => { setPlaying(false); set({ year: e.target.value }); }} /></label>
+        </div>
       </div>
       <div className="explorer-body">
         <section className="section">

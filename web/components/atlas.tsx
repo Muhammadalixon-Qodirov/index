@@ -7,16 +7,16 @@ import { short } from "./ui";
 const round = (v: number | null | undefined) => (v == null ? null : Math.round(v * 1e4) / 1e4);
 
 /** Xarita uchun barcha yillar bitta yuklanadi: ko'rsatkich va yil almashganda kutish bo'lmaydi. */
-export async function Atlas({ lang, first, last, full = false }: { lang: Lang; first: number; last: number; full?: boolean }) {
+export async function Atlas({ lang, first, last }: { lang: Lang; first: number; last: number }) {
   const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
   const [geo, regions, directions, indicators, scores] = await Promise.all([
-    api.geo(), api.regions(), api.directions(), full ? api.indicators() : [], Promise.all(years.map((y) => api.scores(y))),
+    api.geo(), api.regions(), api.directions(), api.indicators(), Promise.all(years.map((y) => api.scores(y))),
   ]);
   const at = (soato: number, i: number) => scores[i]!.data.regions.find((r) => r.soato === soato);
   const grid = (pick: (r: NonNullable<ReturnType<typeof at>>) => number | undefined) =>
     regions.map((r) => years.map((_, i) => { const row = at(r.soato, i); return round(row && pick(row)); }));
   return (
-    <Explorer lang={lang} full={full} years={years} map={shapes(geo.features, 800, 0.6)}
+    <Explorer lang={lang} years={years} map={shapes(geo.features, 800, 0.6)}
       regions={regions.map((r) => ({ id: r.soato, name: nm(r.name, lang), label: short(nm(r.name, lang)), slug: r.slug }))}
       clusters={regions.map((r) => years.map((_, i): Cluster | null => at(r.soato, i)?.cluster ?? null))}
       directions={directions.map((d) => ({ code: d.code, name: nm(d.name, lang) }))}

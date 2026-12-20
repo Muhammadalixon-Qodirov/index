@@ -228,6 +228,7 @@ const texts = {
   removed: ["Chiqarilgan", "Исключены", "Removed"],
   replacedBy: ["o‘rniga", "вместо него", "replaced by"],
   sameAs: ["bilan bir xil", "совпадает с", "same as"],
+  tashkentNote: ["Internet va mobil aloqa: SIAT da Toshkent viloyatidagi ayrim operatorlar abonentlari Toshkent shahriga yozilgan. Shuning uchun ikkala hudud birga hisoblanib, bitta umumiy qiymat berilgan.", "Интернет и мобильная связь: в SIAT абоненты некоторых операторов Ташкентской области записаны на город Ташкент. Поэтому оба региона посчитаны вместе и получили одно значение.", "Internet and mobile: in SIAT, subscribers of some operators in Tashkent Region are recorded under Tashkent City. Both are therefore calculated together and share one value."],
   changesNote: ["1.4 — taklif. Amaldagi natijalarga ta’sir qilmaydi, metodolog tasdig‘ini kutadi.", "1.4 — предложение. На действующие результаты не влияет, ожидает решения методолога.", "Version 1.4 is a proposal. It does not affect the current results and awaits the methodologist’s approval."],
   d_observations: ["Xom qiymatlar", "Исходные значения", "Raw values"],
   provides: ["Nima beradi", "Что даёт", "What it provides"],
