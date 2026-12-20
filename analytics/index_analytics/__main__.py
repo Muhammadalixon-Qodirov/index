@@ -64,7 +64,11 @@ def analyse_run(conn: psycopg.Connection, run_id: int, force: bool) -> None:
     if not force and (job := store.find(conn, run_id, digest)):
         log.info("%d-sikl: o'zgarish yo'q (tahlil %d)", run_id, job)
         return
-    rows, scores, chosen = forecasts(p)
+    if forecast.testable(p.years):
+        rows, scores, chosen = forecasts(p)
+    else:
+        log.info("%d-sikl: davr qisqa, modelni sinab bo'lmaydi, prognoz qilinmaydi", run_id)
+        rows, scores, chosen = [], [], {}
     found = [(i.code, a) for i in p.indicators for a in anomaly.detect(i.values)]
     profiles, cluster_metrics = clusters.profile(p)
     checks = sensitivity.run(p)
@@ -152,6 +156,16 @@ def analyse(conn: psycopg.Connection, runs: list[int], force: bool, with_distric
             conn.execute("SELECT pg_advisory_unlock(hashtext('index_analytics'))")
 
 
+def attempt(conn: psycopg.Connection, runs: list[int], with_districts: bool) -> None:
+    """Bitta siklning xatosi qolganlarini to'xtatmaydi."""
+    try:
+        analyse(conn, runs, force=False, with_districts=with_districts)
+    except Exception:
+        if conn.closed:
+            raise
+        log.exception("tahlil qilinmadi: %s", runs or "tumanlar")
+
+
 def watch(url: str, limit: int | None = None) -> None:
     """Har bir tugagan siklni tahlil qiladi. limit — nechta xabardan keyin to'xtash (testlar uchun).
 
@@ -161,15 +175,12 @@ def watch(url: str, limit: int | None = None) -> None:
     # Tinglash alohida ulanishda: tahlil paytida kelgan xabar yo'qolmaydi.
     with psycopg.connect(url, autocommit=True) as ears, psycopg.connect(url, autocommit=True) as conn:
         ears.execute(sql.SQL("LISTEN {}").format(sql.Identifier(CHANNEL)))
-        analyse(conn, data.target_runs(conn), force=False, with_districts=True)
+        for run_id in data.target_runs(conn):
+            attempt(conn, [run_id], with_districts=False)
+        attempt(conn, [], with_districts=True)
         log.info("yangi hisob sikli kutilmoqda")
         for note in ears.notifies(stop_after=limit):
-            try:
-                analyse(conn, [int(note.payload)], force=False, with_districts=False)
-            except Exception:  # bitta siklning xatosi keyingilarini to'xtatmasin
-                if conn.closed:
-                    raise
-                log.exception("%s-sikl tahlil qilinmadi", note.payload)
+            attempt(conn, [int(note.payload)], with_districts=False)
 
 
 def main() -> int:

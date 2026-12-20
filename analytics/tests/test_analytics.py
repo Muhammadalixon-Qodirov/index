@@ -186,3 +186,8 @@ def test_district_gap():
     assert g.shortage == pytest.approx(15 * d.population[15] * 1000 / 10000)
     assert gaps[1703215, "UNEMPLOYMENT"].status == "behind" and gaps[1703215, "UNEMPLOYMENT"].shortage is None
     assert gaps[1703201, "DOCTORS"].status == "typical" and gaps[1703201, "DOCTORS"].position == 0.5
+
+
+def test_short_period_is_not_forecast():
+    assert forecast.testable(list(range(2010, 2026)))
+    assert not forecast.testable(list(range(2015, 2026)))

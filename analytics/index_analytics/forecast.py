@@ -148,6 +148,12 @@ def radius(errors: Array, level: float) -> float:
     return float(np.sqrt(np.mean(errors**2)) * stats.t.ppf((1 + level) / 2, n))
 
 
+def testable(years: list[int]) -> bool:
+    """Har bir gorizont uchun tanlov davrida kamida bitta sinov yili bormi."""
+    target = MIN_TRAIN - 1 + HORIZONS
+    return len(years) > target and years[target] <= SELECTION_END
+
+
 def run(series: Array, groups: Array, years: list[int]) -> Forecast:
     if series.shape[1] < MIN_YEARS:
         raise ValueError(f"prognoz uchun kamida {MIN_YEARS} yil kerak, {series.shape[1]} yil bor")
