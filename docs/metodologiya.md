@@ -13,6 +13,7 @@ Hisoblash yadrosi: [`core/internal/engine`](../core/internal/engine). Asos — o
 
 | **1.2** | 1.1 dagidek, mutlaq sonlar 10 000 aholiga | paneldan hisoblanadi | 10% | Hudud kattaligining bevosita ta'sirini olib tashlash (loyiha, metodolog tasdig'i kutiladi) |
 | **1.3** | 1.1 dagidek, **2010–2025** | paneldan hisoblanadi | 10% | Eng yangi ma'lumot. Saytda shu versiya ko'rinadi |
+| **1.4** | 1.3 dagidek, takrorlarsiz, **2015–2025** | paneldan hisoblanadi | 10% | Taklif: har bir hodisa bir marta hisoblanadi (loyiha, metodolog tasdig'i kutiladi) |
 
 Versiya parametrlari `ref.methodology_version` jadvalida. Joriy versiyani administrator tanlaydi.
 
@@ -30,6 +31,43 @@ oshgani uchun chiqariladi.
   tiklangan va P5/P95 butun panelga tayanadi. Shuning uchun yillarni bitta versiya ichida solishtirish kerak.
 - 2025-yilda "Raqamli infratuzilma" bali keskin pasaygan: tugatilgan korxonalar soni (RI-004) har bir hududda
   2–7 barobar oshgan. Qiymat rasmiy, o'zgartirilmagan.
+
+## 1.4: takrorlarsiz panel (loyiha)
+
+Reyestrda bir xil SIAT qatori ikki, ba'zan uch yo'nalishda turgan 22 ta indikator bor. Ular 1.0 va 1.3 da ikki marta
+hisoblanadi. 1.4 ularni bir marta oladi: kommunal ta'minot, yoritish, investitsiya va sog'liqni saqlash quvvatlari HI da,
+aholi, zichlik, aholi punktlari va uy-joy UJ da, korxonalar soni MB da qoladi. To'liq ro'yxat:
+`data/methodology_changes.csv`.
+
+- Qo'shildi: MB-017 ishsizlik darajasi (SIAT 1875), RI-005 internet (1269/1268) va RI-006 mobil aloqa (417) abonentlari.
+- MB-006 (ishsizlar soni) o'rniga MB-017 turadi: mutlaq son hudud kattaligini o'lchaydi.
+- Aloqa ma'lumoti 2015-yildan bor. Bo'sh yillar to'ldirilmasligi uchun davr 2015-yildan boshlanadi.
+- 164 − 23 + 3 = 144 indikator, 138 tasi hisobga kiradi.
+
+2025-yil o'rinlari (1.3 → 1.4): Toshkent shahri 1 → 1, Farg'ona 3 → 2, Toshkent viloyati 2 → 3, Andijon 6 → 4,
+Namangan 8 → 5, Qashqadaryo 5 → 6, Samarqand 4 → 7, Buxoro 9 → 8, Surxondaryo 7 → 9. Qolgan besh hududning o'rni
+o'zgarmagan. ITI 70,34 → 74,32. Davr va panel boshqa bo'lgani uchun ballarni versiyalararo solishtirib bo'lmaydi,
+faqat o'rinlarni solishtirish mumkin.
+
+## Asosiy 10 ko'rsatkich
+
+Bosh sahifadagi 10 ko'rsatkich (`data/headline_indicators.csv`) indeksdan mustaqil: manbadagi asl qiymat, respublika
+qiymati va ta'sirlangan aholi soni ko'rsatiladi, bo'sh yil to'ldirilmaydi. Rang respublika qiymatidan farqni hududlar
+standart og'ishi (σ) birligida beradi: chegaralar 0,25σ va 1σ.
+
+| Ko'rsatkich | Ta'sirlangan aholi |
+|---|---|
+| YaHM, daromad (jon boshiga), umr davomiyligi, internet, narx indeksi | respublikadan yomon bo'lsa — butun aholi, aks holda 0 |
+| Kambag'allik | aholi × foiz |
+| Ishsizlik | rasmiy ishsizlar soni (MB-006) |
+| Go'daklar o'limi | rasmiy vafot etganlar soni (AS-021) |
+| Bog'cha qamrovi | 3–5 yoshli bolalar × (100 − foiz); qamrov 3–6 yosh uchun, natija taxminiy |
+| Ichimlik suvi | aholi × (100 − foiz); uylar ulushi aholi ulushiga teng deb olingan |
+
+Formulalar bitta joyda: [`people.go`](../core/internal/headline/people.go). Toshkent shahri va viloyatining internet
+qiymati bitta: abonentlar qo'shilib, umumiy aholiga bo'lingan. Jini va detsil koeffitsiyenti faqat respublika
+bo'yicha e'lon qilinadi, shuning uchun xaritada yo'q. Narx indeksi (SIAT 4691) hududlar orasida 2024-yilda atigi
+3,7 punktga farq qilgan, OTT talabalari esa o'qish joyi bo'yicha sanaladi; ikkalasi indeksga kirmaydi.
 
 Joriy versiyani tanlash: `indexd use -methodology 1.3` (rasmiy natijasi e'lon qilingan bo'lishi shart).
 
