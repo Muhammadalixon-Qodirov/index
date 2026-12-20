@@ -32,6 +32,10 @@ var about = map[string]names{
 		"Strategik kompas hududning toifasi va tendensiyasiga qarab qaysi choralar muhimroq ekanini hisoblaydi. Bu tavsiya, siyosiy qarorni almashtirmaydi.",
 		"Стратегический компас по группе и тенденции региона определяет, какие меры важнее. Это рекомендация, она не заменяет политическое решение.",
 		"The strategic compass uses a region’s tier and trend to show which measures matter most. It is guidance and does not replace a policy decision."},
+	"affected": {
+		"Ta’sirlangan aholi ko‘rsatkich nechta kishiga taalluqli ekanini bildiradi. Masalan, kambag‘allikda foiz aholi soniga ko‘paytiriladi, ishsizlikda rasmiy son olinadi. Yalpi mahsulot, daromad, umr davomiyligi, internet va narxlar indeksida esa hudud qiymati respublikanikidan yomon bo‘lsa, butun aholisi hisoblanadi.",
+		"Затронутые люди показывают, скольких касается показатель. Например, для бедности процент умножается на население, для безработицы берётся официальное число. Для ВРП, доходов, продолжительности жизни, интернета и индекса цен считается всё население региона, если его значение хуже республиканского.",
+		"People affected shows how many people a measure concerns. For poverty the percentage is multiplied by the population; for unemployment the official count is used. For GRP, income, life expectancy, internet and the price index the whole population of a region is counted if its value is worse than the national one."},
 	"assistant": {
 		"Men INDEX yordamchisiman. Hududlar reytingi, ko‘rsatkichlar, yillar bo‘yicha o‘zgarish, tumanlar hamda qaror va topshiriqlar haqidagi savolga javob beraman. Raqamlar rasmiy ma’lumotdan olinadi, manbasi javob ostida turadi.",
 		"Я помощник INDEX. Отвечаю на вопросы о рейтинге регионов, показателях, изменениях по годам, районах, решениях и поручениях. Числа беру из официальных данных, источник указан под ответом.",

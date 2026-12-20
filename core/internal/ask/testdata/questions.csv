@@ -96,3 +96,10 @@ test|How is the index calculated?|about||||||method
 test|Which region improved the most?|change|||||high|
 test|What will the index of Andijan be in 2026?|forecast|1703|||2026||
 test|Who is the mayor of London?|none||||||
+dev|Jini koeffitsiyenti nechchi?|national|||GINI|||
+dev|Коэффициент Джини в 2023 году|national|||GINI|2023||
+dev|Ta'sirlangan aholi nima degani?|about||||||affected
+dev|Salom, sen nimalarni bilasan?|about||||||assistant
+dev|O'zbekistonda ishsizlik darajasi qancha?|national|||MB-017|||
+dev|Sirdaryoda necha kishi kambag'al?|value|1724||KM-001|||
+dev|Toshkent shahri bilan Surxondaryo daromadi necha barobar farq qiladi?|compare|1726,1722||DM-003|||

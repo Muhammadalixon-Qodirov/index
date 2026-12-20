@@ -1,14 +1,16 @@
 // Package ask — savol-javob yordamchisi.
 //
 // Javobdagi har bir raqam rasmiy hisob siklidan, statistik bazadan yoki operator tekshirgan hujjatdan
-// olinadi va manbasi ko'rsatiladi. Til modeli (sozlangan bo'lsa) faqat savolni Query ko'rinishiga
-// o'giradi: u javob yozmaydi, shuning uchun raqam to'qib chiqara olmaydi.
+// olinadi va manbasi ko'rsatiladi. Til modeli (sozlangan bo'lsa) faqat savolga mos vositalarni
+// tanlaydi: u javob yozmaydi, shuning uchun raqam to'qib chiqara olmaydi.
 package ask
 
 import (
 	"context"
 	"errors"
 	"log/slog"
+	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -58,7 +60,8 @@ type Answer struct {
 	Sources []Source `json:"sources"`
 	Suggest []string `json:"suggest,omitempty"`
 	Query   Query    `json:"query"`
-	By      string   `json:"by"` // rules | model — savolni kim tushungani
+	By      string   `json:"by"`              // rules | model — savolni kim tushungani
+	Tools   []string `json:"tools,omitempty"` // model tanlagan vositalar
 	Run     *Run     `json:"run,omitempty"`
 }
 
@@ -82,7 +85,7 @@ type Service struct {
 
 // NewService model nil bo'lsa faqat qoidalar bilan ishlaydi.
 func NewService(db *pgxpool.Pool, log *slog.Logger, model *Model) *Service {
-	return &Service{db: db, log: log, model: model, slots: make(chan struct{}, 2), now: time.Now}
+	return &Service{db: db, log: log, model: model, slots: make(chan struct{}, 4), now: time.Now}
 }
 
 // load joriy rasmiy siklni topadi; u almashgan bo'lsa natijalar qayta o'qiladi.
@@ -153,50 +156,68 @@ func (s *Service) Ask(ctx context.Context, question, lang string, prev *Query, w
 	}
 	start := s.now()
 	u := reader.Read(question, prev, who.Region)
-	q, by := u.Query, "rules"
-	if !u.Sure && s.model != nil {
-		if m, ok := s.understand(ctx, question, f, reader); ok {
-			// Model faqat turini va kodlarini tanlaydi; yil va «nega» qoidalardan olinadi.
-			if m.Year == 0 {
-				m.Year, m.From = q.Year, q.From
-			}
-			if m.Topic == TopicDocuments && m.Words == "" {
-				m.Words = searchWords(split(question))
-			}
-			q, by = m, "model"
+	queries, by, tools, partial := []Query{u.Query}, "rules", []string(nil), false
+	if s.model != nil && !u.Final {
+		if qs, names, lost := s.choose(ctx, question, prev, u, f, reader); len(qs) > 0 {
+			queries, by, tools, partial = qs, "model", names, lost
 		}
 	}
 	w := &writer{voice: voice(langs[lang]), f: f, db: s.db, who: who, today: s.now(), reader: reader}
-	a, err := w.answer(ctx, q)
-	if err != nil {
-		return nil, err
+	answers := make([]*Answer, 0, len(queries))
+	for _, q := range queries {
+		x, err := w.answer(ctx, q)
+		if err != nil {
+			return nil, err
+		}
+		answers = append(answers, x)
+	}
+	a, q := merge(answers), queries[0]
+	if partial {
+		a.Text = append(a.Text, w.say("Savolning bir qismi bo‘yicha tizimda ma’lumot topilmadi.", "По части вопроса в системе данных нет.", "The system has no data for part of the question."))
 	}
 	for i, t := range a.Text {
 		a.Text[i] = strings.ReplaceAll(t, "..", ".") // «тыс. чел.» gap oxirida
 	}
-	a.Query, a.By, a.Run = q, by, &f.run
+	a.Query, a.By, a.Tools, a.Run = q, by, tools, &f.run
 	if a.Status != Answered {
 		a.Suggest = w.examples()
 	}
 	// Savol matni jurnalga yozilmaydi: unda shaxsiy ma'lumot bo'lishi mumkin.
-	s.log.Info("savol", "topic", q.Topic, "by", by, "status", a.Status, "took", s.now().Sub(start))
+	s.log.Info("savol", "topic", q.Topic, "by", by, "tools", tools, "status", a.Status, "took", s.now().Sub(start))
 	return a, nil
 }
 
-// understand model javobini oladi va tekshiradi. Model band yoki ishlamayotgan bo'lsa, qoidalar natijasi qoladi.
-func (s *Service) understand(ctx context.Context, question string, f *facts, r *Reader) (Query, bool) {
+// choose modelga vositalarni tanlatadi va tanlovni tekshiradi. Model band yoki ishlamayotgan bo'lsa
+// yoki yaroqli vosita tanlamasa, bo'sh ro'yxat qaytadi va qoidalar natijasi qoladi.
+func (s *Service) choose(ctx context.Context, question string, prev *Query, u Understanding, f *facts, r *Reader) (out []Query, names []string, lost bool) {
 	select {
 	case s.slots <- struct{}{}:
 		defer func() { <-s.slots }()
 	default:
-		return Query{}, false
+		return nil, nil, false
 	}
-	q, err := s.model.Understand(ctx, question, prompt(f, r.catalog))
+	calls, err := s.model.Choose(ctx, instructions(f), previous(prev, f, r)+mask(question), toolset(f))
 	if err != nil {
 		s.log.Warn("til modeli javob bermadi", "err", err)
-		return Query{}, false
+		return nil, nil, false
 	}
-	return r.check(q, f.run)
+	for _, c := range calls[:min(len(calls), maxCalls)] {
+		q, ok := r.query(c, u.Query, question, f)
+		if !ok {
+			s.log.Warn("vosita argumentlari yaroqsiz", "tool", c.Tool)
+			lost = true
+			continue
+		}
+		if slices.ContainsFunc(out, func(x Query) bool { return reflect.DeepEqual(x, q) }) {
+			continue
+		}
+		out, names = append(out, q), append(names, c.Tool)
+	}
+	// Model «ma'lumot yo'q» desa-yu, qoidalar savolni aniq tushungan bo'lsa, qoidalarga ishonamiz.
+	if len(out) == 1 && out[0].Topic == TopicNone && u.Sure && u.Query.Topic != TopicNone {
+		return nil, nil, false
+	}
+	return out, names, lost
 }
 
 // check model tanlagan kodlarni reyestr bilan solishtiradi: mavjud bo'lmagan kod qabul qilinmaydi.
@@ -217,6 +238,9 @@ func (r *Reader) check(q Query, run Run) (Query, bool) {
 	q.Regions = regions
 	if q.Direction != "" && first([]word{{raw: q.Direction}}, directionCodes) == "" {
 		q.Direction = ""
+	}
+	if _, ok := unequal[q.Indicator]; ok {
+		return Query{Topic: TopicNational, Indicator: q.Indicator, Year: q.Year}, true // hududlar bo'yicha e'lon qilinmaydi
 	}
 	if q.Indicator != "" && r.orientation(q.Indicator) == "" {
 		q.Indicator = ""
@@ -245,6 +269,10 @@ func (r *Reader) check(q Query, run Run) (Query, bool) {
 		}
 		if n == 0 {
 			q.Topic, q.Order = TopicRanking, "high"
+		}
+	case TopicNational:
+		if q.Indicator == "" {
+			return Query{}, false
 		}
 	case TopicCompare:
 		if n < 2 {

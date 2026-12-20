@@ -61,6 +61,8 @@ func (w *writer) answer(ctx context.Context, q Query) (*Answer, error) {
 		return w.inequality(q, year), nil
 	case TopicChange:
 		return w.change(ctx, q, year)
+	case TopicNational:
+		return w.national(ctx, q)
 	case TopicDistrict:
 		return w.district(ctx, q)
 	case TopicDocuments:
@@ -378,6 +380,26 @@ func (w *writer) value(ctx context.Context, q Query) (*Answer, error) {
 		if len(q.Regions) == 1 {
 			if b, ok := s.values[year-1][q.Regions[0]]; ok {
 				a.Text = append(a.Text, w.say(fmt.Sprintf("%d-yilda %s edi.", year-1, show(b)), fmt.Sprintf("В %d году было %s.", year-1, show(b)), fmt.Sprintf("In %d it was %s.", year-1, show(b))))
+			}
+			n, err := w.people(ctx, q.Indicator, q.Regions[0], year)
+			if err != nil {
+				return nil, err
+			}
+			if n != "" {
+				a.Text = append(a.Text, n)
+			}
+		}
+		if len(q.Regions) == 2 {
+			hi, lo := q.Regions[0], q.Regions[1]
+			if values[hi] < values[lo] {
+				hi, lo = lo, hi
+			}
+			if values[lo] > 0 && values[hi] > values[lo] {
+				x := w.num(values[hi]/values[lo], 2)
+				a.Text = append(a.Text, w.say(
+					fmt.Sprintf("%s qiymati %s qiymatidan %s barobar katta.", w.regionName(hi), w.regionName(lo), x),
+					fmt.Sprintf("%s: значение в %s раза больше, чем %s.", w.regionName(hi), x, w.regionName(lo)),
+					fmt.Sprintf("The value for %s is %s times that of %s.", w.regionName(hi), x, w.regionName(lo))))
 			}
 		}
 	}

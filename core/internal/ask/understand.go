@@ -23,12 +23,13 @@ const (
 	TopicForecast   Topic = "forecast" // yopiq qism
 	TopicRisk       Topic = "risk"     // yopiq qism
 	TopicDocuments  Topic = "documents"
-	TopicAbout      Topic = "about" // atama va metodologiya
+	TopicAbout      Topic = "about"    // atama va metodologiya
+	TopicNational   Topic = "national" // respublika bo'yicha qiymat
 )
 
 // Topics — model tanlashi mumkin bo'lgan turlar.
 var Topics = []Topic{TopicRegion, TopicRanking, TopicValue, TopicCompare, TopicInequality, TopicWeak, TopicStrong, TopicChange,
-	TopicForecast, TopicRisk, TopicDocuments, TopicAbout, TopicNone}
+	TopicNational, TopicDistrict, TopicForecast, TopicRisk, TopicDocuments, TopicAbout, TopicNone}
 
 // Query — savolning tizim tushunadigan ko'rinishi. Javob faqat shu so'rov bo'yicha bazadan tuziladi.
 type Query struct {
@@ -49,10 +50,11 @@ type Query struct {
 	Change    bool   `json:"change,omitempty"` // hujjatlar bilan birga ko'rsatkich o'zgarishi ham so'ralgan
 }
 
-// Understanding — qoidalar natijasi. Sure bo'lmasa, savolni model ko'rib chiqadi (u sozlangan bo'lsa).
+// Understanding — qoidalar natijasi. Final bo'lsa (salomlashish, mavzudan tashqari savol, davomiy savol), model chaqirilmaydi.
 type Understanding struct {
 	Query Query
 	Sure  bool
+	Final bool
 }
 
 // Catalog — bazadagi nomlar: tumanlar va ko'rsatkichlar.
@@ -107,10 +109,10 @@ func stem(s string) string {
 func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	ws, span := period(conditional(split(question)))
 	if hello := take(ws, greetings); take(ws, askSelf) || hello && len(leftover(ws)) == 0 {
-		return Understanding{Query: Query{Topic: TopicAbout, Term: "assistant"}, Sure: true}
+		return Understanding{Query: Query{Topic: TopicAbout, Term: "assistant"}, Sure: true, Final: true}
 	}
 	if len(ws) == 0 || take(ws, outside) {
-		return Understanding{Query: Query{Topic: TopicNone}, Sure: true}
+		return Understanding{Query: Query{Topic: TopicNone}, Sure: true, Final: true}
 	}
 	q := Query{Why: take(ws, askWhy), Advice: take(ws, askAdvice)}
 	years(ws, &q)
@@ -128,7 +130,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		q.Regions = []int{home}
 	}
 	if prev != nil && follow(ws, &q, *prev) {
-		return Understanding{Query: q, Sure: true}
+		return Understanding{Query: q, Sure: true, Final: true}
 	}
 	if q.District != 0 {
 		q.Topic = TopicDistrict
@@ -161,9 +163,16 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 			break
 		}
 	}
+	if x := first(ws, nationalStems); x != "" {
+		return Understanding{Query: Query{Topic: TopicNational, Indicator: x, Year: q.Year}, Sure: true}
+	}
+	times := take(ws, askTimes)
 	gap := take(ws, askGap)
 	q.Indicator = first(ws, indicatorStems)
 	q.Direction = first(ws, directionStems)
+	if times && q.Indicator == "" && q.Direction == "DM" {
+		q.Indicator = "DM-003"
+	}
 	if q.Indicator == "" {
 		q.Indicator = r.indicator(ws, q.Direction != "")
 	}
@@ -171,7 +180,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	weak, strong, change := take(ws, askWeak), take(ws, askStrong), take(ws, askChange)
 	rank, compare, between := take(ws, askRank), take(ws, askCompare), take(ws, askBetween)
 	risk, future, which := take(ws, askRisk), take(ws, askForecast), take(ws, askWhich)
-	place := take(ws, askPlace)
+	place, whole := take(ws, askPlace), take(ws, askCountry)
 	inDistricts := take(ws, askDistrict)
 
 	named := len(q.Regions) > 0
@@ -231,6 +240,8 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		}
 	case named && q.Indicator != "":
 		q.Topic = TopicValue
+	case whole && q.Indicator != "" && !superlative && !which && !place:
+		q.Topic = TopicNational
 	case named && q.Direction == "" && (strong || best):
 		q.Topic = TopicStrong
 	case named && q.Direction == "" && (weak || worst || low || q.Why || q.Advice):
@@ -255,7 +266,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		return Understanding{Query: Query{Topic: TopicNone}}
 	}
 	if q.Topic == TopicStrong || q.Topic == TopicWeak || q.Topic == TopicCompare || q.Topic == TopicValue || q.Topic == TopicRegion ||
-		q.Topic == TopicInequality || q.Topic == TopicForecast || q.Topic == TopicRisk || q.Topic == TopicAbout || named {
+		q.Topic == TopicInequality || q.Topic == TopicForecast || q.Topic == TopicRisk || q.Topic == TopicAbout || q.Topic == TopicNational || named {
 		q.Order = ""
 	}
 	if compare && len(q.Regions) < 2 && named {
@@ -470,6 +481,9 @@ func (r *Reader) district(ws []word) int {
 
 // common — tuman nomi bo'lishi ham, oddiy so'z bo'lishi ham mumkin bo'lgan so'zlar.
 func common(s string) bool {
+	if take([]word{{raw: s, latin: translit(s)}}, askCountry) { // Farg'onada «O'zbekiston» tumani bor
+		return true
+	}
 	for _, e := range [][]entry{directionStems, indicatorStems, metricStems} {
 		for _, x := range e {
 			if take([]word{{raw: s, latin: translit(s)}}, x.phrases) {

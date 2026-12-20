@@ -80,6 +80,12 @@ var indicatorStems = []entry{
 	{"EK-001", "ifloslan|chiqindi gaz|загрязн|выброс|pollut|emission"},
 }
 
+// nationalStems — faqat respublika bo'yicha e'lon qilinadigan ko'rsatkichlar.
+var nationalStems = []entry{
+	{"GINI", "jini|djini|=gini|джини"},
+	{"DECILE", "detsil|decil|децил"},
+}
+
 // metricStems — tumanlar kesimida bor ko'rsatkichlar.
 var metricStems = []entry{
 	{"WAGE", "ish haq|oylik|maosh|зарплат|заработн|wage|salary"}, {"DOCTORS", "shifokor|vrach|врач|doctor"},
@@ -113,7 +119,9 @@ const (
 	askDistrict = "tuman|район|district"
 	askWhy      = "nega|=nima uchun|nima sabab|sabab|почему|причин|=why|reason"
 	askAdvice   = "nima qil|qanday yordam|yordam ber|tavsiya|maslahat|что делать|что нужно|как помоч|рекоменд|what should|how to help|how can we help|recommend|advice"
-	askSelf     = "chatgpt|=bot|=botmisan|robot|sen kim|siz kim|=kimsan|=kimsiz|nima qila ol|ismi|=кто =ты|=кто =вы|что ты уме|что вы уме|что ты може|who are you|what can you|how do you work"
+	askTimes    = "barobar|=marta|во сколько раз|how many times"
+	askCountry  = "respublika|ozbekiston|mamlakat|=yurtimiz|yurtimizda|узбекистан|республик|стран|uzbekistan|country|national"
+	askSelf     = "sen nima|siz nima|nimalarni bila|nimani bila|chatgpt|=bot|=botmisan|robot|sen kim|siz kim|=kimsan|=kimsiz|nima qila ol|ismi|=кто =ты|=кто =вы|что ты уме|что вы уме|что ты може|who are you|what can you|how do you work"
 	greetings   = "salom|assalom|=alaykum|=rahmat|здравств|привет|добрый|спасибо|=hello|=hi|=thanks|thank you"
 	valley      = "vodiy|долин|valley"
 	askMine     = "mening|=menga|hududim|viloyatim|=мо|мой|моя|мне|=my|=mine|=me"
@@ -125,6 +133,7 @@ const (
 
 // terms — tushuntiriladigan atamalar.
 var terms = []entry{
+	{"affected", "tasirlangan|затронут|affected"},
 	{"clusters", "=k1|=k2|=k3|=k4|toifa|klaster|групп|кластер|tier|cluster"},
 	{"goalposts", "=p5|=p95|persentil|перцентил|percentile|chegara qiymat"},
 	{"iti", "=iti|=ити|tengsizlik indeks|индекс неравен|inequality index"},
