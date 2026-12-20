@@ -40,6 +40,7 @@ const UNITS: Record<string, readonly [string, string]> = {
   "10K aholiga": ["на 10 000 населения", "per 10,000 people"], "10000 aholiga": ["на 10 000 населения", "per 10,000 people"], "10 000 aholiga": ["на 10 000 населения", "per 10,000 people"],
   "100 000 aholiga": ["на 100 000 населения", "per 100,000 people"], "1 000 aholiga": ["на 1 000 населения", "per 1,000 people"],
   "100K tirik tug'ilganga": ["на 100 000 живорождённых", "per 100,000 live births"], "1 000 tug'ilganga": ["на 1 000 рождённых", "per 1,000 births"],
+  "foizda": ["%", "%"], "100 ta aholiga nisbatan": ["на 100 человек", "per 100 people"],
   "1 000 aholiga kv. m": ["кв. м на 1 000 населения", "sq. m per 1,000 people"],
 };
 
@@ -55,8 +56,13 @@ const REASONS: Record<string, readonly [string, string]> = {
   "To'liqlik mezoni bajarilmagan": ["Не выполнен критерий полноты", "Completeness criterion not met"],
   "Indikator nomi va qiymatlari manbada aniqlanmagan": ["Название и значения не найдены в источнике", "Name and values not identified in the source"],
   "Faqat respublika darajasidagi qiymat — hududlar kesimi yo'q": ["Есть только значение по республике, без разбивки по регионам", "National value only, no regional breakdown"],
+  "Kontekst uchun: talaba o'qish joyi bo'yicha hisoblanadi, yashash joyi bo'yicha emas": ["Для контекста: студент учитывается по месту учёбы, а не жительства", "For context: students are counted where they study, not where they live"],
+  "Kontekst uchun: hududlar orasida narx o'sishi deyarli farq qilmaydi": ["Для контекста: рост цен по регионам почти не различается", "For context: price growth barely differs between regions"],
   "Hududlar bo'yicha qiymatlar mavjud emas": ["Нет значений по регионам", "No values by region"],
 };
+const CONTEXT = /^Kontekst uchun/;
+/** Hisobga kiritilmay, faqat kontekst sifatida ko'rsatiladigan indikator. */
+export const isContext = (r: string | null) => CONTEXT.test(r ?? "");
 export const exclusion = (r: string | null, lang: Lang) =>
   r && lang !== "uz" && REASONS[r] ? REASONS[r][lang === "ru" ? 0 : 1] : (r ?? "").replace(/([oOgG])'/g, "$1‘").replace(/'/g, "’");
 

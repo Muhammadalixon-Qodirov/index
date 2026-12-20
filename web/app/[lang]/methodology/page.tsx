@@ -1,3 +1,4 @@
+import { L } from "@/components/nav";
 import { Head, Section, Tier } from "@/components/ui";
 import { api, optional } from "@/lib/api";
 import { GLOSSARY, LEVELS, pickText, STEPS } from "@/lib/content";
@@ -45,6 +46,16 @@ export default async function Page(props: Props) {
         <dl className="facts">{versions.map((v) => (
           <div key={v.version} style={{ display: "contents" }}><dt>{v.version}, {t(v.is_current ? "current" : "draft")}</dt><dd lang="uz"><b>{apostrophes(v.title)}.</b> {apostrophes(v.description)}</dd></div>
         ))}</dl>
+        {versions.filter((v) => v.changes.length > 0).map((v) => (
+          <details key={v.version} className="more"><summary>{v.version}: {t("indicators").toLowerCase()} +{v.changes.filter((c) => c.change === "added").length}, −{v.changes.filter((c) => c.change === "removed").length}</summary>
+            <p>{t("changesNote")}</p>
+            {(["added", "removed"] as const).map((k) => (
+              <div key={k} style={{ marginTop: "1rem" }}><h3 style={{ marginBottom: ".5rem" }}>{t(k)}</h3><ul className="brief">{v.changes.filter((c) => c.change === k).map((c) => (
+                <li key={c.indicator}><L href={`/${lang}/indicators/${c.indicator}`}>{c.indicator}</L> {nm(c.name, lang)}{c.other && <span className="quiet"> ({t(c.reason === "replaced" ? "replacedBy" : "sameAs")} {c.other})</span>}</li>
+              ))}</ul></div>
+            ))}
+          </details>
+        ))}
       </Section>
       <Section title={t("glossary")}>
         <dl className="facts">{GLOSSARY.map((g) => <div key={g.term[0]} style={{ display: "contents" }}><dt>{pickText(g.term, lang)}</dt><dd>{pickText(g.text, lang)}</dd></div>)}</dl>

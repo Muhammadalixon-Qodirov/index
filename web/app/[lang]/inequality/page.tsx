@@ -1,3 +1,4 @@
+import { GiniCard } from "@/components/headline-map";
 import { LineChart } from "@/components/line-chart";
 import { Delta, Head, Section } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -8,7 +9,7 @@ export const generateMetadata = titled("inequality");
 
 export default async function Page(props: Props) {
   const { lang, t, year } = await context(props);
-  const [{ data }, conv] = await Promise.all([api.iti(), api.convergence()]);
+  const [{ data }, conv, head] = await Promise.all([api.iti(), api.convergence(), api.headline()]);
   const years = data.map((p) => p.year);
   const at = data.findIndex((p) => p.year === year);
   const now = data[at]!, prev = data[at - 1];
@@ -32,6 +33,7 @@ export default async function Page(props: Props) {
           ))}
         </div>
       </Section>
+      <GiniCard lang={lang} years={head.years} gini={head.gini} decile={head.decile} at={head.years.indexOf(year)} />
       {sigma != null && (
         <Section title={`${t("convergence")}: ${t(sigma > 0 ? "diverging" : "converging")}`}>
           <p>{t("sigmaText")}: <b>{signed(sigma, lang, 2)}</b> {t("perYear")}, {years[0]}–{years.at(-1)}.</p>

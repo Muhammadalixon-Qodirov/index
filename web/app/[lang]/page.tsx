@@ -1,4 +1,4 @@
-import { Atlas } from "@/components/atlas";
+import { HeadlineAtlas } from "@/components/headline-atlas";
 import { LineChart } from "@/components/line-chart";
 import { L } from "@/components/nav";
 import { Delta, Head, Section } from "@/components/ui";
@@ -9,7 +9,7 @@ import { context, type Props } from "@/lib/page";
 import { mean } from "@/lib/scale";
 
 export default async function Page(props: Props) {
-  const { lang, t, year, run } = await context(props);
+  const { lang, t, year } = await context(props);
   const [{ data }, iti, scores, regions, directions] = await Promise.all([
     api.overview(year), api.iti(), api.scores(year), api.regions(), api.directions(),
   ]);
@@ -34,7 +34,7 @@ export default async function Page(props: Props) {
         <div><dt>{t("lowest")}</dt><dd>{num(worst.value, lang)}<small>{worst.name}</small></dd></div>
         <div><dt>{t("gap")}</dt><dd>{num(best.value - worst.value, lang)}<small>{t("points")}</small></dd></div>
       </dl>
-      <Atlas lang={lang} first={run.first_year} last={run.last_year} />
+      <HeadlineAtlas lang={lang} />
 
       <div className="halves">
         <Section title={t("itiTitle")} note={t("itiHelp")}>

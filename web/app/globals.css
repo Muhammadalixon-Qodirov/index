@@ -133,6 +133,9 @@ tbody tr:hover > * { background: var(--accent-wash); }
 [data-tone="3"] { --c: var(--t3); --on: var(--on-low); } [data-tone="4"] { --c: var(--t4); --on: var(--on-mid); }
 [data-tone="5"] { --c: var(--t5); --on: var(--on-high); } [data-tone="6"] { --c: var(--t6); --on: var(--on-high); }
 [data-tone="7"] { --c: var(--t7); --on: var(--on-high); } [data-tone="0"] { --c: var(--band); --on: var(--ink-2); }
+[data-tone="W2"] { --c: light-dark(#bd4f0a, #f0894a); --on: light-dark(#fff, #14202e); } [data-tone="W1"] { --c: light-dark(#f4b78d, #8a4a22); --on: light-dark(#14202e, #fff); }
+[data-tone="M"] { --c: light-dark(#d5dae0, #46525f); --on: light-dark(#14202e, #fff); }
+[data-tone="B1"] { --c: light-dark(#9dc8f7, #1757ac); --on: light-dark(#14202e, #fff); } [data-tone="B2"] { --c: light-dark(#1f66c2, #6aabf1); --on: light-dark(#fff, #14202e); }
 [data-tone="K1"] { --c: var(--k1); } [data-tone="K2"] { --c: var(--k2); } [data-tone="K3"] { --c: var(--k3); } [data-tone="K4"] { --c: var(--k4); }
 .chip[data-tone], .matrix td[data-tone], .matrix tbody tr:hover td[data-tone] { background: var(--c); color: var(--on); }
 i[data-tone] { background: var(--c); }
@@ -181,6 +184,16 @@ i[data-tone] { background: var(--c); }
 .ranks[data-all] { max-height: 40rem; overflow-y: auto; } .ranks.long button { grid-template-columns: 2rem minmax(0, 1fr) auto; } .ranks small { display: block; color: var(--ink-2); font-size: .8rem; }
 .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; font-size: .88rem; color: var(--ink-2); } .map-key .scale { flex: 1 1 15rem; } .map-key p { flex: 2 1 18rem; }
 .explorer { display: grid; gap: 1rem; } .explorer > * { min-width: 0; } .explorer-body { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); gap: 1rem; align-items: start; }
+.headline .picks button { font: inherit; font-size: .92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); padding: .45rem .8rem; min-height: 2.5rem; cursor: pointer; }
+.headline .picks button:hover { border-color: var(--accent); } .headline .picks button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 550; }
+.circles { pointer-events: none; } .circles circle { fill: var(--ink); fill-opacity: .1; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.2; }
+.diverging { position: relative; padding-bottom: 1.2rem; } .diverging > span { text-align: right; transform: none; } .diverging > span:nth-child(5) i { border-radius: 0 5px 5px 0; }
+.diverging .ends { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; }
+.check { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; } .check input { min-height: 0; margin: 0; accent-color: var(--accent); }
+.as-table p, .as-table .sources { margin-top: .5rem; max-width: 75ch; color: var(--ink-2); } .sources { padding-left: 1.2rem; display: grid; gap: .35rem; }
+.profile { list-style: none; display: grid; gap: .7rem; } .profile button { font: inherit; font-size: .9rem; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; } .profile button:hover, .profile button[aria-pressed="true"] { color: var(--accent); font-weight: 600; } .profile small { color: var(--ink-2); font-weight: 400; }
+.profile li > div { display: flex; gap: .7rem; align-items: center; margin-top: .2rem; } .profile .n { min-width: 4.6rem; font-size: .92rem; } .who-is { flex: 0 0 6.6rem; font-size: .84rem; color: var(--ink-2); line-height: 1.15; }
+.place { display: block; position: relative; flex: 1; height: 10px; background: var(--band); } .place i { display: block; height: 100%; } .place b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
 .explorer [data-busy="true"] { opacity: .45; }
 .field.grow { flex: 1 1 18rem; } .years { display: flex; gap: .75rem 1rem; align-items: end; flex: 1 1 20rem; } .years .field { flex: 1; } .years .button { min-width: 11.5rem; }
 .explorer-body > .section:first-child { position: sticky; top: 3.75rem; }

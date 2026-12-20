@@ -3,5 +3,5 @@
     "target": "ES2022", "lib": ["dom", "esnext"], "module": "nodenext", "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true, "types": ["node"], "rootDir": "lib", "outDir": ".test"
   },
-  "files": ["lib/lib.test.ts", "lib/legal.test.ts", "lib/ask.test.ts"]
+  "files": ["lib/lib.test.ts", "lib/legal.test.ts", "lib/ask.test.ts", "lib/headline.test.ts"]
 }

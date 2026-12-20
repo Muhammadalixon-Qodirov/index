@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { Feature } from "./geo.ts";
+import type { Headline } from "./headline.ts";
 import type { Name } from "./i18n.ts";
 import type { RegionDoc } from "./legal.ts";
 
@@ -79,14 +80,17 @@ export interface DistrictMetric {
 export interface District { code: number; region: number; name: Name; is_city: boolean; population_thousand: number | null }
 export interface DistrictValue extends District { value: number }
 export interface DistrictSeries extends District { metrics: Record<string, { year: number; value: number }[]> }
-export interface Methodology { version: string; title: string; description: string; per_capita: boolean; is_current: boolean }
+export interface Methodology { version: string; title: string; description: string; per_capita: boolean; is_current: boolean; changes: MethodChange[] }
+export interface MethodChange { indicator: string; change: "added" | "removed"; reason: "new" | "duplicate" | "replaced"; other: string | null; name: Name }
 export interface Source { code: string; name: Name | string; url: string | null; provides: string; access: "open" | "agreement" | "permission"; in_index: boolean }
 
 export const api = {
+  headline: () => get<Headline>("/headline"),
   regions: () => get<Region[]>("/regions"),
   directions: () => get<Direction[]>("/directions"),
   indicators: () => get<Indicator[]>("/indicators"),
   indicator: (code: string) => get<Indicator>(`/indicators/${code}`),
+  observations: (code: string) => get<{ region: number; year: number; value: number | null }[]>(`/indicators/${code}/observations`),
   overview: (year?: number) => get<Result<Overview>>(`/results/overview${year ? `?year=${year}` : ""}`),
   hithi: () => get<Result<{ soato: number; series: HithiPoint[] }[]>>("/results/hithi"),
   iti: () => get<Result<ItiYear[]>>("/results/iti"),

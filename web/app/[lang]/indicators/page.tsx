@@ -1,7 +1,7 @@
 import { L } from "@/components/nav";
 import { Head, Section } from "@/components/ui";
 import { api } from "@/lib/api";
-import { exclusion, matches, unit } from "@/lib/content";
+import { exclusion, isContext, matches, unit } from "@/lib/content";
 import { nm } from "@/lib/i18n";
 import { context, titled, type Props } from "@/lib/page";
 
@@ -23,7 +23,7 @@ export default async function Page(props: Props) {
           <select name="d" defaultValue={dir}><option value="">{t("all")}</option>
             {directions.map((d) => <option key={d.code} value={d.code}>{nm(d.name, lang)}</option>)}</select></label>
         <label className="field">{t("status")}
-          <select name="s" defaultValue={status}><option value="">{t("all")}</option><option value="active">{t("active")}</option><option value="excluded">{t("excluded")}</option></select></label>
+          <select name="s" defaultValue={status}><option value="">{t("all")}</option><option value="active">{t("active")}</option><option value="draft">{t("planned")}</option><option value="excluded">{t("excluded")}</option></select></label>
         <button className="button">{t("show")}</button>
       </form>
       <Section title={`${t("found")}: ${rows.length}`}>
@@ -32,7 +32,7 @@ export default async function Page(props: Props) {
             <thead><tr><th>№</th><th>{t("name")}</th><th>{t("unit")}</th><th>{t("status")}</th></tr></thead>
             <tbody>{rows.map((x) => (
               <tr key={x.code}><td className="mono">{x.code}</td><th scope="row"><L href={`/${lang}/indicators/${x.code}`}>{nm(x.name, lang)}</L></th>
-                <td>{unit(x.unit, lang) ?? "—"}</td><td>{t(x.status)}{x.exclusion_reason && <small style={{ display: "block", color: "var(--ink-2)" }}>{exclusion(x.exclusion_reason, lang)}</small>}</td></tr>
+                <td>{unit(x.unit, lang) ?? "—"}</td><td>{t(isContext(x.exclusion_reason) ? "extraContext" : x.status === "draft" ? "planned" : x.status)}{x.exclusion_reason && <small style={{ display: "block", color: "var(--ink-2)" }}>{exclusion(x.exclusion_reason, lang)}</small>}</td></tr>
             ))}</tbody></table></div>
         ) : <p className="empty">{t("nothing")}</p>}
       </Section>

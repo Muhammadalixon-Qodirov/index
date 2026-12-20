@@ -4,7 +4,7 @@ import { apostrophes, nm, type Key } from "@/lib/i18n";
 import { context, titled, type Props } from "@/lib/page";
 
 export const generateMetadata = titled("sources");
-const FILES: [string, Key][] = [["hithi", "d_hithi"], ["directions", "d_directions"], ["iti", "d_iti"], ["indicator-scores", "d_scores"], ["observations", "d_observations"]];
+const FILES: [string, Key][] = [["hithi", "d_hithi"], ["directions", "d_directions"], ["iti", "d_iti"], ["indicator-scores", "d_scores"], ["observations", "d_observations"], ["headline", "d_headline"]];
 
 export default async function Page(props: Props) {
   const { lang, t } = await context(props);

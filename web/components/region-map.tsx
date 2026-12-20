@@ -3,7 +3,7 @@
 import { useState, type PointerEvent, type ReactNode } from "react";
 import type { Shape } from "@/lib/geo";
 
-export interface Area { id: number; name: string; label: string; text: string; tone: number }
+export interface Area { id: number; name: string; label: string; text: string; tone: number | string }
 
 /** Kichik hududlarning yorlig'i chegaradan tashqarida, chiziq bilan ulanadi (xarita 800 birlik kenglikda). */
 export const OUTSIDE: Record<number, [number, number]> = {
@@ -11,9 +11,9 @@ export const OUTSIDE: Record<number, [number, number]> = {
 };
 
 /** Xarita: har bir hudud ustida nomi va qiymati yozilgan. Xuddi shu ma'lumot yonidagi ro'yxatda ham bor. */
-export function RegionMap({ shapes, width, height, areas, label, picked, onPick, details }: {
+export function RegionMap({ shapes, width, height, areas, label, picked, onPick, details, circles }: {
   shapes: Shape[]; width: number; height: number; areas: Area[]; label: string;
-  picked: number | null; onPick: (id: number) => void; details: (id: number) => ReactNode;
+  picked: number | number[] | null; onPick: (id: number) => void; details: (id: number) => ReactNode; circles?: Record<number, number>;
 }) {
   const [tip, setTip] = useState<{ id: number; x: number; y: number } | null>(null);
   const move = (id: number) => (e: PointerEvent) => {
@@ -25,16 +25,18 @@ export function RegionMap({ shapes, width, height, areas, label, picked, onPick,
     const a = areas.find((x) => x.id === s.id);
     return a ? [{ s, a }] : [];
   });
+  const on = (id: number) => (Array.isArray(picked) ? picked.includes(id) : id === picked);
   // Tanlangan hudud chegarasi qo'shnilari ostida qolmasin.
-  const drawn = [...items].sort((x, y) => Number(x.a.id === picked) - Number(y.a.id === picked));
+  const drawn = [...items].sort((x, y) => Number(on(x.a.id)) - Number(on(y.a.id)));
   return (
     <div className="map">
       <svg viewBox={`0 0 ${width + 90} ${height}`} role="group" aria-label={label}>
         {drawn.map(({ s, a }) => (
-          <path key={a.id} d={s.d} data-tone={a.tone} role="button" tabIndex={0} aria-pressed={a.id === picked} aria-label={`${a.name}: ${a.text}`}
+          <path key={a.id} d={s.d} data-tone={a.tone} role="button" tabIndex={0} aria-pressed={on(a.id)} aria-label={`${a.name}: ${a.text}`}
             onClick={() => onPick(a.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(a.id); } }}
             onPointerMove={move(a.id)} onPointerLeave={() => setTip(null)} />
         ))}
+        {circles && <g className="circles" aria-hidden="true">{items.map(({ s, a }) => circles[a.id]! > 0 && <circle key={a.id} cx={s.x} cy={s.y} r={circles[a.id]} />)}</g>}
         <g className="labels" aria-hidden="true" data-long={areas.some((a) => a.text.length > 5) || undefined}>
           {items.map(({ s, a }) => {
             const out = OUTSIDE[a.id];

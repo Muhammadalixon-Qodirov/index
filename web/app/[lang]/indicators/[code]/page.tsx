@@ -35,6 +35,9 @@ export default async function Page(props: P) {
   // Misol uchun ball chegarada emas, oraliqda bo'lgan haqiqiy qiymat tushunarliroq.
   const sample = rows.find((r) => r.now && !r.now.imputed && r.now.score! > 10 && r.now.score! < 90);
   const f = (v: number | null) => raw(v, lang);
+  // Hisobga kirmagan indikatorning ham manbadagi qiymatlari ko'rsatiladi.
+  const plain = data ? [] : (await api.observations(x.code)).filter((o) => o.value != null && o.year >= 2010);
+  const plainYears = [...new Set(plain.map((o) => o.year))].sort((a, b) => a - b);
   const formula = sample && p5 != null && p95 != null && p95 > p5 && x.orientation !== "U"
     ? (x.orientation === "P" ? `(${f(sample.now!.value)} − ${f(p5)})` : `(${f(p95)} − ${f(sample.now!.value)})`) + ` / (${f(p95)} − ${f(p5)}) × 100 = ${num(sample.now!.score, lang)}`
     : null;
@@ -60,6 +63,14 @@ export default async function Page(props: P) {
           </Section>
         )}
       </div>
+      {plain.length > 0 && (
+        <Section title={t("rawValues")}>
+          <div className="scroll" tabIndex={0} role="region" aria-label={t("rawValues")}><table>
+            <thead><tr><th>{t("region")}</th>{plainYears.map((y) => <th key={y} className="n">{y}</th>)}</tr></thead>
+            <tbody>{regions.map((r) => <tr key={r.soato}><th scope="row">{short(nm(r.name, lang))}</th>{plainYears.map((y) => <td key={y} className="n">{f(plain.find((o) => o.region === r.soato && o.year === y)?.value ?? null)}</td>)}</tr>)}</tbody>
+          </table></div>
+        </Section>
+      )}
       {data && (
         <>
           <Section title={`${t("regions")}, ${year}`}>

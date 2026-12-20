@@ -8,6 +8,7 @@ import { api, optional } from "@/lib/api";
 import { cabinetText } from "@/lib/cabinet-text";
 import { num, raw, signed } from "@/lib/format";
 import { apostrophes, isLang, nm } from "@/lib/i18n";
+import { headlineText, lead, people, rankOf, sigma, tone } from "@/lib/headline";
 import { today } from "@/lib/legal";
 import { context, type Props } from "@/lib/page";
 import { mean } from "@/lib/scale";
@@ -25,8 +26,8 @@ export default async function Page(props: P) {
   const regions = await api.regions();
   const region = regions.find((r) => r.slug === params.slug);
   if (!region) notFound();
-  const [{ data }, hithi, directions, clusters, docs] = await Promise.all([
-    api.region(region.soato), api.hithi(), api.directions(), optional(api.clusters()), api.regionDocs(region.soato),
+  const [{ data }, hithi, directions, clusters, docs, head] = await Promise.all([
+    api.region(region.soato), api.hithi(), api.directions(), optional(api.clusters()), api.regionDocs(region.soato), api.headline(),
   ]);
   const now = data.hithi.find((p) => p.year === year)!;
   const profile = directions.flatMap((d) => {
@@ -39,6 +40,12 @@ export default async function Page(props: P) {
   const near = clusters?.data.find((c) => c.soato === region.soato)?.profile;
   const avg = data.hithi.map((p) => mean(hithi.data.map((r) => r.series.find((s) => s.year === p.year)!.value)));
   const years = data.hithi.map((p) => p.year);
+  const h = headlineText(lang), [row, at] = [head.regions.indexOf(region.soato), head.years.indexOf(year)];
+  const key = head.items.map((x) => {
+    const all = x.values.map((v) => v[at] ?? null), less = x.orientation === "N";
+    const [v, national] = [all[row], x.national[at]];
+    return { x, v, national, rank: rankOf(row, all, less), of: all.filter((p) => p != null).length, people: x.people[row]![at], tone: tone(lead(v, national, sigma(all), less)) };
+  });
   const name = nm(region.name, lang);
   const list = (items: typeof profile, empty: string) => items.length
     ? <ul className="list">{items.map((p) => <li key={p.code}><L href={`/${lang}/directions/${p.code}`}>{p.name}</L><span className="n">{signed(p.gap, lang)}</span></li>)}</ul>
@@ -84,6 +91,16 @@ export default async function Page(props: P) {
           <p className="no-print"><L href={`/${lang}/districts?region=${region.slug}`}>{t("regionDistricts")}</L></p>
         </div>
       </div>
+      <Section title={`${h("title")}, ${year}`} note={h("raw")}>
+        <div className="scroll"><table>
+          <thead><tr><th>{h("indicator")}</th><th className="n">{t("value")}</th><th className="n">{h("national")}</th><th className="n">{t("rank")}</th><th className="n">{h("affected")}</th></tr></thead>
+          <tbody>{key.map((k) => (
+            <tr key={k.x.code}><th scope="row"><L href={`/${lang}?k=${k.x.code}&region=${region.slug}&year=${year}`}>{nm(k.x.name, lang)}</L> <span className="quiet">{nm(k.x.unit, lang)}</span></th>
+              <td className="n"><span className="chip" data-tone={k.tone}>{num(k.v, lang, k.x.digits)}</span></td><td className="n">{num(k.national, lang, k.x.digits)}</td>
+              <td className="n">{k.rank == null ? "—" : `${k.rank} / ${k.of}`}</td><td className="n">{people(k.people, lang)}</td></tr>
+          ))}</tbody></table></div>
+        <p className="quiet">{h("colourKey")}. {h("gini")} ({h("national").toLowerCase()}): {num(head.gini[at], lang, 3)}. {h("giniNote")}</p>
+      </Section>
       <RegionDocs docs={docs} ctx={{ lang, t, c: cabinetText(lang), now: today(), directions, regions }} />
     </>
   );
