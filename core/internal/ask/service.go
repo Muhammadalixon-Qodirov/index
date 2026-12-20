@@ -1,8 +1,9 @@
 // Package ask — savol-javob yordamchisi.
 //
 // Javobdagi har bir raqam rasmiy hisob siklidan, statistik bazadan yoki operator tekshirgan hujjatdan
-// olinadi va manbasi ko'rsatiladi. Til modeli (sozlangan bo'lsa) faqat savolga mos vositalarni
-// tanlaydi: u javob yozmaydi, shuning uchun raqam to'qib chiqara olmaydi.
+// olinadi va manbasi ko'rsatiladi. Til modeli (sozlangan bo'lsa) qaysi
+// vositalar kerakligini rejalaydi. Bir necha natijani bog'laydigan xulosani ham u yozadi, lekin undagi
+// har bir son natijalar bilan solishtiriladi; mos kelmasa, xulosa ko'rsatilmaydi.
 package ask
 
 import (
@@ -52,6 +53,14 @@ type Quote struct {
 	Href     string `json:"href"`
 }
 
+// Part — murakkab savolning bitta qismiga javob.
+type Part struct {
+	Text   []string `json:"text"`
+	Table  *Table   `json:"table,omitempty"`
+	Quotes []Quote  `json:"quotes,omitempty"`
+	Status Status   `json:"status"`
+}
+
 type Answer struct {
 	Status  Status   `json:"status"`
 	Text    []string `json:"text"`
@@ -63,6 +72,10 @@ type Answer struct {
 	By      string   `json:"by"`              // rules | model — savolni kim tushungani
 	Tools   []string `json:"tools,omitempty"` // model tanlagan vositalar
 	Run     *Run     `json:"run,omitempty"`
+	Parts   []Part   `json:"parts,omitempty"`   // bir necha vosita ishlatilganda
+	Summary string   `json:"summary,omitempty"` // model yozgan, sonlari tekshirilgan xulosa
+
+	regions, districts []int // natijadagi tartib: keyingi qadam «$1» bilan ishlatadi
 }
 
 // Asker — savol beruvchining huquqi va hududi.
@@ -156,24 +169,46 @@ func (s *Service) Ask(ctx context.Context, question, lang string, prev *Query, w
 	}
 	start := s.now()
 	u := reader.Read(question, prev, who.Region)
-	queries, by, tools, partial := []Query{u.Query}, "rules", []string(nil), false
+	w := &writer{voice: voice(langs[lang]), f: f, db: s.db, who: who, today: s.now(), reader: reader}
+	var queries []Query
+	var answers []*Answer
+	var tools []string
+	by, lost := "model", false
 	if s.model != nil && !u.Final {
-		if qs, names, lost := s.choose(ctx, question, prev, u, f, reader); len(qs) > 0 {
-			queries, by, tools, partial = qs, "model", names, lost
+		if steps := s.plan(ctx, question, prev, u, f, reader); steps != nil {
+			if queries, answers, tools, lost, err = s.run(ctx, w, steps, u.Query, question); err != nil {
+				return nil, err
+			}
+		}
+		// Model «ma'lumot yo'q» desa-yu, qoidalar savolni aniq tushungan bo'lsa, qoidalarga ishonamiz.
+		if len(queries) == 1 && queries[0].Topic == TopicNone && u.Sure && u.Query.Topic != TopicNone {
+			queries = nil
 		}
 	}
-	w := &writer{voice: voice(langs[lang]), f: f, db: s.db, who: who, today: s.now(), reader: reader}
-	answers := make([]*Answer, 0, len(queries))
-	for _, q := range queries {
-		x, err := w.answer(ctx, q)
+	if len(queries) == 0 {
+		x, err := w.answer(ctx, u.Query)
 		if err != nil {
 			return nil, err
 		}
-		answers = append(answers, x)
+		queries, answers, tools, by, lost = []Query{u.Query}, []*Answer{x}, nil, "rules", false
+	}
+	summary := ""
+	if by == "model" {
+		summary = s.conclude(ctx, w, question, queries, answers)
 	}
 	a, q := merge(answers), queries[0]
-	if partial {
-		a.Text = append(a.Text, w.say("Savolning bir qismi bo‘yicha tizimda ma’lumot topilmadi.", "По части вопроса в системе данных нет.", "The system has no data for part of the question."))
+	for _, x := range queries { // davomiy savol topilgan hududga bog'lanadi
+		if len(q.Regions) == 0 && len(x.Regions) == 1 {
+			q = x
+		}
+	}
+	a.Summary = summary
+	if lost {
+		note := w.say("Savolning bir qismi bo‘yicha tizimda ma’lumot topilmadi.", "По части вопроса в системе данных нет.", "The system has no data for part of the question.")
+		a.Text = append(a.Text, note)
+		if len(a.Parts) > 0 {
+			a.Parts = append(a.Parts, Part{Text: []string{note}, Status: NoData})
+		}
 	}
 	for i, t := range a.Text {
 		a.Text[i] = strings.ReplaceAll(t, "..", ".") // «тыс. чел.» gap oxirida
@@ -187,37 +222,50 @@ func (s *Service) Ask(ctx context.Context, question, lang string, prev *Query, w
 	return a, nil
 }
 
-// choose modelga vositalarni tanlatadi va tanlovni tekshiradi. Model band yoki ishlamayotgan bo'lsa
-// yoki yaroqli vosita tanlamasa, bo'sh ro'yxat qaytadi va qoidalar natijasi qoladi.
-func (s *Service) choose(ctx context.Context, question string, prev *Query, u Understanding, f *facts, r *Reader) (out []Query, names []string, lost bool) {
+// plan modeldan qadamlar rejasini oladi. Model band yoki ishlamayotgan bo'lsa, nil qaytadi va qoidalar ishlaydi.
+func (s *Service) plan(ctx context.Context, question string, prev *Query, u Understanding, f *facts, r *Reader) []step {
 	select {
 	case s.slots <- struct{}{}:
 		defer func() { <-s.slots }()
 	default:
-		return nil, nil, false
+		return nil
 	}
-	calls, err := s.model.Choose(ctx, instructions(f), previous(prev, f, r)+mask(question), toolset(f))
+	steps, err := s.model.Plan(ctx, instructions(f), previous(prev, f, r)+mask(question), planTool(f))
 	if err != nil {
-		s.log.Warn("til modeli javob bermadi", "err", err)
-		return nil, nil, false
+		s.log.Warn("til modeli reja bermadi", "err", err)
+		return nil
 	}
-	for _, c := range calls[:min(len(calls), maxCalls)] {
-		q, ok := r.query(c, u.Query, question, f)
+	return steps[:min(len(steps), maxSteps)]
+}
+
+// run qadamlarni ketma-ket bajaradi: keyingi qadam oldingisining natijasiga tayanishi mumkin.
+func (s *Service) run(ctx context.Context, w *writer, steps []step, hint Query, question string) (queries []Query, answers []*Answer, tools []string, lost bool, err error) {
+	done := make([]*Answer, len(steps)) // qadam raqami bo'yicha; bajarilmagani nil
+	for i, x := range steps {
+		q, ok := w.reader.query(x, hint, question, w.f, done[:i])
 		if !ok {
-			s.log.Warn("vosita argumentlari yaroqsiz", "tool", c.Tool)
+			s.log.Warn("qadam bajarilmadi", "tool", x.Tool, "region", x.Region, "indicator", x.Indicator)
 			lost = true
 			continue
 		}
-		if slices.ContainsFunc(out, func(x Query) bool { return reflect.DeepEqual(x, q) }) {
+		if at := slices.IndexFunc(queries, func(y Query) bool { return reflect.DeepEqual(y, q) }); at >= 0 {
+			done[i] = answers[at]
 			continue
 		}
-		out, names = append(out, q), append(names, c.Tool)
+		a, err := w.answer(ctx, q)
+		if err != nil {
+			return nil, nil, nil, false, err
+		}
+		if len(a.regions) == 0 && a.Status == Answered {
+			a.regions = q.Regions
+		}
+		done[i] = a
+		if a.Status == Forbidden && slices.ContainsFunc(answers, func(x *Answer) bool { return x.Status == Forbidden }) {
+			continue // «yopiq bo'lim» gapi bir marta yetadi
+		}
+		queries, answers, tools = append(queries, q), append(answers, a), append(tools, x.Tool)
 	}
-	// Model «ma'lumot yo'q» desa-yu, qoidalar savolni aniq tushungan bo'lsa, qoidalarga ishonamiz.
-	if len(out) == 1 && out[0].Topic == TopicNone && u.Sure && u.Query.Topic != TopicNone {
-		return nil, nil, false
-	}
-	return out, names, lost
+	return queries, answers, tools, lost, nil
 }
 
 // check model tanlagan kodlarni reyestr bilan solishtiradi: mavjud bo'lmagan kod qabul qilinmaydi.

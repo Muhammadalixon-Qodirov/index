@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { lastQuery, numeric, sourceHref, type Answer } from "@/lib/ask";
+import { lastQuery, numeric, sourceHref, type Answer, type Part } from "@/lib/ask";
 import { translator, type Lang, type T } from "@/lib/i18n";
 import { send } from "@/lib/send";
 
@@ -63,31 +63,40 @@ const Examples = ({ list, put }: { list: string[]; put: (q: string) => void }) =
 );
 
 function Reply({ a, lang, t, put }: { a: Answer; lang: Lang; t: T; put: (q: string) => void }) {
+  // Hujjat manbasi bandning o'zi yonida turadi.
+  const based = a.sources.filter((s) => s.kind !== "document");
   return (
     <div className="reply" data-status={a.status}>
-      {a.text.map((p) => <p key={p}>{p}</p>)}
+      {a.summary && <p className="summary">{a.summary}</p>}
+      {a.parts ? <ol className="parts">{a.parts.map((p, i) => <li key={i}><Body p={p} t={t} /></li>)}</ol> : <Body p={a} t={t} />}
       {a.status === "forbidden" && <p><Link href={`/${lang}/login`} prefetch={false}>{t("askLogin")}</Link></p>}
-      {a.table && (
-        <div className="scroll"><table>
-          <thead><tr>{a.table.columns.map((c, i) => <th key={c} scope="col" className={numeric(a.table!.rows, i) ? "n" : undefined}>{c}</th>)}</tr></thead>
-          <tbody>{a.table.rows.map((r) => <tr key={r.join("|")}>{r.map((v, i) => <td key={i} className={numeric(a.table!.rows, i) ? "n" : undefined}>{v}</td>)}</tr>)}</tbody>
-        </table></div>
-      )}
-      {a.quotes?.map((q) => (
-        <figure key={q.href}>
-          <blockquote lang="uz">{q.text}</blockquote>
-          <figcaption><a href={q.href} target="_blank" rel="noreferrer">№ {q.document}{q.clause && `, ${q.clause}`}</a> <span lang="uz">{q.title}</span>
-            {q.deadline && <b>{t("askDeadline")}: {q.deadline.split("-").reverse().join(".")}</b>}</figcaption>
-        </figure>
-      ))}
-      {!a.quotes?.length && a.sources.length > 0 && (
-        <p className="based"><span>{t("askBased")}:</span> {a.sources.map((s) => {
+      {based.length > 0 && (
+        <p className="based"><span>{t("askBased")}:</span> {based.map((s) => {
           const to = sourceHref(lang, s.href);
           return to ? <Link key={s.label} href={to.href} prefetch={false}>{s.label}</Link> : <span key={s.label}>{s.label}</span>;
         })}</p>
       )}
-      {a.by === "model" && <p className="note">{t("askByModel")}</p>}
+      {a.by === "model" && <p className="note">{t(a.summary ? "askSummary" : "askByModel")}</p>}
       {a.suggest && <><p className="note">{t("askTry")}</p><Examples list={a.suggest} put={put} /></>}
     </div>
   );
 }
+
+const Body = ({ p, t }: { p: Part; t: T }) => (
+  <>
+    {p.text.map((x) => <p key={x}>{x}</p>)}
+    {p.table && (
+      <div className="scroll"><table>
+        <thead><tr>{p.table.columns.map((c, i) => <th key={c} scope="col" className={numeric(p.table!.rows, i) ? "n" : undefined}>{c}</th>)}</tr></thead>
+        <tbody>{p.table.rows.map((r) => <tr key={r.join("|")}>{r.map((v, i) => <td key={i} className={numeric(p.table!.rows, i) ? "n" : undefined}>{v}</td>)}</tr>)}</tbody>
+      </table></div>
+    )}
+    {p.quotes?.map((q) => (
+      <figure key={q.href}>
+        <blockquote lang="uz">{q.text}</blockquote>
+        <figcaption><a href={q.href} target="_blank" rel="noreferrer">№ {q.document}{q.clause && `, ${q.clause}`}</a> <span lang="uz">{q.title}</span>
+          {q.deadline && <b>{t("askDeadline")}: {q.deadline.split("-").reverse().join(".")}</b>}</figcaption>
+      </figure>
+    ))}
+  </>
+);

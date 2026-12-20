@@ -201,10 +201,9 @@ func TestDocuments(t *testing.T) {
 // TestModel soxta model serveri bilan: vosita tanlash, argumentlarni tekshirish va qoidalarga qaytish.
 func TestModel(t *testing.T) {
 	pool := published(t)
-	type tool struct{ name, args string }
-	var reply []tool
+	var reply, conclusion string // reja (qadamlar ro'yxati) va xulosa
 	var calls int
-	var asked string
+	var asked, results string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
 		var in struct {
@@ -215,55 +214,63 @@ func TestModel(t *testing.T) {
 			}
 			Choice string `json:"tool_choice"`
 		}
-		if err := json.NewDecoder(r.Body).Decode(&in); err != nil || in.Model != "sinov" || len(in.Messages) != 2 || len(in.Tools) < 10 ||
-			in.Choice != "required" || r.URL.Path != "/v1/chat/completions" || r.Header.Get("Authorization") != "Bearer kalit" {
+		if err := json.NewDecoder(r.Body).Decode(&in); err != nil || in.Model != "sinov" || len(in.Messages) != 2 ||
+			(len(in.Tools) == 1) != (in.Choice == "required") || r.URL.Path != "/v1/chat/completions" || r.Header.Get("Authorization") != "Bearer kalit" {
 			t.Errorf("so'rov: %s %+v %v", r.URL.Path, in, err)
 		}
-		asked = in.Messages[1].Content
-		if reply == nil {
+		answer := map[string]any{"content": conclusion}
+		if len(in.Tools) == 1 {
+			asked = in.Messages[1].Content
+			answer = map[string]any{"tool_calls": []any{map[string]any{"function": map[string]string{"name": "run", "arguments": `{"steps":` + reply + `}`}}}}
+		} else {
+			results = in.Messages[1].Content
+		}
+		if reply == "" {
 			http.Error(w, "band", http.StatusTooManyRequests)
 			return
 		}
-		out := []any{}
-		for _, x := range reply {
-			out = append(out, map[string]any{"type": "function", "function": map[string]string{"name": x.name, "arguments": x.args}})
-		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"tool_calls": out}}}})
+		_ = json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": answer}}})
 	}))
 	defer srv.Close()
-	s := NewService(pool, quiet, NewModel(srv.URL+"/v1/", "sinov", "kalit", time.Second))
+	ask := func(t *testing.T, question string, prev *Query, who Asker) *Answer {
+		t.Helper()
+		calls, asked, results = 0, "", ""
+		s := NewService(pool, quiet, NewModel(srv.URL+"/v1/", "sinov", "kalit", time.Second))
+		a, err := s.Ask(context.Background(), question, "uz", prev, who)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return a
+	}
 	const hard = "Navoiydagi vaziyatni batafsil tahlil qilib odamlarga tushuntirib ber"
-	const weak = "Xorazmning zaif tomonlari nima?"
+	const weak = "Xorazmning zaif tomonlari nima va nega?"
 
 	for _, c := range []struct {
 		name, question string
-		reply          []tool
+		reply          string
 		by             string
 		topic          Topic
 		calls          int
 	}{
-		{"salomlashishda model chaqirilmaydi", "Salom", []tool{{"not_available", ""}}, "rules", TopicAbout, 0},
-		{"mavzudan tashqari savolda ham", "Bugun ob-havo qanday?", []tool{{"ranking", `{"order":"high"}`}}, "rules", TopicNone, 0},
-		{"model vosita tanlaydi", hard, []tool{{"region_profile", `{"region":"navoiy"}`}}, "model", TopicRegion, 1},
-		{"hudud qoidalardan to'ldiriladi", weak, []tool{{"strengths_weaknesses", `{"side":"weak"}`}}, "model", TopicWeak, 1},
-		{"mavjud bo'lmagan hudud qabul qilinmaydi", hard, []tool{{"compare_regions", `{"regions":["parij","london"]}`}}, "rules", TopicNone, 1},
-		{"noma'lum vosita qabul qilinmaydi", hard, []tool{{"drop_table", `{}`}}, "rules", TopicNone, 1},
-		{"noma'lum ko'rsatkich almashtirilmaydi", hard, []tool{{"ranking", `{"order":"high","indicator":"baxt darajasi"}`}}, "rules", TopicNone, 1},
-		{"buzuq JSON", hard, []tool{{"ranking", `Navoiy yaxshi`}}, "rules", TopicNone, 1},
-		{"vosita tanlanmagan", hard, []tool{}, "rules", TopicNone, 1},
-		{"model band bo'lsa qoidalar ishlaydi", weak, nil, "rules", TopicWeak, 1},
-		{"model bilmasa, javob to'qilmaydi", hard, []tool{{"not_available", ""}}, "model", TopicNone, 1},
-		{"qoidalar aniq tushungan savol yo'qolmaydi", weak, []tool{{"not_available", `{}`}}, "rules", TopicWeak, 1},
-		{"prognoz model orqali ham yopiq", hard, []tool{{"forecast", `{"region":"navoiy"}`}}, "model", TopicForecast, 1},
-		{"xavf zonalari ham yopiq", hard, []tool{{"risk_zones", `{}`}}, "model", TopicRisk, 1},
-		{"Jini respublika bo'yicha", hard, []tool{{"ranking", `{"order":"high","indicator":"Jini koeffitsiyenti"}`}}, "model", TopicNational, 1},
+		{"salomlashishda model chaqirilmaydi", "Salom", `[{"tool":"not_available"}]`, "rules", TopicAbout, 0},
+		{"mavzudan tashqari savolda ham", "Bugun ob-havo qanday?", `[{"tool":"ranking","order":"high"}]`, "rules", TopicNone, 0},
+		{"model vosita tanlaydi", hard, `[{"tool":"region_profile","region":"navoiy"}]`, "model", TopicRegion, 1},
+		{"hudud qoidalardan to'ldiriladi", weak, `[{"tool":"strengths_weaknesses","side":"weak"}]`, "model", TopicWeak, 1},
+		{"mavjud bo'lmagan hudud qabul qilinmaydi", hard, `[{"tool":"compare_regions","regions":["parij","london"]}]`, "rules", TopicNone, 1},
+		{"noma'lum vosita qabul qilinmaydi", hard, `[{"tool":"drop_table"}]`, "rules", TopicNone, 1},
+		{"noma'lum ko'rsatkich almashtirilmaydi", hard, `[{"tool":"ranking","order":"high","indicator":"baxt darajasi"}]`, "rules", TopicNone, 1},
+		{"buzuq JSON", hard, `[Navoiy yaxshi]`, "rules", TopicNone, 1},
+		{"vosita tanlanmagan", hard, `[]`, "rules", TopicNone, 1},
+		{"model band bo'lsa qoidalar ishlaydi", weak, "", "rules", TopicWeak, 1},
+		{"model bilmasa, javob to'qilmaydi", hard, `[{"tool":"not_available"}]`, "model", TopicNone, 1},
+		{"qoidalar aniq tushungan savol yo'qolmaydi", weak, `[{"tool":"not_available"}]`, "rules", TopicWeak, 1},
+		{"prognoz model orqali ham yopiq", hard, `[{"tool":"forecast","region":"navoiy"}]`, "model", TopicForecast, 1},
+		{"xavf zonalari ham yopiq", hard, `[{"tool":"risk_zones"}]`, "model", TopicRisk, 1},
+		{"Jini respublika bo'yicha", hard, `[{"tool":"ranking","order":"high","indicator":"Jini koeffitsiyenti"}]`, "model", TopicNational, 1},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			reply, calls = c.reply, 0
-			a, err := s.Ask(context.Background(), c.question, "uz", nil, Asker{})
-			if err != nil {
-				t.Fatal(err)
-			}
+			reply = c.reply
+			a := ask(t, c.question, nil, Asker{})
 			if a.By != c.by || a.Query.Topic != c.topic || calls != c.calls {
 				t.Errorf("by=%s topic=%s chaqiruv=%d; kutilgan %s %s %d", a.By, a.Query.Topic, calls, c.by, c.topic, c.calls)
 			}
@@ -273,23 +280,60 @@ func TestModel(t *testing.T) {
 		})
 	}
 
-	t.Run("ikki vosita bitta javobga yig'iladi", func(t *testing.T) {
-		reply = []tool{{"region_profile", `{"region":"navoiy"}`}, {"region_profile", `{"region":"xorazm"}`}, {"ranking", `{"order":"high","indicator":"baxt darajasi"}`}}
-		a, err := s.Ask(context.Background(), hard, "uz", nil, Asker{})
-		if err != nil {
-			t.Fatal(err)
+	t.Run("keyingi qadam oldingisining natijasiga tayanadi", func(t *testing.T) {
+		reply = `[{"tool":"ranking","order":"low","region":"$1"},{"tool":"strengths_weaknesses","region":"$1","side":"weak"},{"tool":"ranking","order":"high","indicator":"baxt darajasi"}]`
+		conclusion = ""
+		a := ask(t, hard, nil, Asker{})
+		if len(a.Tools) != 2 || len(a.Parts) != 3 || a.Parts[2].Status != NoData || a.Summary != "" || len(a.Query.Regions) != 1 {
+			t.Fatalf("%v %+v", a.Tools, a)
 		}
-		text := strings.Join(a.Text, " ")
-		if len(a.Tools) != 2 || !strings.Contains(text, "Navoiy") || !strings.Contains(text, "Xorazm") || !strings.Contains(text, "bir qismi") {
-			t.Errorf("%v %s", a.Tools, text)
+		if lowest := a.Parts[0].Table.Rows[0][1]; !strings.HasPrefix(a.Parts[1].Text[0], lowest) {
+			t.Errorf("%s ≠ %s", a.Parts[1].Text[0], lowest)
+		}
+	})
+	t.Run("o'ziga havola hududsiz so'rov bo'lib qoladi", func(t *testing.T) {
+		reply = `[{"tool":"trend","region":"$1","indicator":"HITHI umumiy ball"},{"tool":"region_profile","region":"$1"}]`
+		if a := ask(t, hard, nil, Asker{}); len(a.Tools) != 2 {
+			t.Errorf("%v", a.Tools)
+		}
+	})
+	t.Run("havola ochilmasa, qadam bajarilmaydi", func(t *testing.T) {
+		reply = `[{"tool":"explain","term":"hithi"},{"tool":"region_profile","region":"$1"}]`
+		if a := ask(t, hard, nil, Asker{}); len(a.Tools) != 1 || a.Tools[0] != "explain" {
+			t.Errorf("%v", a.Tools)
+		}
+	})
+	t.Run("xulosadagi son tekshiriladi", func(t *testing.T) {
+		reply = `[{"tool":"region_profile","region":"navoiy"},{"tool":"region_profile","region":"xorazm"}]`
+		conclusion = "Navoiy viloyati 999,9 ball oldi."
+		a := ask(t, hard, nil, Asker{})
+		if a.Summary != "" || !strings.Contains(results, "RESULT 2") {
+			t.Fatalf("to'qilgan son o'tdi: %q", a.Summary)
+		}
+		_, score, _ := strings.Cut(a.Parts[0].Text[0], "HITHI ")
+		score, _, _ = strings.Cut(score, " ball")
+		conclusion = "Navoiy viloyatining HITHI bali " + score + "."
+		if a = ask(t, hard, nil, Asker{}); a.Summary != conclusion {
+			t.Errorf("to'g'ri xulosa o'tmadi: %q", conclusion)
+		}
+		conclusion = "Navoiy viloyatining farqi " + strings.TrimLeft(strings.Fields(a.Parts[0].Text[1])[3], "+−") + " ball."
+		if a = ask(t, hard, nil, Asker{}); a.Summary != "" {
+			t.Errorf("farq ball o'rnida o'tdi: %q", a.Summary)
+		}
+		conclusion = "Xorazm viloyatining HITHI bali " + score + "."
+		if a = ask(t, hard, nil, Asker{}); a.Summary != "" {
+			t.Errorf("boshqa hududning soni o'tdi: %q", a.Summary)
+		}
+	})
+	t.Run("yopiq natija modelga yuborilmaydi", func(t *testing.T) {
+		reply = `[{"tool":"forecast","region":"navoiy"},{"tool":"region_profile","region":"navoiy"}]`
+		if ask(t, hard, nil, Asker{Analytics: true}); results != "" {
+			t.Errorf("yuborildi: %s", results)
 		}
 	})
 	t.Run("shaxsiy raqam yuborilmaydi", func(t *testing.T) {
-		reply = []tool{{"region_profile", `{"region":"navoiy"}`}}
-		q := hard + " menga yozing ism@pochta.uz yoki +998 90 123 45 67, 2015 2024 yillar"
-		if _, err := s.Ask(context.Background(), q, "uz", &Query{Topic: TopicRegion, Regions: []int{1733}}, Asker{}); err != nil {
-			t.Fatal(err)
-		}
+		reply = `[{"tool":"region_profile","region":"navoiy"}]`
+		ask(t, hard+" menga yozing ism@pochta.uz yoki +998 90 123 45 67, 2015 2024 yillar", &Query{Topic: TopicRegion, Regions: []int{1733}}, Asker{})
 		if strings.Contains(asked, "@") || strings.Contains(asked, "123") || !strings.Contains(asked, "2015 2024") || !strings.Contains(asked, "region, xorazm") {
 			t.Errorf("yuborilgan matn: %s", asked)
 		}

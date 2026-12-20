@@ -36,6 +36,7 @@ const texts = {
   askLogin: ["Kabinetga kirish", "Войти в кабинет", "Sign in"],
   askDeadline: ["Muddat", "Срок", "Deadline"],
   askByModel: ["Savolni til modeli tushundi. Javob va raqamlar bazadan olingan.", "Вопрос распознала языковая модель. Ответ и числа взяты из базы.", "A language model interpreted the question. The answer and numbers come from the database."],
+  askSummary: ["Yuqoridagi xulosani til modeli yozgan, undagi sonlar quyidagi natijalar bilan solishtirilgan.", "Вывод выше написала языковая модель, числа в нём сверены с результатами ниже.", "The conclusion above was written by a language model; its numbers were checked against the results below."],
   askScope: ["Indeks {years} yillarni qamraydi. Savol matni saqlanmaydi, lekin uni tushunish uchun tashqi til modeliga (Groq) yuborilishi mumkin. Shaxsiy ma’lumot yozmang.", "Индекс охватывает {years} годы. Текст вопроса не сохраняется, но для распознавания может передаваться внешней языковой модели (Groq). Не указывайте личные данные.", "The index covers {years}. Question text is not stored, but it may be sent to an external language model (Groq) for interpretation. Do not enter personal data."],
   yourQuestion: ["Savol", "Вопрос", "Question"],
   districts: ["Tumanlar", "Районы", "Districts"],

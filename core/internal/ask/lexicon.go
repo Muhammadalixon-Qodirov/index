@@ -119,6 +119,7 @@ const (
 	askDistrict = "tuman|район|district"
 	askWhy      = "nega|=nima uchun|nima sabab|sabab|почему|причин|=why|reason"
 	askAdvice   = "nima qil|qanday yordam|yordam ber|tavsiya|maslahat|что делать|что нужно|как помоч|рекоменд|what should|how to help|how can we help|recommend|advice"
+	askJoin     = "=va|=bilan|=hamda|keyin|shuningdek|=и|=а|также|затем|=and|=then|=also"
 	askTimes    = "barobar|=marta|во сколько раз|how many times"
 	askCountry  = "respublika|ozbekiston|mamlakat|=yurtimiz|yurtimizda|узбекистан|республик|стран|uzbekistan|country|national"
 	askSelf     = "sen nima|siz nima|nimalarni bila|nimani bila|chatgpt|=bot|=botmisan|robot|sen kim|siz kim|=kimsan|=kimsiz|nima qila ol|ismi|=кто =ты|=кто =вы|что ты уме|что вы уме|что ты може|who are you|what can you|how do you work"

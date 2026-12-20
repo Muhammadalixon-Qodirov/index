@@ -297,6 +297,7 @@ func (w *writer) ranking(q Query, year int) *Answer {
 	a := w.reply(w.headline(label, year, list, q.Order, func(v float64) string {
 		return w.num(v, 1) + " " + w.say("ball", "балла", "points")
 	}))
+	a.regions = picks(list, q.Order)
 	a.Table = w.rows(list, q.Order, w.say("Ball", "Балл", "Score"), func(v float64) string { return w.num(v, 1) })
 	a.Sources = append(a.Sources, w.runSource(page, year))
 	return a
@@ -315,6 +316,18 @@ func (w *writer) headline(label string, year int, list []ranked, dir string, sho
 		fmt.Sprintf("%s, %d-yil: eng yuqori — %s, %s. Eng past — %s, %s.", label, year, w.regionName(x.code), show(x.value), w.regionName(far.code), show(far.value)),
 		fmt.Sprintf("%s, %d год: выше всех %s, %s. Ниже всех %s, %s.", label, year, w.regionName(x.code), show(x.value), w.regionName(far.code), show(far.value)),
 		fmt.Sprintf("%s, %d: highest is %s, %s. Lowest is %s, %s.", label, year, w.regionName(x.code), show(x.value), w.regionName(far.code), show(far.value)))
+}
+
+// picks jadvaldagi tartibda hudud kodlari.
+func picks(list []ranked, dir string) []int {
+	out := make([]int, 0, len(list))
+	for _, x := range list {
+		out = append(out, x.code)
+	}
+	if dir == "low" {
+		slices.Reverse(out)
+	}
+	return out
 }
 
 func (w *writer) rows(list []ranked, dir, column string, show func(float64) string) *Table {
@@ -364,6 +377,7 @@ func (w *writer) value(ctx context.Context, q Query) (*Answer, error) {
 			dir = "high"
 		}
 		a = w.reply(w.headline(name, year, list, dir, show))
+		a.regions = picks(list, dir)
 		a.Table = w.rows(list, dir, w.say("Qiymat", "Значение", "Value"), show)
 	} else {
 		a = w.reply()
@@ -471,7 +485,7 @@ func (w *writer) compare(q Query, year int) *Answer {
 		fmt.Sprintf("%s, %d-yil: %s %s ball, %s %s ball. Farq %s ball.", label, year, w.regionName(hi.code), w.num(hi.value, 1), w.regionName(lo.code), w.num(lo.value, 1), w.num(hi.value-lo.value, 1)),
 		fmt.Sprintf("%s, %d год: %s %s балла, %s %s балла. Разница %s балла.", label, year, w.regionName(hi.code), w.num(hi.value, 1), w.regionName(lo.code), w.num(lo.value, 1), w.num(hi.value-lo.value, 1)),
 		fmt.Sprintf("%s, %d: %s %s points, %s %s points. The difference is %s points.", label, year, w.regionName(hi.code), w.num(hi.value, 1), w.regionName(lo.code), w.num(lo.value, 1), w.num(hi.value-lo.value, 1))))
-	a.Table = t
+	a.Table, a.regions = t, picks(list, "high")
 	a.Sources = append(a.Sources, w.runSource(page, year))
 	return a
 }
@@ -614,6 +628,7 @@ func (w *writer) change(ctx context.Context, q Query, year int) (*Answer, error)
 		fmt.Sprintf("%s: eng ko‘p oshgan — %s, %s. Eng kam o‘zgargan yoki pasaygan — %s, %s.", period, w.regionName(hi.code), diff(hi.value), w.regionName(lo.code), diff(lo.value)),
 		fmt.Sprintf("%s: сильнее всего вырос показатель: %s, %s. Меньше всего или со снижением: %s, %s.", period, w.regionName(hi.code), diff(hi.value), w.regionName(lo.code), diff(lo.value)),
 		fmt.Sprintf("%s: the largest rise is in %s, %s. The smallest rise or a fall is in %s, %s.", period, w.regionName(hi.code), diff(hi.value), w.regionName(lo.code), diff(lo.value))))
+	a.regions = picks(list, q.Order)
 	a.Table = w.rows(list, q.Order, w.say("O‘zgarish", "Изменение", "Change"), diff)
 	a.Sources = append(a.Sources, src)
 	return a, nil
@@ -633,7 +648,7 @@ func (w *writer) districtRanking(ctx context.Context, q Query) (*Answer, error) 
 	}
 	rows, err := w.db.Query(ctx, `
 		WITH y AS (SELECT max(year) AS year FROM obs.district_observation WHERE metric = $1 AND ($2 = 0 OR year = $2))
-		SELECT m.name_uz, m.name_ru, m.name_en, m.unit_uz, y.year, d.name_uz, d.name_ru, d.name_en, d.region, o.value
+		SELECT m.name_uz, m.name_ru, m.name_en, m.unit_uz, y.year, d.code, d.name_uz, d.name_ru, d.name_en, d.region, o.value
 		FROM y JOIN obs.district_observation o ON o.metric = $1 AND o.year = y.year
 		JOIN ref.district d ON d.code = o.district JOIN ref.district_metric m ON m.code = $1
 		WHERE $3 = 0 OR d.region = $3
@@ -644,9 +659,11 @@ func (w *writer) districtRanking(ctx context.Context, q Query) (*Answer, error) 
 	t := &Table{Columns: []string{w.say("Tuman", "Район", "District"), w.say("Hudud", "Регион", "Region"), w.say("Qiymat", "Значение", "Value")}}
 	var m, n names
 	var unit string
-	var year, in int
+	var year, code, in int
+	var codes []int
 	var v float64
-	if _, err := pgx.ForEachRow(rows, []any{&m[0], &m[1], &m[2], &unit, &year, &n[0], &n[1], &n[2], &in, &v}, func() error {
+	if _, err := pgx.ForEachRow(rows, []any{&m[0], &m[1], &m[2], &unit, &year, &code, &n[0], &n[1], &n[2], &in, &v}, func() error {
+		codes = append(codes, code)
 		t.Rows = append(t.Rows, []string{w.name(n), w.regionName(in), w.with(v, unit)})
 		return nil
 	}); err != nil {
@@ -660,7 +677,7 @@ func (w *writer) districtRanking(ctx context.Context, q Query) (*Answer, error) 
 		fmt.Sprintf("%s, %d-yil, tumanlar va shaharlar: %s — %s (%s), %s.", w.name(m), year, map[bool]string{true: "eng past", false: "eng yuqori"}[q.Order == "low"], x[0], x[1], x[2]),
 		fmt.Sprintf("%s, %d год, районы и города: %s %s (%s), %s.", w.name(m), year, map[bool]string{true: "ниже всех", false: "выше всех"}[q.Order == "low"], x[0], x[1], x[2]),
 		fmt.Sprintf("%s, %d, districts and cities: %s is %s (%s), %s.", w.name(m), year, map[bool]string{true: "lowest", false: "highest"}[q.Order == "low"], x[0], x[1], x[2])))
-	a.Table = t
+	a.Table, a.districts = t, codes
 	a.Sources = append(a.Sources, Source{"district", w.say("Tumanlar bazasi, SIAT", "База районов, SIAT", "District database, SIAT"), "/districts?metric=" + q.Metric})
 	return a, nil
 }

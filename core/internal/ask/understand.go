@@ -50,11 +50,13 @@ type Query struct {
 	Change    bool   `json:"change,omitempty"` // hujjatlar bilan birga ko'rsatkich o'zgarishi ham so'ralgan
 }
 
-// Understanding — qoidalar natijasi. Final bo'lsa (salomlashish, mavzudan tashqari savol, davomiy savol), model chaqirilmaydi.
+// Understanding — qoidalar natijasi. Final bo'lsa (salomlashish, davomiy savol, har bir so'zi tushunilgan
+// bir qismli savol), model chaqirilmaydi: uning so'rovlar limiti murakkab savollarga qoladi.
 type Understanding struct {
 	Query Query
 	Sure  bool
 	Final bool
+	clear bool // savolning har bir so'zi tushunildi
 }
 
 // Catalog — bazadagi nomlar: tumanlar va ko'rsatkichlar.
@@ -107,6 +109,29 @@ func stem(s string) string {
 
 // Read savolni tahlil qiladi. home — foydalanuvchining o'z hududi (0 — yo'q).
 func (r *Reader) Read(question string, prev *Query, home int) Understanding {
+	u := r.read(question, prev, home)
+	if u.clear && !compound(question, u.Query) {
+		u.Final = true
+	}
+	return u
+}
+
+// compound savol bir necha qismdan iborat bo'lishi mumkinligini taxmin qiladi.
+func compound(question string, q Query) bool {
+	ws, joins := split(question), 0
+	for _, w := range ws {
+		for s := range strings.SplitSeq(askJoin, "|") {
+			if w.has(s) {
+				joins++
+				break
+			}
+		}
+	}
+	joins += strings.Count(question, ",") + max(strings.Count(question, "?")-1, 0)
+	return len(ws) > 9 || joins > max(len(q.Regions)-1, 0)
+}
+
+func (r *Reader) read(question string, prev *Query, home int) Understanding {
 	ws, span := period(conditional(split(question)))
 	if hello := take(ws, greetings); take(ws, askSelf) || hello && len(leftover(ws)) == 0 {
 		return Understanding{Query: Query{Topic: TopicAbout, Term: "assistant"}, Sure: true, Final: true}
@@ -135,7 +160,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	if q.District != 0 {
 		q.Topic = TopicDistrict
 		q.Metric = first(ws, metricStems)
-		return Understanding{Query: q, Sure: true}
+		return Understanding{Query: q, Sure: true, clear: q.Metric != ""}
 	}
 
 	docs := take(ws, askDocs)
@@ -170,6 +195,7 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	gap := take(ws, askGap)
 	q.Indicator = first(ws, indicatorStems)
 	q.Direction = first(ws, directionStems)
+	twice := q.Indicator != "" && q.Direction != "" && !strings.HasPrefix(q.Indicator, q.Direction)
 	if times && q.Indicator == "" && q.Direction == "DM" {
 		q.Indicator = "DM-003"
 	}
@@ -272,7 +298,10 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	if compare && len(q.Regions) < 2 && named {
 		sure = false
 	}
+	// «Eng kambag'al viloyatning zaif tomonlari», «ishsizlik va internet»: bitta so'rovga sig'maydi.
+	mixed := !named && q.Indicator != "" && (weak || strong || q.Why || q.Advice) || high && low || best && weak || twice
 	take(ws, fillers)
+	clear := false
 	if rest := leftover(ws); len(rest) > 0 {
 		if !sure {
 			// Hudud nomidan boshqa hech narsa tushunilmadi: taxmin qilib javob berilmaydi.
@@ -280,9 +309,9 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 		}
 		sure = len(rest) <= 1 && len(ws) > 3
 	} else {
-		sure = true
+		clear, sure = !mixed, true
 	}
-	return Understanding{Query: q, Sure: sure}
+	return Understanding{Query: q, Sure: sure, clear: clear}
 }
 
 // conditional «ishonsa bo'ladimi» kabi iborani ajratadi: undagi «bo'ladi» kelajak haqida emas.

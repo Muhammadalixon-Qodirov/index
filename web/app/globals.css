@@ -286,6 +286,8 @@ tr[data-fresh="true"] > * { background: var(--accent-wash); }
 .question { justify-self: end; max-width: min(42rem, 88%); background: var(--accent); color: var(--surface); font-weight: 550; border-radius: var(--r); padding: .65rem 1.05rem; overflow-wrap: anywhere; }
 .reply { display: grid; gap: .75rem; margin-top: .8rem; width: fit-content; max-width: min(52rem, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.2rem 1.1rem; } .reply > * { min-width: 0; } .reply > p { max-width: 75ch; }
 .chat .note, .based { color: var(--ink-2); font-size: .9rem; } .based a { margin-right: .8rem; }
+.reply .summary { font-weight: 600; border-left: 3px solid var(--accent); padding-left: .8rem; } .reply .parts { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.reply .parts > li { display: grid; gap: .6rem; min-width: 0; border-top: 1px solid var(--line); padding-top: .9rem; } .reply .parts p { margin: 0; max-width: 75ch; }
 .reply blockquote { margin: 0; overflow-wrap: anywhere; } .reply figure { background: var(--band); border-radius: var(--r-s); padding: .8rem 1rem; }
 .reply figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .3rem; } .reply figcaption b { display: block; font-weight: 500; }
 .thinking { margin-top: .9rem; } .thinking i { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .3rem; } .thinking i:nth-child(3) { margin-right: .7rem; }
