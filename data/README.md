@@ -6,10 +6,14 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 |---|---|
 | `regions.csv` | 14 hudud: SOATO kodi, ISO 3166-2, uz/ru/en nomlari, 2024-yil aholisi (ming kishi) |
 | `directions.csv`, `pillars.csv` | HITHI ning 12 yo'nalishi va 4 ta tarkibiy guruhi |
-| `indicators.csv` | 181 indikator reyestri: yo'nalish, birlik, yo'nalganlik (P/N/U), optimum, holat |
+| `indicators.csv` | 186 indikator reyestri (TT dagi 181 ta, 1.4 uchun 3 ta va kontekst uchun 2 ta): yo'nalish, birlik, yo'nalganlik (P/N/U), optimum, holat |
 | `siat_bindings.csv` | Har bir indikatorning SIAT dagi rasmiy to'plami, uz/ru/en nomi, birligi va moslik dalili |
 | `observations.csv` | Xom panel, uzun format: `indicator, region, year, value, in_report` |
-| `siat_updates.csv` | SIAT dan keyin yuklangan 10 205 qiymat (2025-yil va qayta hisoblangan yillar): `indicator, region, year, value`. 1.0 bularni ishlatmaydi |
+| `siat_updates.csv` | SIAT dan keyin yuklangan 10 989 qiymat (2025-yil va qayta hisoblangan yillar): `indicator, region, year, value`. 1.0 bularni ishlatmaydi |
+| `headline_indicators.csv` | Bosh sahifadagi 10 ko'rsatkich: nomi, birligi, ta'sirlangan aholini hisoblash usuli, SIAT to'plamlari |
+| `headline_values.csv`, `headline_sources.csv` | Respublika qiymatlari, Jini va detsil koeffitsiyenti, 3–5 yoshli bolalar soni; yuklangan to'plamlarning sanasi va SHA-256 kodi |
+| `methodology_changes.csv` | 1.4 qo'shgan va chiqargan indikatorlar, sababi bilan |
+| `indicator_translations.csv` | Yangi indikatorlarning ruscha va inglizcha nomi |
 | `reference/report_v1.json` | Oraliq hisobotning nazorat qiymatlari: P5/P95, yo'nalish ballari, HITHI, ITI, dispersiya |
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |
@@ -28,6 +32,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 python tools/extract_research_panel.py --raw <xom.json> --results <natijalar.json> --out data
 python tools/siat_bindings.py fetch   # ~2 500 to'plam, var/siat/ keshiga
 python tools/siat_bindings.py match   # numpy kerak; indicators.csv dan keyin ishga tushiriladi
+python tools/headline.py              # asosiy ko'rsatkichlar, respublika qiymatlari
 python tools/supplementary.py         # qo'shimcha qatorlar
 python tools/district_panel.py        # tumanlar paneli
 python tools/build_region_geometry.py --src <uzb-adm1.geojson> --regions data/regions.csv --out data/geo/regions.geojson
@@ -67,9 +72,9 @@ da saqlanadi. Yangi qiymatlar bilan 1.0 natijasi o'zgarmaydi (ITI 69,84), 1.1 da
 
 ## Qo'shimcha qatorlar
 
-TT da indikatorlar soni 181 ta deb belgilangan, shuning uchun yangi qatorlar indeksga qo'shilmagan va
+TT da indikatorlar soni 181 ta deb belgilangan, shuning uchun yangi qatorlar amaldagi indeksga qo'shilmagan va
 bazaga yuklanmaydi. Ular indeksdagi bo'shliqlarni ko'rsatadi: MB da ishsizlik va bandlik darajasi, RI da
-internet va mobil aloqa qamrovi yo'q. Indikatorlar ro'yxati qayta ko'rilsa, birinchi nomzodlar shular.
+internet va mobil aloqa qamrovi yo'q. Ishsizlik darajasi, internet va mobil aloqa 1.4 loyihasiga kiritilgan.
 
 **Gender portali.** gender.stat.uz katalogidagi 280 to'plamning 114 tasi yuklab tekshirildi, 79 tasida
 hudud kesimi bor. Mos ko'rsatkichlarning aksariyati SIAT da ham mavjud va u yerda yangiroq: portaldagi

@@ -106,6 +106,8 @@ func (s *Server) Handler() http.Handler {
 	handle("GET /api/v1/sources", s.listSources)
 	handle("GET /api/v1/geo/regions", s.regionsGeoJSON)
 
+	handle("GET /api/v1/headline", s.headlineIndicators)
+
 	// Natijalar (ochiq qismda — faqat rasmiy e'lon qilingan sikl).
 	handle("GET /api/v1/results/overview", s.resultsOverview)
 	handle("GET /api/v1/results/hithi", s.resultsHITHI)

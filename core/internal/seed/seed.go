@@ -31,6 +31,7 @@ type Stats struct {
 	Districts, DistrictValues                int
 	Absolute                                 int // mutlaq sonli indikatorlar
 	Executors, Documents                     int // qaror va topshiriqlar moduli
+	Headlines, Changes                       int // asosiy ko'rsatkichlar va metodologiya versiyalari farqi
 }
 
 // Load dir katalogidan paketni o'qiydi va bazaga yozadi.
@@ -48,6 +49,8 @@ func Load(ctx context.Context, pool *pgxpool.Pool, dir string) (Stats, error) {
 			{"mutlaq sonlar", loadAbsolute},
 			{"SIAT bog'lanishlari", loadBindings},
 			{"metodologiya", loadMethodology},
+			{"metodologiya farqlari", loadChanges},
+			{"asosiy ko'rsatkichlar", loadHeadline},
 			{"tumanlar", loadDistricts},
 			{"kuzatuvlar", loadObservations},
 			{"chegara qiymatlari", loadGoalposts},
@@ -262,34 +265,38 @@ func loadMethodology(ctx context.Context, tx pgx.Tx, _ string, _ *Stats) error {
 		maxImputed                  float64
 		approvedGoalposts           bool
 		perCapita                   bool
-		lastYear                    int
+		firstYear, lastYear         int
 	}{
 		{"1.0", "Oraliq hisobot metodologiyasi",
 			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar, " +
 				"hisobotda tasdiqlangan P5/P95 chegaralari, to'ldirilgan qiymatlar cheklanmaydi.",
-			"baseline", 1.0, true, false, 2024},
+			"baseline", 1.0, true, false, 2010, 2024},
 		{"1.1", "To'liq panel",
 			"1.0 formulalari hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida; " +
 				"P5/P95 paneldan qayta hisoblanadi.",
-			"full", MaxImputedShareFull, false, false, 2024},
+			"full", MaxImputedShareFull, false, false, 2010, 2024},
 		{"1.2", "Aholi jon boshiga",
 			"1.1 dan farqi: mutlaq sonlar (o'qituvchilar, muassasalar, bandlar soni va h.k.) shu yilgi " +
 				"aholining har 10 000 kishisiga keltiriladi, shuning uchun katta hudud faqat kattaligi uchun yuqori ball olmaydi.",
-			"full", MaxImputedShareFull, false, true, 2024},
+			"full", MaxImputedShareFull, false, true, 2010, 2024},
 		{"1.3", "2025-yilgacha davom ettirilgan panel",
 			"1.1 formulalari SIAT dagi eng yangi qiymatlar ustida, 2010–2025-yillar. Manba hali kiritmagan " +
 				"2025-yil qiymatlari oldingi yil bilan to'ldiriladi va belgilab qo'yiladi.",
-			"full", MaxImputedShareFull, false, false, 2025},
+			"full", MaxImputedShareFull, false, false, 2010, 2025},
+		{"1.4", "Takrorlarsiz panel",
+			"1.3 dan farqi: bir xil qatorli indikatorlar bir marta hisoblanadi, ishsizlar soni o'rnida ishsizlik " +
+				"darajasi turadi, internet va mobil aloqa qo'shiladi. Aloqa ma'lumoti 2015-yildan bor, davr shu yildan boshlanadi.",
+			"full", MaxImputedShareFull, false, false, 2015, 2025},
 	}
 	for _, v := range versions {
 		if _, err := tx.Exec(ctx, `
 			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year,
 				max_imputed_share, use_approved_goalposts, per_capita)
-			VALUES ($1, $2, $3, $4, 2010, $8, $5, $6, $7)
+			VALUES ($1, $2, $3, $4, $9, $8, $5, $6, $7)
 			ON CONFLICT (version) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
 				panel_scope = EXCLUDED.panel_scope, max_imputed_share = EXCLUDED.max_imputed_share,
 				use_approved_goalposts = EXCLUDED.use_approved_goalposts, per_capita = EXCLUDED.per_capita`,
-			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts, v.perCapita, v.lastYear); err != nil {
+			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts, v.perCapita, v.lastYear, v.firstYear); err != nil {
 			return err
 		}
 	}

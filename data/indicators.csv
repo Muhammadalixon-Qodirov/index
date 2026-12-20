@@ -22,6 +22,7 @@ TI-020,TI,20,OTT bitiruvchi erkak talabalari,kishi,P,,active,,14,2003,2024,20_sd
 TI-021,TI,21,OTT shtatdagi oʻqituvchilari,kishi,P,,active,,14,2000,2024,21_sdmx_1356
 TI-022,TI,22,OTT talabalari soni (jami),kishi,P,,active,,14,2000,2024,22_sdmx_1357
 TI-023,TI,23,OTT soni,birlik,P,,active,,14,2000,2024,23_sdmx_2732
+TI-024,TI,24,Har 10 000 aholiga to‘g‘ri keladigan OTT talabalari soni,10 000 aholiga,P,,excluded,"Kontekst uchun: talaba o'qish joyi bo'yicha hisoblanadi, yashash joyi bo'yicha emas",14,2010,2025,sdmx_1357 / sdmx_246
 DM-001,DM,1,Aholi jon boshiga yalpi ichki (hududiy) mahsulot hajmi (yillik),"joriy narxlarda, ming so‘m",P,,active,,14,2015,2025,1-ilova
 DM-002,DM,2,Aholi jon boshiga yalpi ichki (hududiy) mahsulotning o‘sish sur’atlari (yillik),"o'tgan yilga nisbatan, %",P,,active,,14,2015,2025,2-ilova
 DM-003,DM,3,Aholi jon boshiga umumiy daromadlar hajmi (hududlar kesimida),ming so‘m,P,,active,,14,2015,2025,3-ilova
@@ -35,6 +36,7 @@ DM-010,DM,10,"Aholi jon boshiga to‘g‘ri keladigan bozor xizmatlari hajmi (yi
 DM-011,DM,11,Aholi jon boshiga to‘g‘ri keladigan bozor xizmatlari hajmining o‘sish sur’ati (yillik),"o'tgan yilga nisbatan, %",N,,active,,14,2015,2025,11-ilova
 DM-012,DM,12,DM 12-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,12-ilova
 DM-013,DM,13,DM 13-indikator (aniqlanmagan),,P,,excluded,Indikator nomi va qiymatlari manbada aniqlanmagan,0,,,13-ilova
+DM-014,DM,14,Iste’mol narxlari indeksi (o‘tgan yilning dekabriga nisbatan),%,N,,excluded,Kontekst uchun: hududlar orasida narx o'sishi deyarli farq qilmaydi,14,2024,2025,sdmx_4691
 AS-001,AS,1,Tug'ilganlar soni (qiz bolalar),kishi,P,,active,,14,2010,2025,01_sdmx_224
 AS-002,AS,2,Tug'ilganlar soni (o'g'il bolalar),kishi,P,,active,,14,2010,2025,02_sdmx_225
 AS-003,AS,3,Tug'ilish koeffitsienti (jami),Promille,U,23.2,active,,14,2010,2025,03_sdmx_241
@@ -87,6 +89,7 @@ MB-013,MB,13,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xod
 MB-014,MB,14,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2026,14-ilova
 MB-015,MB,15,Yangi tashkil etilgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2025,15-ilova
 MB-016,MB,16,Tugatilgan korxona va tashkilotlar soni,yillik,N,,active,,14,2010,2025,16-ilova
+MB-017,MB,17,Ishsizlik darajasi,foizda,N,,draft,,14,2010,2025,sdmx_1875
 UJ-001,UJ,1,Aholi zichligi,,U,7044.6,active,,14,2010,2025,01_Aholi zichligi
 UJ-002,UJ,2,Doimiy aholi soni (jami),,P,,active,,14,2010,2026,02_Doimiy aholi soni jam
 UJ-003,UJ,3,Doimiy aholi soni (shahar),,P,,active,,14,2010,2025,03_Doimiy aholi soni sha
@@ -180,3 +183,5 @@ RI-001,RI,1,AKT sohasida faoliyat yuritayotgan yuridik shaxslarda ishlovchi xodi
 RI-002,RI,2,Faoliyat ko‘rsatayotgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2026,02_Faoliyatdagi korxonalar
 RI-003,RI,3,Yangi tashkil etilgan korxona va tashkilotlar soni,yillik,P,,active,,14,2010,2025,03_Yangi korxonalar
 RI-004,RI,4,Tugatilgan korxona va tashkilotlar soni,yillik,N,,active,,14,2010,2025,04_Tugatilgan korxonalar
+RI-005,RI,5,"Internet tarmog‘iga ulangan abonentlar soni, 100 ta aholiga nisbatan",100 ta aholiga nisbatan,P,,draft,,14,2015,2025,sdmx_1269 / sdmx_1268
+RI-006,RI,6,"Mobil aloqa abonentlari soni (jismoniy shaxslar), 100 ta aholiga nisbatan",100 ta aholiga nisbatan,P,,draft,,14,2015,2025,sdmx_417

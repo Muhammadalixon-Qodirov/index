@@ -77,7 +77,9 @@ func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersio
 	rows, err = tx.Query(ctx, `
 		SELECT i.code, i.direction, i.orientation::text, i.optimum
 		FROM ref.indicator i JOIN ref.direction d ON d.code = i.direction
-		WHERE i.status = 'active' ORDER BY d.sort, i.ordinal`)
+		LEFT JOIN ref.methodology_change c ON c.indicator = i.code AND c.methodology = $1
+		WHERE c.change = 'added' OR i.status = 'active' AND c.change IS NULL
+		ORDER BY d.sort, i.ordinal`, m.Version)
 	if err != nil {
 		return nil, err
 	}

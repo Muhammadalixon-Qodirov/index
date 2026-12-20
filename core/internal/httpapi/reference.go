@@ -169,7 +169,11 @@ func (s *Server) listMethodology(w http.ResponseWriter, r *http.Request) {
 		SELECT json_agg(json_build_object(
 			'version', m.version, 'title', m.title, 'description', m.description,
 			'panel_scope', m.panel_scope, 'first_year', m.first_year, 'last_year', m.last_year,
-			'epsilon', m.epsilon, 'per_capita', m.per_capita, 'is_current', m.is_current, 'published_at', m.published_at
+			'epsilon', m.epsilon, 'per_capita', m.per_capita, 'is_current', m.is_current, 'published_at', m.published_at,
+			'changes', (SELECT coalesce(json_agg(json_build_object('indicator', c.indicator, 'change', c.change,
+				'reason', c.reason, 'other', c.other, 'name', json_build_object('uz', i.name_uz, 'ru', i.name_ru, 'en', i.name_en))
+				ORDER BY c.change, c.reason, c.indicator), '[]')
+				FROM ref.methodology_change c JOIN ref.indicator i ON i.code = c.indicator WHERE c.methodology = m.version)
 		) ORDER BY m.version)
 		FROM ref.methodology_version m`)
 }

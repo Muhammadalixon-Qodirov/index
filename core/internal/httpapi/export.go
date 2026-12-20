@@ -61,13 +61,22 @@ var datasets = map[string]dataset{
 		       rg.name_uz AS hudud, o.year AS yil, o.value AS qiymat, o.origin AS manba_turi
 		FROM obs.observation o JOIN ref.indicator i ON i.code = o.indicator JOIN ref.region rg ON rg.soato = o.region
 		WHERE $1::bigint IS NULL AND ($2::int IS NULL OR o.year = $2) ORDER BY o.indicator, rg.sort, o.year`},
+	"headline": {"Asosiy ko'rsatkichlar", false, `
+		SELECT h.indicator AS indikator, h.name_uz AS indikator_nomi, h.unit_uz AS birlik, v.region AS soato,
+		       coalesce(rg.name_uz, 'O''zbekiston Respublikasi') AS hudud, v.year AS yil, v.value AS qiymat, false AS toldirilgan
+		FROM ref.headline h JOIN (
+			SELECT indicator, region, year, value FROM obs.observation
+			UNION ALL SELECT series, region, year, value FROM obs.headline_value WHERE region = 1700
+		) v ON v.indicator = h.indicator LEFT JOIN ref.region rg ON rg.soato = v.region
+		WHERE $1::bigint IS NULL AND ($2::int IS NULL OR v.year = $2) AND v.year >= 2010 AND v.value IS NOT NULL
+		ORDER BY h.sort, rg.sort NULLS FIRST, v.year`},
 }
 
 func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("dataset")
 	ds, ok := datasets[name]
 	if !ok {
-		notFound(w, r, "Noma'lum to'plam. Mavjudlari: hithi, directions, iti, indicator-scores, strategy, observations")
+		notFound(w, r, "Noma'lum to'plam. Mavjudlari: hithi, directions, iti, indicator-scores, strategy, observations, headline")
 		return
 	}
 	format := r.URL.Query().Get("format")

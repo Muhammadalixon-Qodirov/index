@@ -1,0 +1,11 @@
+indicator,sort,name_uz,name_ru,name_en,unit_uz,unit_ru,unit_en,digits,people,counted,datasets
+DM-001,1,Aholi jon boshiga YaHM,ВРП на душу населения,GRP per capita,ming so'm,тыс. сумов,thousand soums,0,worse,,660
+KM-001,2,Kambag'allik darajasi,Уровень бедности,Poverty rate,%,%,%,1,share,,3495 246
+MB-017,3,Ishsizlik darajasi,Уровень безработицы,Unemployment rate,%,%,%,1,count,MB-006,1875 1313
+DM-003,4,Aholi jon boshiga daromad,Доход на душу населения,Income per capita,ming so'm,тыс. сумов,thousand soums,0,worse,,329
+AS-009,5,Kutilayotgan umr davomiyligi,Ожидаемая продолжительность жизни,Life expectancy,yosh,лет,years,1,worse,,295
+AS-018,6,Go'daklar o'limi,Младенческая смертность,Infant mortality,1 000 tug'ilganga,на 1 000 рождённых,"per 1,000 births",1,count,AS-021,586 616
+TI-002,7,3–6 yoshli bolalarning bog'cha qamrovi,Охват детей 3–6 лет детскими садами,"Preschool coverage, ages 3–6",%,%,%,1,children,,767 2838
+HI-005,8,Ichimlik suvi bilan ta'minlangan uylar,Жильё с питьевой водой,Homes with drinking water,%,%,%,1,rest,,2631 246
+RI-005,9,Internet abonentlari,Абоненты интернета,Internet subscribers,100 kishiga,на 100 человек,per 100 people,1,worse,,1269 1268 246
+DM-014,10,Iste'mol narxlari indeksi,Индекс потребительских цен,Consumer price index,"%, yillik","%, за год","%, annual",1,worse,,4691 3003

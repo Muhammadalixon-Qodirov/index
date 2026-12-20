@@ -196,7 +196,7 @@ func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []strin
 	tw.Flush()
 
 	runner := calc.NewRunner(pool, log)
-	for _, m := range []string{"1.0", "1.1", "1.2", "1.3"} {
+	for _, m := range []string{"1.0", "1.1", "1.2", "1.3", "1.4"} {
 		var has bool
 		if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = $1
 			AND status IN ('succeeded', 'published'))`, m).Scan(&has); err != nil {

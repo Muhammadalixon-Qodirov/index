@@ -314,3 +314,40 @@ func TestMethodology2025(t *testing.T) {
 		t.Errorf("joriy versiya %q (%v)", current, err)
 	}
 }
+
+// 1.4 ishsizlik darajasini qo'shadi va bir xil qatorli indikatorlarni bir marta hisoblaydi.
+func TestMethodologyWithoutDuplicates(t *testing.T) {
+	pool, runner := setup(t)
+	ctx := context.Background()
+	id, err := runner.Run(ctx, calc.Request{Methodology: "1.4"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var first, added, removed, best, same int
+	if err := pool.QueryRow(ctx, `
+		WITH s AS (SELECT * FROM calc.indicator_score WHERE run_id = $1),
+		used AS (SELECT DISTINCT o.indicator, o.region, o.year, o.value FROM obs.observation o
+			JOIN s ON s.indicator = o.indicator AND s.region = o.region AND s.year = o.year WHERE o.value IS NOT NULL)
+		SELECT (SELECT min(year) FROM calc.hithi WHERE run_id = $1),
+			(SELECT count(DISTINCT s.indicator) FROM s JOIN ref.methodology_change c ON c.indicator = s.indicator AND c.methodology = '1.4' AND c.change = 'added'),
+			(SELECT count(*) FROM s JOIN ref.methodology_change c ON c.indicator = s.indicator AND c.methodology = '1.4' AND c.change = 'removed'),
+			(SELECT count(*) FROM (
+				SELECT rank() OVER (PARTITION BY s.year ORDER BY o.value) AS low, rank() OVER (PARTITION BY s.year ORDER BY s.score DESC) AS high
+				FROM s JOIN obs.observation o ON o.indicator = s.indicator AND o.region = s.region AND o.year = s.year
+				WHERE s.indicator = 'MB-017') x WHERE low = 1 AND high <> 1),
+			(SELECT count(*) FROM (
+				SELECT a.indicator, b.indicator FROM used a JOIN used b ON a.indicator < b.indicator AND a.region = b.region AND a.year = b.year
+				GROUP BY 1, 2 HAVING count(*) >= 100 AND bool_and(a.value = b.value)) d)`,
+		id).Scan(&first, &added, &removed, &best, &same); err != nil {
+		t.Fatal(err)
+	}
+	if first != 2015 || added != 3 || removed != 0 {
+		t.Errorf("birinchi yil %d, qo'shilgan %d, chiqarilgan indikator ballari %d", first, added, removed)
+	}
+	if best != 0 {
+		t.Errorf("ishsizlik eng past bo'lgan %d holatda ball eng yuqori emas", best)
+	}
+	if same != 0 {
+		t.Errorf("%d juft indikatorning qatori bir xil", same)
+	}
+}

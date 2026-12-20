@@ -522,7 +522,7 @@ func TestQualityEndpoints(t *testing.T) {
 	var log, bindings []map[string]any
 	met.do("GET", "/api/v1/ingest?indicator=TI-001", nil, &log)
 	met.do("GET", "/api/v1/ingest/siat/bindings", nil, &bindings)
-	if len(log) != 1 || log[0]["user"] != "Operator" || len(bindings) != 181 {
+	if len(log) != 1 || log[0]["user"] != "Operator" || len(bindings) != 186 {
 		t.Errorf("jurnal %v, bog'lanishlar %d", log, len(bindings))
 	}
 }
