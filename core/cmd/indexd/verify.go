@@ -20,11 +20,12 @@ func cmdVerify(args []string, out io.Writer) error {
 	dir := fs.String("data", "data", "ma'lumot paketi katalogi")
 	scope := fs.String("scope", "baseline", "baseline (hisobot) | full (to'liq panel)")
 	maxImputed := fs.Float64("max-imputed", 1, "to'ldirilgan qiymatlar ulushi chegarasi")
+	last := fs.Int("last", 2024, "davrning oxirgi yili (hisobot bilan solishtirish faqat 2024 gacha)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	in, err := dataset.Load(*dir, dataset.Options{
-		Scope: dataset.Scope(*scope), FirstYear: 2010, LastYear: 2024, MaxImputedShare: *maxImputed,
+		Scope: dataset.Scope(*scope), FirstYear: 2010, LastYear: *last, MaxImputedShare: *maxImputed,
 	})
 	if err != nil {
 		return err

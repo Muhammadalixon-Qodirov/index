@@ -6,7 +6,7 @@ export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).inc
 
 // Har bir yozuv: [o'zbekcha, ruscha, inglizcha].
 const texts = {
-  full: ["Hududlarning ijtimoiy tabaqalashuvi monitoringi", "Мониторинг социального расслоения регионов", "Monitoring social stratification across regions"],
+  full: ["Hududlarda ijtimoiy-iqtisodiy ko‘rsatkichlar indeksi", "Индекс социально-экономических показателей регионов", "Index of socio-economic indicators across regions"],
   skip: ["Asosiy mazmunga o‘tish", "К основному содержанию", "Skip to content"],
   menu: ["Menyu", "Меню", "Menu"],
   darkTheme: ["Qorong‘i ko‘rinish", "Тёмное оформление", "Dark theme"],
@@ -234,7 +234,7 @@ const texts = {
   errorText: ["Xizmat javob bermadi yoki rasmiy natija hali e’lon qilinmagan. Birozdan keyin qayta urinib ko‘ring.", "Сервис не ответил или официальный результат ещё не опубликован. Повторите попытку позже.", "The service did not respond, or the official result has not been published yet. Please try again shortly."],
   retry: ["Qayta urinish", "Повторить", "Try again"],
   onlyRegions: ["hudud bo‘yicha ma’lumot bor", "регион(ов) с данными", "region(s) with data"],
-  disputed: ["Diqqat: bu o‘lim ko‘rsatkichi, lekin oraliq hisobotda «ko‘p bo‘lsa yaxshi» deb belgilangan. Rasmiy 1.0 versiya hisobotni aynan takrorlaydi; tuzatish metodologga yuborilgan savollar ro‘yxatida.", "Внимание: это показатель смертности, но в промежуточном отчёте он отмечен как «больше — лучше». Официальная версия 1.0 точно повторяет отчёт; исправление внесено в список вопросов методологу.", "Note: this is a mortality measure, yet the interim report marks it as “more is better”. Official version 1.0 reproduces the report exactly; a correction is on the list of questions for the methodologist."],
+  disputed: ["Diqqat: bu o‘lim ko‘rsatkichi, lekin oraliq hisobotda «ko‘p bo‘lsa yaxshi» deb belgilangan. Hisob bu belgini hisobotdagidek qoldiradi; tuzatish metodologga yuborilgan savollar ro‘yxatida.", "Внимание: это показатель смертности, но в промежуточном отчёте он отмечен как «больше — лучше». В расчёте этот признак оставлен как в отчёте; исправление внесено в список вопросов методологу.", "Note: this is a mortality measure, yet the interim report marks it as “more is better”. The calculation keeps this marking as in the report; a correction is on the list of questions for the methodologist."],
   better: ["Yaxshiroq", "Лучше", "Better"],
   notFoundTitle: ["Sahifa topilmadi", "Страница не найдена", "Page not found"],
   toHome: ["Bosh sahifaga", "На главную", "Go to overview"],

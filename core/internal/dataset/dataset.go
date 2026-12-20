@@ -40,6 +40,9 @@ func Load(dir string, o Options) (*engine.Input, error) {
 		MaxImputedShare: o.MaxImputedShare,
 		ITI:             engine.DefaultITI(),
 	}
+	if o.Scope == Full && o.LastYear > 2024 {
+		in.Methodology = "1.3"
+	}
 	for y := o.FirstYear; y <= o.LastYear; y++ {
 		in.Years = append(in.Years, y)
 	}
@@ -102,6 +105,14 @@ func Load(dir string, o Options) (*engine.Input, error) {
 	if err != nil {
 		return nil, err
 	}
+	if o.Scope == Full {
+		// SIAT dan keyin yuklangan qiymat paketdagining o'rnini bosadi
+		updates, err := readCSV(filepath.Join(dir, "siat_updates.csv"))
+		if err != nil {
+			return nil, err
+		}
+		obs = append(obs, updates...)
+	}
 	for _, r := range obs {
 		k, ok := pos[r["indicator"]]
 		if !ok || (o.Scope == Baseline && r["in_report"] != "1") {
@@ -120,6 +131,9 @@ func Load(dir string, o Options) (*engine.Input, error) {
 			return nil, fmt.Errorf("%s/%s/%s: %w", r["indicator"], r["region"], r["year"], err)
 		}
 		in.Indicators[k].Values[ri][year-o.FirstYear] = v
+	}
+	if o.Scope == Full {
+		engine.BlankUnreported(in)
 	}
 
 	if o.UseGoalposts {

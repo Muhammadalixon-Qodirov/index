@@ -69,6 +69,33 @@ func Publish(ctx context.Context, db *pgxpool.Pool, signer sign.Signer, runID in
 	})
 }
 
+// UseMethodology saytda ko'rinadigan versiyani tanlaydi. Versiyaning rasmiy e'lon qilingan natijasi
+// bo'lishi shart: aks holda sayt natijasiz qolardi.
+func UseMethodology(ctx context.Context, db *pgxpool.Pool, version string) error {
+	return pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
+		var published bool
+		if err := tx.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = $1 AND status = 'published')`,
+			version).Scan(&published); err != nil {
+			return err
+		}
+		if !published {
+			return fmt.Errorf("%w: %q versiyaning rasmiy e'lon qilingan natijasi yo'q", ErrWrongStatus, version)
+		}
+		var previous *string
+		if err := tx.QueryRow(ctx, `SELECT max(version) FROM ref.methodology_version WHERE is_current`).Scan(&previous); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE ref.methodology_version SET is_current = false WHERE is_current`); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE ref.methodology_version SET is_current = true WHERE version = $1`, version); err != nil {
+			return err
+		}
+		return audit.Record(ctx, tx, audit.Event{Action: "methodology.use", ObjectType: "ref.methodology_version", ObjectID: version,
+			Details: map[string]any{"previous": previous}})
+	})
+}
+
 // Withdraw rasmiy natijani qaytarib oladi (imzo bilan). Sabab majburiy.
 func Withdraw(ctx context.Context, db *pgxpool.Pool, signer sign.Signer, runID int64, reason string, a Actor) error {
 	if len([]rune(reason)) < 10 {

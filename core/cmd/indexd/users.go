@@ -196,7 +196,7 @@ func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []strin
 	tw.Flush()
 
 	runner := calc.NewRunner(pool, log)
-	for _, m := range []string{"1.0", "1.1", "1.2"} {
+	for _, m := range []string{"1.0", "1.1", "1.2", "1.3"} {
 		var has bool
 		if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = $1
 			AND status IN ('succeeded', 'published'))`, m).Scan(&has); err != nil {
@@ -210,29 +210,38 @@ func cmdDemo(ctx context.Context, cfg config.Config, log *slog.Logger, _ []strin
 		}
 	}
 
-	var published bool
-	if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = '1.0' AND status = 'published')`).
-		Scan(&published); err != nil {
-		return err
-	}
-	if !published {
+	// 1.0 hisobotni takrorlaydi, 1.3 esa 2025-yilgacha davom etadi va saytda ko'rinadi.
+	for _, m := range []string{"1.0", "1.3"} {
+		var published bool
+		if err := pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM calc.run WHERE methodology = $1 AND status = 'published')`, m).
+			Scan(&published); err != nil {
+			return err
+		}
+		if published {
+			continue
+		}
 		pw, ok := passwords["metodolog"]
 		if !ok {
 			pw = shared
 		}
 		if pw == "" {
-			fmt.Println("\n1.0 natijasi e'lon qilinmadi: metodolog paroli noma'lum. `indexd publish` dan foydalaning.")
+			fmt.Printf("\n%s natijasi e'lon qilinmadi: metodolog paroli noma'lum. `indexd publish` dan foydalaning.\n", m)
 			return nil
 		}
 		var runID int64
-		if err := pool.QueryRow(ctx, `SELECT id FROM calc.run WHERE methodology = '1.0' AND status = 'succeeded'
-			ORDER BY id DESC LIMIT 1`).Scan(&runID); err != nil {
+		if err := pool.QueryRow(ctx, `SELECT id FROM calc.run WHERE methodology = $1 AND status = 'succeeded'
+			ORDER BY id DESC LIMIT 1`, m).Scan(&runID); err != nil {
 			return err
 		}
 		if err := publishAs(ctx, pool, cfg, runID, "metodolog", pw); err != nil {
 			return err
 		}
-		fmt.Printf("\n1.0 natijasi (sikl %d) metodolog imzosi bilan rasmiy e'lon qilindi.\n", runID)
+		fmt.Printf("\n%s natijasi (sikl %d) metodolog imzosi bilan rasmiy e'lon qilindi.\n", m, runID)
+		if m == "1.3" {
+			if err := calc.UseMethodology(ctx, pool, m); err != nil {
+				return err
+			}
+		}
 	}
 	if err := demoDocuments(ctx, pool, log); err != nil {
 		return err

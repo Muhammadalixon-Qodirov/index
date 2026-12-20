@@ -4,6 +4,7 @@
 //	indexd seed [-data DIR] boshlang'ich ma'lumot paketini yuklash
 //	indexd serve            HTTP API ni ishga tushirish
 //	indexd compute          hisob siklini bajarish
+//	indexd use              saytda ko'rinadigan rasmiy versiyani tanlash
 //	indexd verify           oraliq hisobotni bazasiz qayta hosil qilish
 //	indexd version
 package main
@@ -87,6 +88,13 @@ func run(args []string) error {
 		return cmdUser(ctx, cfg, args[1:])
 	case "publish":
 		return cmdPublish(ctx, cfg, log, args[1:])
+	case "use":
+		fs := flag.NewFlagSet("use", flag.ContinueOnError)
+		m := fs.String("methodology", "", "rasmiy natijasi e'lon qilingan versiya, masalan 1.3")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return cmdUse(ctx, cfg, log, *m)
 	case "siat":
 		return cmdSIAT(ctx, cfg, log, args[1:])
 	case "quality":
@@ -163,6 +171,19 @@ func cmdCompute(ctx context.Context, cfg config.Config, log *slog.Logger, method
 		return err
 	}
 	fmt.Printf("sikl %d bajarildi: %s\n", id, summary)
+	return nil
+}
+
+func cmdUse(ctx context.Context, cfg config.Config, log *slog.Logger, methodology string) error {
+	pool, err := store.Open(ctx, cfg.DatabaseURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	if err := calc.UseMethodology(ctx, pool, methodology); err != nil {
+		return err
+	}
+	log.Info("joriy metodologiya almashtirildi", "version", methodology)
 	return nil
 }
 

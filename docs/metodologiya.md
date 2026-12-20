@@ -12,8 +12,26 @@ Hisoblash yadrosi: [`core/internal/engine`](../core/internal/engine). Asos — o
 | **1.1** | to'liq panel (hududlar SOATO bo'yicha tiklangan) | paneldan hisoblanadi | 10% (TT talabi) | TT ga to'liq mos hisob |
 
 | **1.2** | 1.1 dagidek, mutlaq sonlar 10 000 aholiga | paneldan hisoblanadi | 10% | Hudud kattaligining bevosita ta'sirini olib tashlash (loyiha, metodolog tasdig'i kutiladi) |
+| **1.3** | 1.1 dagidek, **2010–2025** | paneldan hisoblanadi | 10% | Eng yangi ma'lumot. Saytda shu versiya ko'rinadi |
 
 Versiya parametrlari `ref.methodology_version` jadvalida. Joriy versiyani administrator tanlaydi.
+
+## 1.3: 2025-yil
+
+1.0 hisobotni takrorlaydi va 2024-yilda to'xtaydi. 1.3 shu formulalarni SIAT dagi eng yangi qiymatlar
+ustida 2025-yilgacha davom ettiradi. 164 faol indikatordan 154 tasi hisobga kiradi, 10 tasi to'ldirilgan ulush 10% dan
+oshgani uchun chiqariladi.
+
+- 2025-yil qiymati 164 faol indikatordan 154 tasida 14 hududning hammasi bo'yicha bor. Qolganlari 2024-yil
+  bilan to'ldiriladi va natijada `imputed` deb belgilanadi.
+- Oxirgi yilda **hamma** hududga nol yozilgan, oldingi yilda esa qiymati bo'lgan qator hali kiritilmagan
+  deb hisoblanadi (`engine.BlankUnreported`). 2025-yilda bular kollejlar bo'yicha 4 ta indikator.
+- 2010–2024 natijalari 1.0 dan biroz farq qiladi: SIAT eski yillarni qayta hisoblagan, hududlar SOATO bo'yicha
+  tiklangan va P5/P95 butun panelga tayanadi. Shuning uchun yillarni bitta versiya ichida solishtirish kerak.
+- 2025-yilda "Raqamli infratuzilma" bali keskin pasaygan: tugatilgan korxonalar soni (RI-004) har bir hududda
+  2–7 barobar oshgan. Qiymat rasmiy, o'zgartirilmagan.
+
+Joriy versiyani tanlash: `indexd use -methodology 1.3` (rasmiy natijasi e'lon qilingan bo'lishi shart).
 
 ## 1.2: aholi jon boshiga
 

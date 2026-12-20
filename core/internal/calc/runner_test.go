@@ -279,3 +279,38 @@ func TestRunAnnouncesItselfToAnalytics(t *testing.T) {
 		t.Errorf("xabar %q, kutilgan %d", note.Payload, id)
 	}
 }
+
+// 1.3 davrni 2025-yilgacha uzaytiradi, hali kiritilmagan (hamma hududda nol) qatorni to'ldiradi va
+// rasmiy natijasi bo'lgandagina saytga tanlanadi. 1.0 nazorat qiymatlari o'zgarmasligi yuqorida tekshiriladi.
+func TestMethodology2025(t *testing.T) {
+	pool, runner := setup(t)
+	ctx := context.Background()
+	id, err := runner.Run(ctx, calc.Request{Methodology: "1.3"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var regions, scored, filled int
+	if err := pool.QueryRow(ctx, `SELECT
+		(SELECT count(*) FROM calc.hithi WHERE run_id = $1 AND year = 2025),
+		(SELECT count(*) FROM calc.direction_score WHERE run_id = $1 AND year = 2025 AND score IS NOT NULL),
+		(SELECT count(*) FROM calc.indicator_score WHERE run_id = $1 AND indicator = 'TI-017' AND year = 2025 AND imputed AND value > 0)`,
+		id).Scan(&regions, &scored, &filled); err != nil {
+		t.Fatal(err)
+	}
+	if regions != 14 || scored != 14*12 || filled != 14 {
+		t.Errorf("2025: hududlar %d, yo'nalish ballari %d, to'ldirilgan kollejlar %d", regions, scored, filled)
+	}
+	if err := calc.UseMethodology(ctx, pool, "1.3"); !errors.Is(err, calc.ErrWrongStatus) {
+		t.Errorf("e'lon qilinmagan versiya tanlandi: %v", err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE calc.run SET status = 'published', published_at = now() WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := calc.UseMethodology(ctx, pool, "1.3"); err != nil {
+		t.Fatal(err)
+	}
+	var current string
+	if err := pool.QueryRow(ctx, `SELECT string_agg(version, ',') FROM ref.methodology_version WHERE is_current`).Scan(&current); err != nil || current != "1.3" {
+		t.Errorf("joriy versiya %q (%v)", current, err)
+	}
+}

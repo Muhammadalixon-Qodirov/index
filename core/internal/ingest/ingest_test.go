@@ -74,6 +74,10 @@ func setup(t *testing.T) *fixture {
 	if _, err := seed.Load(ctx, pool, testdb.DataDir()); err != nil {
 		t.Fatal(err)
 	}
+	// Sinovlar 2025-yil hali yuklanmagan holatdan boshlanadi.
+	if _, err := pool.Exec(ctx, `DELETE FROM obs.observation WHERE indicator = 'TI-001' AND year >= 2025`); err != nil {
+		t.Fatal(err)
+	}
 	f := &fakeSIAT{etag: `"v1"`, rows: map[string]map[string]any{}}
 	rows, err := pool.Query(ctx, `SELECT region::text, year::text, value FROM obs.observation WHERE indicator = 'TI-001'`)
 	if err != nil {
@@ -364,8 +368,8 @@ func TestScanIsIdempotent(t *testing.T) {
 	if n := scalar[int](t, f.pool, `SELECT count(*) FROM obs.validation_issue WHERE severity = 'critical'`); n != 0 {
 		t.Errorf("boshlang'ich panelda kritik muammo: %d", n)
 	}
-	if a.ByRule["VR-12"] != 26 {
-		t.Errorf("to'liqlik qoidasi 26 indikatorni topishi kerak (1.1 da hisobdan chiqarilganlar): %d", a.ByRule["VR-12"])
+	if a.ByRule["VR-12"] != 10 {
+		t.Errorf("to'liqlik qoidasi 10 indikatorni topishi kerak (1.1 da hisobdan chiqarilganlar): %d", a.ByRule["VR-12"])
 	}
 }
 

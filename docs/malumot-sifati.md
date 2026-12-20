@@ -41,9 +41,9 @@ Manba eski yillarni qayta hisoblab chiqishi mumkin. Oraliq hisobotga kirgan qiym
 o'zgartirilganda, asli `baseline_value` ustunida saqlanadi:
 
 - metodologiya **1.0** doim hisobotdagi qiymatlardan foydalanadi — natijasi o'zgarmaydi;
-- metodologiya **1.1** joriy (yangilangan va qo'lda kiritilgan) qiymatlardan foydalanadi.
+- qolgan versiyalar (**1.1**, **1.2**, **1.3**) joriy (yangilangan va qo'lda kiritilgan) qiymatlardan foydalanadi.
 
-Shu sababli qo'lda kiritilgan qiymat faqat 1.1 natijasiga ta'sir qiladi.
+Shu sababli qo'lda kiritilgan qiymat 1.0 natijasiga ta'sir qilmaydi.
 
 ## SIAT yuklovchisi
 

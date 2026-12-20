@@ -262,29 +262,34 @@ func loadMethodology(ctx context.Context, tx pgx.Tx, _ string, _ *Stats) error {
 		maxImputed                  float64
 		approvedGoalposts           bool
 		perCapita                   bool
+		lastYear                    int
 	}{
 		{"1.0", "Oraliq hisobot metodologiyasi",
 			"Oraliq hisobot (AL-9124104362) hisobini aynan takrorlaydi: faqat hisobotga kirgan kuzatuvlar, " +
 				"hisobotda tasdiqlangan P5/P95 chegaralari, to'ldirilgan qiymatlar cheklanmaydi.",
-			"baseline", 1.0, true, false},
+			"baseline", 1.0, true, false, 2024},
 		{"1.1", "To'liq panel",
 			"1.0 formulalari hududlari SOATO bo'yicha normallashtirilgan to'liq panel ustida; " +
 				"P5/P95 paneldan qayta hisoblanadi.",
-			"full", MaxImputedShareFull, false, false},
+			"full", MaxImputedShareFull, false, false, 2024},
 		{"1.2", "Aholi jon boshiga",
 			"1.1 dan farqi: mutlaq sonlar (o'qituvchilar, muassasalar, bandlar soni va h.k.) shu yilgi " +
 				"aholining har 10 000 kishisiga keltiriladi, shuning uchun katta hudud faqat kattaligi uchun yuqori ball olmaydi.",
-			"full", MaxImputedShareFull, false, true},
+			"full", MaxImputedShareFull, false, true, 2024},
+		{"1.3", "2025-yilgacha davom ettirilgan panel",
+			"1.1 formulalari SIAT dagi eng yangi qiymatlar ustida, 2010–2025-yillar. Manba hali kiritmagan " +
+				"2025-yil qiymatlari oldingi yil bilan to'ldiriladi va belgilab qo'yiladi.",
+			"full", MaxImputedShareFull, false, false, 2025},
 	}
 	for _, v := range versions {
 		if _, err := tx.Exec(ctx, `
 			INSERT INTO ref.methodology_version (version, title, description, panel_scope, first_year, last_year,
 				max_imputed_share, use_approved_goalposts, per_capita)
-			VALUES ($1, $2, $3, $4, 2010, 2024, $5, $6, $7)
+			VALUES ($1, $2, $3, $4, 2010, $8, $5, $6, $7)
 			ON CONFLICT (version) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
 				panel_scope = EXCLUDED.panel_scope, max_imputed_share = EXCLUDED.max_imputed_share,
 				use_approved_goalposts = EXCLUDED.use_approved_goalposts, per_capita = EXCLUDED.per_capita`,
-			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts, v.perCapita); err != nil {
+			v.version, v.title, v.desc, v.scope, v.maxImputed, v.approvedGoalposts, v.perCapita, v.lastYear); err != nil {
 			return err
 		}
 	}
@@ -339,8 +344,21 @@ func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) err
 		return err
 	}
 
+	updates, err := readCSV(filepath.Join(dir, "siat_updates.csv"))
+	if err != nil {
+		return err
+	}
+	fresh := map[[3]string]float64{}
+	for i, u := range updates {
+		v, err := strconv.ParseFloat(u["value"], 64)
+		if err != nil {
+			return fmt.Errorf("siat_updates.csv, qator %d: %w", i+2, err)
+		}
+		fresh[[3]string{u["indicator"], u["region"], u["year"]}] = v
+	}
+
 	var batch [][]any
-	read := 0
+	read := len(updates)
 	for {
 		rec, err := r.Read()
 		if errors.Is(err, io.EOF) {
@@ -350,17 +368,32 @@ func loadObservations(ctx context.Context, tx pgx.Tx, dir string, st *Stats) err
 			return err
 		}
 		read++
-		if kept[[3]string{rec[0], rec[1], rec[2]}] {
+		key := [3]string{rec[0], rec[1], rec[2]}
+		if kept[key] {
 			continue
 		}
 		val, err := strconv.ParseFloat(rec[3], 64)
 		if err != nil {
 			return fmt.Errorf("qator %d: qiymat %q: %w", read+1, rec[3], err)
 		}
-		batch = append(batch, []any{rec[0], int32(atoi(rec[1])), int16(atoi(rec[2])), val, rec[4] == "1", ingestID})
+		// Yangilangan katakda hisobotdagi qiymat alohida saqlanadi: 1.0 natijasi o'zgarmaydi.
+		var reported *float64
+		if v, ok := fresh[key]; ok {
+			if old := val; rec[4] == "1" {
+				reported = &old
+			}
+			val = v
+			delete(fresh, key)
+		}
+		batch = append(batch, []any{rec[0], int32(atoi(rec[1])), int16(atoi(rec[2])), val, rec[4] == "1", reported, ingestID})
+	}
+	for key, v := range fresh {
+		if !kept[key] {
+			batch = append(batch, []any{key[0], int32(atoi(key[1])), int16(atoi(key[2])), v, false, nil, ingestID})
+		}
 	}
 	n, err := tx.CopyFrom(ctx, pgx.Identifier{"obs", "observation"},
-		[]string{"indicator", "region", "year", "value", "in_baseline", "ingest_id"},
+		[]string{"indicator", "region", "year", "value", "in_baseline", "baseline_value", "ingest_id"},
 		pgx.CopyFromRows(batch))
 	if err != nil {
 		return err

@@ -9,6 +9,7 @@ Tizimning boshlang'ich (seed) ma'lumotlari. Bazaga `indexd seed` buyrug'i bilan 
 | `indicators.csv` | 181 indikator reyestri: yo'nalish, birlik, yo'nalganlik (P/N/U), optimum, holat |
 | `siat_bindings.csv` | Har bir indikatorning SIAT dagi rasmiy to'plami, uz/ru/en nomi, birligi va moslik dalili |
 | `observations.csv` | Xom panel, uzun format: `indicator, region, year, value, in_report` |
+| `siat_updates.csv` | SIAT dan keyin yuklangan 10 205 qiymat (2025-yil va qayta hisoblangan yillar): `indicator, region, year, value`. 1.0 bularni ishlatmaydi |
 | `reference/report_v1.json` | Oraliq hisobotning nazorat qiymatlari: P5/P95, yo'nalish ballari, HITHI, ITI, dispersiya |
 | `strategy/compass_v1.json` | D-B-N-I bazaviy matritsasi, klaster (κ) va tendensiya (τ) koeffitsiyentlari |
 | `geo/regions.geojson` | Hudud chegaralari (geoBoundaries UZB-ADM1, ODbL 1.0) |

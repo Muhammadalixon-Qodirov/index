@@ -131,6 +131,9 @@ func loadInput(ctx context.Context, tx pgx.Tx, methodologyVersion, compassVersio
 		return nil, err
 	}
 
+	if m.Scope == "full" {
+		engine.BlankUnreported(in)
+	}
 	if m.PerCapita {
 		if err := scalePerCapita(ctx, tx, in, m); err != nil {
 			return nil, err

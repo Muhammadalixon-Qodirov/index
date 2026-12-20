@@ -42,7 +42,7 @@ make db-init     # .pgdata/ da PostgreSQL, port 5433
 make migrate     # sxemani yaratish
 make seed        # data/ paketini yuklash
 make compute     # hisob sikli (joriy metodologiya) — natija bazaga yoziladi
-make demo        # har bir roldan foydalanuvchi, 1.0, 1.1 va 1.2 sikllari, 1.0 ning rasmiy e'loni
+make demo        # har bir roldan foydalanuvchi, 1.0–1.3 sikllari, 1.0 va 1.3 ning rasmiy e'loni
 make run         # API: http://localhost:8080/api/v1/meta
 make web-setup   # sayt paketlari (bir marta)
 make web         # sayt: http://localhost:3000
