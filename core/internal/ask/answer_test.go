@@ -184,6 +184,18 @@ func TestDocuments(t *testing.T) {
 		a.Sources[0].Kind != "indicator" || !strings.Contains(a.Text[0], "Sirdaryo viloyati") {
 		t.Errorf("%+v %v", a, err)
 	}
+	a, err = s.Ask(ctx, "Ichimlik suvi bo'yicha qanday topshiriqlar bor va qaysi hududlarda suv bilan ta'minlanganlik eng past?", "uz", nil, Asker{})
+	if err != nil || len(a.Quotes) == 0 || a.Table == nil || !strings.Contains(a.Text[0], "eng past") {
+		t.Errorf("%+v %v", a, err)
+	}
+	a, err = s.Ask(ctx, "Kambag'allik bo'yicha oxirgi farmonda nima deyilgan va bu ko'rsatkich Xorazmda qanday o'zgargan?", "uz", nil, Asker{})
+	if err != nil || len(a.Quotes) == 0 || !strings.Contains(a.Text[0], "2021-yilda") {
+		t.Errorf("%+v %v", a, err)
+	}
+	a, err = s.Ask(ctx, "Sirdaryo hokimligiga oxirgi oyda qanday topshiriqlar yuklatilgan?", "uz", nil, Asker{})
+	if err != nil || len(a.Quotes) == 0 || !a.Query.Recent {
+		t.Errorf("%+v %v", a, err)
+	}
 }
 
 // TestModel model faqat savolni tushunishda ishlatilishini va uning javobi tekshirilishini sinaydi.

@@ -503,6 +503,15 @@ func (w *writer) inequality(q Query, year int) *Answer {
 }
 
 // change — ikki yil orasidagi o'zgarish.
+// known tanlangan hududning (tanlanmagan bo'lsa, birorta hududning) qiymati borligini tekshiradi.
+func known(values map[int]float64, regions []int) bool {
+	if len(regions) == 0 {
+		return len(values) > 0
+	}
+	_, ok := values[regions[0]]
+	return ok
+}
+
 func (w *writer) change(ctx context.Context, q Query, year int) (*Answer, error) {
 	get, label := w.f.hithiAt, "HITHI"
 	show, diff := func(v float64) string { return w.num(v, 1) }, func(v float64) string { return w.signed(v, 1) }
@@ -532,6 +541,10 @@ func (w *writer) change(ctx context.Context, q Query, year int) (*Answer, error)
 	from := q.From
 	if from == 0 || from >= year {
 		from = first
+		// Ko'rsatkich keyinroq boshlangan bo'lsa, birinchi ma'lumotli yildan.
+		for q.Indicator != "" && q.From == 0 && from < year-1 && !known(get(from), q.Regions) {
+			from++
+		}
 	}
 	a0, a1 := get(from), get(year)
 	if len(q.Regions) > 0 {

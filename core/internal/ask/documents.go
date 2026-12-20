@@ -3,6 +3,7 @@ package ask
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -115,17 +116,31 @@ func (w *writer) documentsWithValue(ctx context.Context, q Query) (*Answer, erro
 	if len(a.Quotes) > 0 {
 		a.Text = append(a.Text, w.say("Bu huquqiy maslahat emas.", "Это не юридическая консультация.", "This is not legal advice."))
 	}
+	if q.Recent && len(a.Quotes) > 0 && !slices.ContainsFunc(a.Quotes, func(x Quote) bool {
+		return x.Adopted >= time.Now().AddDate(0, -1, 0).Format(time.DateOnly)
+	}) {
+		a.Text = append([]string{w.say("Oxirgi bir oyda qabul qilingan hujjatlar orasida bunday topshiriq topilmadi. Quyida undan oldingilari.",
+			"Среди документов за последний месяц таких поручений нет. Ниже более ранние.",
+			"No such assignment was found in documents adopted in the last month. Earlier ones are below.")}, a.Text...)
+	}
 	if q.Indicator == "" {
 		return a, nil
 	}
-	v, err := w.value(ctx, q)
+	get := w.value
+	if q.Change {
+		get = func(ctx context.Context, q Query) (*Answer, error) {
+			q.Direction = "" // ko'rsatkichning o'zi so'ralgan, yo'nalish bali emas
+			return w.change(ctx, q, w.f.run.LastYear)
+		}
+	}
+	v, err := get(ctx, q)
 	if err != nil {
 		return nil, err
 	}
 	a.Text = append(v.Text, a.Text...)
 	a.Sources = append(v.Sources, a.Sources...)
 	if v.Status == Answered {
-		a.Status = Answered
+		a.Status, a.Table = Answered, v.Table
 	}
 	return a, nil
 }

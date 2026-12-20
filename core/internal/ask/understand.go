@@ -45,6 +45,8 @@ type Query struct {
 	Words     string `json:"words,omitempty"` // hujjat qidirish so'zlari
 	Why       bool   `json:"why,omitempty"`
 	Advice    bool   `json:"advice,omitempty"` // «nima qilish kerak?»
+	Recent    bool   `json:"recent,omitempty"` // hujjatlar: «oxirgi oyda»
+	Change    bool   `json:"change,omitempty"` // hujjatlar bilan birga ko'rsatkich o'zgarishi ham so'ralgan
 }
 
 // Understanding — qoidalar natijasi. Sure bo'lmasa, savolni model ko'rib chiqadi (u sozlangan bo'lsa).
@@ -137,9 +139,17 @@ func (r *Reader) Read(question string, prev *Query, home int) Understanding {
 	docs := take(ws, askDocs)
 	if docs {
 		q.Direction = first(ws, directionStems)
+		q.Recent = take(ws, askRecent)
+		// «qancha va qanday qarorlar bor?», «qaysi hududda eng past?»: javobda ko'rsatkich ham bo'ladi.
+		amount, change := take(ws, askAmount), take(ws, askChange)
+		low, high := take(ws, askLow+"|"+askWorst), take(ws, askHigh)
 		q.Topic, q.Words = TopicDocuments, searchWords(ws)
-		if len(q.Regions) > 0 && take(ws, askAmount) {
-			q.Indicator = first(ws, indicatorStems) // «qancha va qanday qarorlar bor?»: javobda qiymat ham bo'ladi
+		if named := len(q.Regions) > 0; named && (amount || change) || !named && (low || high) {
+			q.Indicator = first(ws, indicatorStems)
+			q.Change = named && change && q.Indicator != ""
+			if !named && q.Indicator != "" {
+				q.Order = map[bool]string{true: "low", false: "high"}[low]
+			}
 		}
 		return Understanding{Query: q, Sure: true}
 	}
@@ -552,7 +562,7 @@ func searchWords(ws []word) string {
 			probe[i].used = !isDirection(probe[i])
 		}
 	}
-	take(probe, fillers+"|"+askWhich+"|"+askMeaning+"|=muddat|berilgan|=kim|chiqdi|chiqqan|qabul|принят|нов|new|latest|=any|=эти")
+	take(probe, fillers+"|"+askWhich+"|"+askMeaning+"|=muddat|berilgan|=kim|chiqdi|chiqqan|qabul|принят|нов|new|latest|=any|=эти|hokimlig|hokimiyat|yuklat|yuklan|=deyilgan|aytilgan|=oxirgi|songgi|последн|=last|recent")
 	return strings.Join(leftover(probe), " ")
 }
 

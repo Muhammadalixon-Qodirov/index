@@ -95,6 +95,7 @@ const (
 	askForecast = "prognoz|bashorat|kelajak|kelgusi|keladi yil|kelas yil|boladi|kutilyap|kutilmoqda|прогноз|будущ|ожида|=будет|forecast|predict|future|=will|expect"
 	askRisk     = "xavf zona|xavfli hudud|xavf ostida|xatar|зон риск|зона риск|риск|risk"
 	askDocs     = "qaror|farmon|topshiriq|qonun|hujjat|постановлен|указ|поручен|закон|документ|решени|decree|resolution|assignment|law|=laws|document"
+	askRecent   = "oxirgi oy|songgi oy|otgan oy|bu oy|shu oy|последн месяц|прошл месяц|этом месяц|last month|past month|this month"
 	askAmount   = "qancha|nechchi|necha|сколько|каков|how much|how many|=what =is"
 	askWeak     = "zaif|kamchilik|muammo|orqada|oqsa|слаб|проблем|отста|weak|problem|lagging|behind"
 	askStrong   = "kuchli|yutuq|ustun|afzal|сильн|достижен|преимуществ|strong|strength|advantage"
