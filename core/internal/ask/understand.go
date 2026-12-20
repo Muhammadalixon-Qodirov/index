@@ -137,7 +137,7 @@ func (r *Reader) read(question string, prev *Query, home int) Understanding {
 		return Understanding{Query: Query{Topic: TopicAbout, Term: "assistant"}, Sure: true, Final: true}
 	}
 	if len(ws) == 0 || take(ws, outside) {
-		return Understanding{Query: Query{Topic: TopicNone}, Sure: true, Final: true}
+		return Understanding{Query: Query{Topic: TopicNone}, Sure: true, clear: true}
 	}
 	q := Query{Why: take(ws, askWhy), Advice: take(ws, askAdvice)}
 	years(ws, &q)

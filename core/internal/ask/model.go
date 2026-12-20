@@ -57,8 +57,9 @@ type message struct {
 	} `json:"tool_calls"`
 }
 
-// Plan savol uchun qadamlar rejasini oladi. Vositalar shu tizimda bajariladi.
-func (m *Model) Plan(ctx context.Context, system, question string, tool json.RawMessage) ([]step, error) {
+// Plan savol uchun qadamlar rejasini oladi. Vositalar shu tizimda bajariladi. accept rad etgan reja o'rniga
+// keyingi modeldan so'raladi.
+func (m *Model) Plan(ctx context.Context, system, question string, tool json.RawMessage, accept func([]step) error) ([]step, error) {
 	var out []step
 	err := m.try(ctx, m.names, system, question, func(x message) error {
 		if len(x.ToolCalls) == 0 {
@@ -74,7 +75,7 @@ func (m *Model) Plan(ctx context.Context, system, question string, tool json.Raw
 			return errors.New("reja bo'sh")
 		}
 		out = in.Steps
-		return nil
+		return accept(out)
 	}, map[string]any{"tools": tool, "tool_choice": "required", "max_tokens": 1200})
 	return out, err
 }

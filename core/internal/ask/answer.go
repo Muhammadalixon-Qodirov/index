@@ -381,6 +381,7 @@ func (w *writer) value(ctx context.Context, q Query) (*Answer, error) {
 		a.Table = w.rows(list, dir, w.say("Qiymat", "Значение", "Value"), show)
 	} else {
 		a = w.reply()
+		a.regions = picks(slices.DeleteFunc(slices.Clone(list), func(x ranked) bool { return !slices.Contains(q.Regions, x.code) }), q.Order)
 		for _, code := range q.Regions {
 			v, ok := values[code]
 			if !ok {

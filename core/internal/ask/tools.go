@@ -2,6 +2,7 @@ package ask
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"regexp"
 	"slices"
@@ -42,7 +43,7 @@ func planTool(f *facts) json.RawMessage {
 	for _, r := range f.regions {
 		places = append(places, r.slug)
 	}
-	places = append(places, "$1", "$1.2", "$1.3", "$2", "$2.2", "$2.3", "$3")
+	places = append(places, "$1", "$1.2", "$1.3", "$1.last", "$2", "$2.2", "$2.3", "$3")
 	for _, d := range f.directions {
 		dirs = append(dirs, d.code)
 	}
@@ -76,7 +77,7 @@ func instructions(f *facts) string {
 Call run with 1 to %d steps that together answer EVERY part of the question, and nothing that was not asked. One simple question is one step.
 TOOLS (arguments; ? optional)
 region_profile(region, direction?, year?): overall score and rank of one region, or its score in a direction
-ranking(order, indicator? or direction?, year?): which regions are highest or lowest
+ranking(order, indicator? or direction?, regions?, year?): which regions are highest or lowest, in the country or among the named regions
 indicator_value(region, indicator, year?): one statistic in one region, also how many people it affects
 national_value(indicator, year?): one statistic for the whole country; also "Jini", "Detsil"
 compare_regions(regions, indicator? or direction?, year?): regions side by side, difference, ratio
@@ -91,16 +92,23 @@ risk_zones(region?, direction?)
 explain(term): hithi, iti, clusters (K1-K4), goalposts (P5/P95), method, sources, compass, directions, affected (people affected), assistant (who you are)
 not_available(): weather, politics, exchange rates, other countries, personal requests, anything else
 RULES
-- "$1" as region means the first region in the result of step 1, "$1.2" the second. As district, "$1" is the first district. Use it when a later part is about a region that an earlier step finds. Never guess the region.
+- "$1" as region means the first region in the result of step 1, "$1.2" the second, "$1.last" the last. As district, "$1" is the first district. Use it when a later part is about a region that an earlier step finds. Never guess the region.
+- If the question names a region (also "I am the governor of X"), use that region everywhere; use "$" only for a region described by a statistic ("the poorest region").
+- If regions are described by one statistic and the question asks about another, the first step ranks by the describing one («qashshoq», «kambag'al» = poverty), later steps use "$".
 - The overall score (HITHI, general development, "how is the region doing") is not an indicator: leave indicator empty.
 - A named statistic (unemployment, wages, poverty, doctors, internet) is an indicator; a broad area (education, health) is a direction. Two statistics need two steps.
 - People's income («daromad») is the indicator «aholi jon boshiga umumiy daromad». "Poorest" is the indicator «kambag'allik darajasi» with order high. Worst unemployment, mortality or crime also means order high. Best or worst region overall: ranking without indicator.
+- «Farg'ona vodiysi» is three regions: regions=[fargona,andijon,namangan] in ranking or compare_regions, then "$1".
+- «Toshkent» without «shahri» or «viloyati» can be either: compare_regions(regions=[toshkent-shahri,toshkent-viloyati]).
+- If only one part of the question is outside the system, answer the other parts with their tools and add one not_available step.
 - For "last N years" from_year = %d - N. Set year only if the user names one.
 EXAMPLES
 Eng kambag'al viloyatning zaif tomonlari nima va unga qanday topshiriqlar berilgan? -> ranking(order=high, indicator=kambag'allik darajasi); strengths_weaknesses(region=$1, side=weak); documents(region=$1, words=)
 Ishsizlik yuqori uchta hududda ish haqini solishtir -> ranking(order=high, indicator=ishsizlik darajasi); compare_regions(regions=[$1,$1.2,$1.3], indicator=o'rtacha ish haqi)
 Xorazm va Navoiyni solishtir, zaif tomonlarini ayt -> compare_regions(regions=[xorazm,navoiy]); strengths_weaknesses(region=xorazm, side=weak); strengths_weaknesses(region=navoiy, side=weak)
 Jinoyat eng ko'p hududda ish haqi va bog'cha qamrovi qanday, Samarqand bilan solishtir -> ranking(order=high, indicator=jinoyatlar soni); compare_regions(regions=[$1,samarqand], indicator=o'rtacha ish haqi); compare_regions(regions=[$1,samarqand], indicator=bog'cha qamrovi)
+Eng yaxshi va eng yomon hududni solishtir -> ranking(order=high); compare_regions(regions=[$1,$1.last])
+Andijonda avval nimaga e'tibor berish kerak va qanday qarorlar bor? -> strengths_weaknesses(region=andijon, side=weak); documents(region=andijon, words=)
 DIRECTIONS`, f.run.FirstYear, f.run.LastYear, maxSteps, f.run.LastYear)
 	for _, d := range f.directions {
 		fmt.Fprintf(&b, " %s %s;", d.code, d.name[0])
@@ -170,6 +178,30 @@ func (r *Reader) named(text string) string {
 	return r.indicator(ws, false)
 }
 
+// faithful reja savolda aytilgan hududlar haqida ekanini tekshiradi: model boshqa hududni tanlab qo'ymasin.
+func faithful(steps []step, named []int, f *facts) error {
+	used, any := map[string]bool{}, false
+	for _, x := range steps {
+		one := x.Region
+		if x.Tool == "ranking" {
+			one = "" // ro'yxatda bitta hudud hisobga olinmaydi
+		}
+		for _, s := range append([]string{one}, x.Regions...) {
+			if s != "" {
+				used[s], any = true, true
+			}
+		}
+	}
+	for _, code := range named {
+		// «Toshkent»ning o'zi shahar ham, viloyat ham bo'lishi mumkin: bittasi yetadi.
+		other := map[int]int{cityCode: provinceCode, provinceCode: cityCode}[code]
+		if any && !used[f.region(code).slug] && (!slices.Contains(named, other) || !used[f.region(other).slug]) {
+			return errors.New("rejada savoldagi hudud yo'q")
+		}
+	}
+	return nil
+}
+
 // refer «$1.2» ko'rinishidagi havolani ochadi: 1-qadam natijasidagi 2-hudud yoki tuman.
 func refer(s string, done []*Answer, pick func(*Answer) []int) (code int, isRef bool) {
 	rest, ok := strings.CutPrefix(s, "$")
@@ -181,6 +213,9 @@ func refer(s string, done []*Answer, pick func(*Answer) []int) (code int, isRef 
 	n, err := strconv.Atoi(nth)
 	if err != nil {
 		n = 1
+	}
+	if nth == "last" && i >= 1 && i <= len(done) && done[i-1] != nil {
+		n = len(pick(done[i-1]))
 	}
 	if i > len(done) {
 		return 0, false // o'ziga yoki keyingi qadamga havola: hudud ko'rsatilmagan hisoblanadi
@@ -224,7 +259,11 @@ func (r *Reader) query(c step, hint Query, question string, f *facts, done []*An
 	case "region_profile":
 		q.Topic = TopicRegion
 	case "ranking":
-		q.Topic, q.Regions = TopicRanking, nil
+		if q.Topic = TopicRanking; len(q.Regions) > 1 {
+			q.Topic = TopicCompare // «vodiyda qayerda eng baland?»: faqat aytilgan hududlar orasida
+			break
+		}
+		q.Regions = nil
 	case "indicator_value":
 		q.Topic = TopicValue
 	case "national_value":

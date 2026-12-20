@@ -230,7 +230,12 @@ func (s *Service) plan(ctx context.Context, question string, prev *Query, u Unde
 	default:
 		return nil
 	}
-	steps, err := s.model.Plan(ctx, instructions(f), previous(prev, f, r)+mask(question), planTool(f))
+	named := regions(split(question))
+	if take(split(question), valley) {
+		named = []int{1730, 1703, 1714}
+	}
+	steps, err := s.model.Plan(ctx, instructions(f), previous(prev, f, r)+mask(question), planTool(f),
+		func(steps []step) error { return faithful(steps, named, f) })
 	if err != nil {
 		s.log.Warn("til modeli reja bermadi", "err", err)
 		return nil

@@ -121,7 +121,9 @@ func (w *writer) verify(text, question string, facts []fact) error {
 	for s := range strings.SplitSeq(text, ". ") {
 		named := regions(split(s))
 		for _, r := range named {
-			if !slices.Contains(known, r) {
+			// «Toshkentda» shahar ham, viloyat ham bo'lishi mumkin.
+			other := map[int]int{cityCode: provinceCode, provinceCode: cityCode}[r]
+			if !slices.Contains(known, r) && (!slices.Contains(named, other) || !slices.Contains(known, other)) {
 				return errors.New("xulosada natijada yo'q hudud")
 			}
 		}
